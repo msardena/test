@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintManager v5</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;color:#1a1a1a;background:#f2f1ef;min-height:100vh}
+.layout-table{width:100%;border-collapse:collapse;min-height:100vh}
+.sidebar-cell{width:230px;min-width:230px;vertical-align:top;background:#fff;border-right:1px solid #e6e4e0}
+.main-cell{vertical-align:top;padding:26px 32px}
+.sidebar{width:230px;min-width:230px;background:#fff;display:flex;flex-direction:column;height:100vh;position:sticky;top:0;overflow-y:auto}
+.logo{padding:16px;border-bottom:1px solid #e6e4e0}
+.logo-t{font-size:15px;font-weight:700}
+.logo-s{font-size:11px;color:#aaa;margin-top:2px}
+.ns{padding:9px 16px 2px;font-size:10px;color:#bbb;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.ni{padding:8px 16px;cursor:pointer;font-size:13px;color:#666;display:flex;align-items:center;gap:8px;border-left:3px solid transparent}
+.ni:hover{background:#f8f7f5;color:#1a1a1a}
+.ni.active{background:#edf4ff;color:#1a5fa8;font-weight:600;border-left-color:#2878c8}
+.main{min-width:0;overflow-x:hidden}
+.page{display:none}.page.active{display:block}
+.ph{margin-bottom:18px}.ph h1{font-size:20px;font-weight:700;margin-bottom:2px}.ph p{font-size:12px;color:#999}
+.card{background:#fff;border:1px solid #e6e4e0;border-radius:10px;padding:18px 22px;margin-bottom:16px}
+.ct{font-size:11px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #f0eeea;text-transform:uppercase;letter-spacing:.05em;color:#999}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+label{font-size:12px;color:#666;display:block;margin-bottom:3px;font-weight:500}
+input,select,textarea{width:100%;padding:7px 10px;border:1px solid #dddbd8;border-radius:7px;font-size:13px;background:#fff;color:#1a1a1a;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2878c8;box-shadow:0 0 0 3px rgba(40,120,200,.1)}
+input[readonly]{background:#f5f4ff;color:#3a1880;font-weight:700;cursor:default}
+input.warn{border-color:#e24b4a!important;background:#fff5f5}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:10px}
+.ff{margin-bottom:10px}
+.btn{padding:7px 14px;border:1px solid #dddbd8;border-radius:7px;font-size:13px;cursor:pointer;background:#fff;color:#1a1a1a;font-family:inherit;font-weight:500}
+.btn:hover{background:#f4f2ef}
+.bp{background:#2878c8;color:#fff;border-color:#2878c8}.bp:hover{background:#1a5fa8}
+.bs{background:#28a060;color:#fff;border-color:#28a060}.bs:hover{background:#1e7a48}
+.bd{background:#e24b4a;color:#fff;border-color:#e24b4a}.bd:hover{background:#c03030}
+.be{background:#f4f2ef;color:#555;border-color:#e0dedd}
+.bsm{padding:5px 11px;font-size:12px;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5}
+th{text-align:left;padding:9px 12px;background:#f4f2ef;border-bottom:2px solid #e0dedd;font-size:11px;font-weight:700;color:#777;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid #eeece8;vertical-align:top;line-height:1.55}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#faf8f6}
+td b{color:#1a1a1a}
+td .mu{font-size:11px;color:#aaa;display:block;margin-top:1px}
+.met{background:#f8f7f5;border:1px solid #eceae6;border-radius:8px;padding:12px 14px}
+.ml{font-size:10px;color:#aaa;margin-bottom:3px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.mv{font-size:22px;font-weight:700}
+.ms{font-size:11px;color:#bbb;margin-top:2px}
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;line-height:1.4}
+.b-blue{background:#deedfb;color:#1a5fa8}.b-green{background:#d4f4e0;color:#1a6a38}
+.b-amber{background:#fdefd0;color:#8a5808}.b-red{background:#fde0e0;color:#a02828}
+.b-gray{background:#eceae6;color:#666}.b-purple{background:#eae8fc;color:#5030a8}
+.b-teal{background:#cef4ec;color:#0a6e5a}.b-orange{background:#fde8cc;color:#8a4008}
+.ov{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:1000;align-items:center;justify-content:center}
+.mbox{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 20px 60px rgba(0,0,0,.18);max-height:93vh;overflow-y:auto}
+.mhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #f0eeea}
+.mhd h2{font-size:15px;font-weight:700}
+.ib{border-radius:8px;padding:9px 12px;font-size:12px;margin:6px 0;line-height:1.55;border:1px solid}
+.ib-blue{background:#edf4ff;border-color:#b8d4f4;color:#1a5fa8}
+.ib-amber{background:#fff8e0;border-color:#f0d870;color:#7a5800}
+.ib-green{background:#e8f8ee;border-color:#88d4a0;color:#1a6030}
+.ib-red{background:#fde8e8;border-color:#f0b0b0;color:#a02828}
+.ib-gray{background:#f8f7f5;border-color:#dddbd8;color:#555}
+.ib-purple{background:#f3f0ff;border-color:#c8b8f4;color:#4020a0}
+hr.dv{border:none;border-top:1px solid #eceae6;margin:10px 0}
+.hl{color:#2878c8;font-weight:600}
+.mu{color:#aaa;font-size:11px}
+.srow{display:grid;grid-template-columns:170px 1fr 100px 90px;gap:8px;align-items:center;margin-bottom:5px;padding:7px 10px;background:#faf9f7;border-radius:7px;border:1px solid #eceae6}
+.sl{font-size:12px;font-weight:700;color:#444}
+.pbar{background:#eceae6;border-radius:99px;height:6px;overflow:hidden;width:60px;display:inline-block;vertical-align:middle}
+.pbf{height:100%;border-radius:99px}
+.crow{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;margin-bottom:5px;padding:7px 10px;background:#faf9f7;border-radius:7px;border:1px solid #eceae6}
+.cwrap{display:flex;align-items:center;gap:8px;margin-top:4px}
+.cwrap input[type=range]{flex:1}
+.cv{font-size:13px;font-weight:700;color:#2878c8;min-width:40px;text-align:right}
+.hwbox{background:#f6f2ff;border:1px solid #cfc0f0;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.hwt{font-size:11px;font-weight:700;color:#5030a8;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.hwg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.hwi{background:#fff;border:1px solid #cfc0f0;border-radius:6px;padding:7px 10px;text-align:center}
+.hwil{font-size:10px;color:#9070c0;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.hwiv{font-size:14px;font-weight:700;color:#3a1880}
+.ptbl{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}
+.ptbl th{background:#e0edfb;padding:5px 8px;text-align:left;font-weight:700;font-size:11px;color:#1a5fa8;border:1px solid #b8d4f8;-webkit-print-color-adjust:exact;print-color-adjust:exact8}
+.ptbl td{padding:5px 8px;border:1px solid #e6e4e0}
+.ptbl tr:nth-child(even) td{background:#f6faff}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.tg{background:#f4f2ef;border-radius:8px;padding:9px 11px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tgp{background:#2878c8!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tgl{font-size:10px;color:#888;margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+.tgp .tgl{color:rgba(255,255,255,.7)!important}
+.tgv{font-size:14px;font-weight:700}
+.emp{text-align:center;padding:32px;color:#ccc;font-size:13px}
+.empi{font-size:28px;margin-bottom:6px}
+th.sort{cursor:pointer;user-select:none;position:relative;padding-right:20px}
+th.sort:hover{background:#eeecea;color:#1a1a1a}
+th.sort::after{content:'⇅';position:absolute;right:5px;opacity:.35;font-size:10px}
+th.sort.asc::after{content:'↑';opacity:.8}
+th.sort.desc::after{content:'↓';opacity:.8}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0 10px;border-bottom:1px solid #f0eeea;margin-bottom:10px}
+.fbar input,.fbar select{width:auto;min-width:130px;padding:5px 9px;font-size:12px;border-radius:6px}
+.fbar label{margin:0;white-space:nowrap;font-size:12px;color:#888}
+.grp-hdr{background:#f0f4fa;border-top:2px solid #c8d8f0;border-bottom:1px solid #dce8f8}
+.grp-hdr td{padding:8px 12px;font-weight:700;font-size:12px;color:#1a5fa8}
+.grp-sub{background:#fafcff}
+.grp-sub td{padding:6px 10px}
+.tag-lungo{background:#d4f4e0;color:#1a6a38;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700}
+.tag-breve{background:#fdefd0;color:#8a5808;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700}
+.al-ok{background:#d4f4e0;color:#1a6a38}
+.al-25{background:#fdefd0;color:#8a5808}
+.al-15{background:#fde0c0;color:#903010}
+.al-5{background:#fde0e0;color:#a02828}
+.al-0{background:#c03030;color:#fff}
+/* alert cards — explicit selectors, no compound specificity issues */
+.alert-card{border-left:5px solid #ccc;border-radius:8px;padding:14px 16px;margin-bottom:10px;font-size:13px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.alert-card-25{border-left-color:#e0a030;background:#fffcf0}
+.alert-card-15{border-left-color:#d06020;background:#fff8f3}
+.alert-card-5{border-left-color:#c03030;background:#fff3f3}
+.alert-card-ok{border-left-color:#28a060;background:#f4fdf8}
+/* scorta badges */
+.sc-ok{display:inline-block;background:#e8f8ee;border:1px solid #88d4a0;border-radius:6px;padding:4px 10px;font-size:12px;color:#1a6030;font-weight:600}
+.sc-low{display:inline-block;background:#fff8e0;border:1px solid #f0c830;border-radius:6px;padding:4px 10px;font-size:12px;color:#7a5800;font-weight:600}
+.sc-no{display:inline-block;background:#fde8e8;border:1px solid #f0a0a0;border-radius:6px;padding:4px 10px;font-size:12px;color:#a02828;font-weight:600}
+.res-bar-wrap{flex:1;background:#e8e6e2;border-radius:99px;height:10px;min-width:100px;max-width:200px;overflow:hidden}
+.res-bar-fill{height:100%;border-radius:99px}
+.compat-check{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:5px;cursor:pointer;font-size:12px}
+.compat-check:hover{background:#f0eeff}
+.compat-check input[type=checkbox]{width:15px;height:15px;accent-color:#2878c8;cursor:pointer;flex-shrink:0}
+.compat-badge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:700}
+.cb-ok{background:#d4f4e0;color:#1a6a38}.cb-warn{background:#fff3cc;color:#8a5808}.cb-all{background:#eceae6;color:#666}
+@media print{
+  .sidebar-cell,.sidebar,.np{display:none!important}
+  .main-cell{padding:4px!important}
+  body{background:#fff}
+  .layout-table{display:block}
+  /* Report print styles */
+  #r-cont{font-size:9pt!important}
+  #r-cont table{font-size:8.5pt!important;border-collapse:collapse!important}
+  #r-cont th{padding:4px 5px!important;font-size:8pt!important;background:#e0edfb!important;color:#1a5fa8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #r-cont td{padding:3px 5px!important}
+  #r-cont .tgrid{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:6px!important;margin-top:10px!important}
+  #r-cont .tg{padding:8px 10px!important;border-radius:6px!important;background:#f4f2ef!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #r-cont .tgp{background:#2878c8!important;color:#fff!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #r-cont .tgp .tgl{color:rgba(255,255,255,.75)!important}
+  #r-cont .tgp .tgv{color:#fff!important;font-size:16pt!important}
+  #r-cont .tgl{font-size:7.5pt!important;color:#666!important}
+  #r-cont .tgv{font-size:11pt!important;font-weight:700!important}
+  .card,.ph{display:none!important}
+  #r-out{display:block!important}
+  #r-cont>div{padding:0!important}
+  @page{size:A4 landscape;margin:10mm 8mm}
+}
+</style>
+</head>
+<body>
+<table class="layout-table"><tr><td class="sidebar-cell"><div class="sidebar">
+  <div class="logo"><div class="logo-t">🖨 PrintManager</div><div class="logo-s">Noleggio costo copia v6d</div></div>
+  <div class="ns">Anagrafica</div>
+  <div class="ni active" id="nav-dash" onclick="go('dash')"><span>⊞</span> Dashboard</div>
+  <div class="ni" id="nav-comp" onclick="go('comp')"><span>⬡</span> Componenti</div>
+  <div class="ni" id="nav-mod" onclick="go('mod')"><span>◈</span> Modelli Stampante</div>
+  <div class="ni" id="nav-cli" onclick="go('cli')"><span>◉</span> Clienti</div>
+  <div class="ns">Magazzino</div>
+  <div class="ni" id="nav-mag" onclick="go('mag')"><span>◫</span> Stampanti stock</div>
+  <div class="ns">Contratti</div>
+  <div class="ni" id="nav-ctr" onclick="go('ctr')"><span>◎</span> Contratti</div>
+  <div class="ns">Operazioni</div>
+  <div class="ni" id="nav-let" onclick="go('let')"><span>◷</span> Letture contatori</div>
+  <div class="ni" id="nav-sos" onclick="go('sos')"><span>↺</span> Sostituzioni ricambi</div>
+  <div class="ns">Reporting</div>
+  <div class="ni" id="nav-rep" onclick="go('rep')"><span>◧</span> Report / PDF</div>
+  <div class="ni" id="nav-storico" onclick="go('storico')"><span>⊟</span> Storico macchine</div>
+  <div class="ni" id="nav-archivio" onclick="go('archivio')"><span>⊠</span> Archivio vendute</div>
+  <div class="ns">Operativo</div>
+  <div class="ni" id="nav-allerte" onclick="go('allerte')"><span>🔔</span> Allerte consumabili</div>
+  <div class="ni" id="nav-consegne" onclick="go('consegne')"><span>📦</span> Consegne ricambi</div>
+  <div style="flex:1"></div>
+  <div style="padding:10px 14px;border-top:1px solid #eceae6">
+    <button class="btn bsm" onclick="esporta()" style="width:100%;margin-bottom:4px;font-size:11px">⬇ Esporta dati</button>
+    <button class="btn bsm" onclick="document.getElementById('fimp').click()" style="width:100%;font-size:11px">⬆ Importa dati</button>
+    <input type="file" id="fimp" accept=".json" style="display:none" onchange="importa(this)">
+    <div class="mu" style="text-align:center;margin-top:4px">v5.0 — storage locale browser</div>
+  </div>
+</div></td><td class="main-cell"><div class="main">
+
+<!-- DASH -->
+<div id="page-dash" class="page active">
+  <div class="ph np"><h1>Dashboard</h1><p>Riepilogo gestione noleggio stampanti</p></div>
+  <div id="d-met" style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px"></div>
+  <div class="g2">
+    <div class="card np"><div class="ct">Contratti attivi</div><div id="d-ctr"></div></div>
+    <div class="card np"><div class="ct">Ultime letture</div><div id="d-let"></div></div>
+  </div>
+  <div class="card np"><div class="ct">Stock macchine</div><div id="d-mag"></div></div>
+</div>
+
+<!-- COMPONENTI -->
+<div id="page-comp" class="page">
+  <div class="ph np"><h1>Componenti</h1><p>Toner, cartucce inkjet (CMYK separate + foto/gray), tamburi, cinghie, fusori, developer, vaschette. Resa @ ISO 5%.</p></div>
+  <div class="card">
+    <div class="ct">Componenti <button class="btn bp bsm np" onclick="aprComp(null)">+ Aggiungi</button></div>
+    <div class="fbar np">
+      <label>Cerca:</label><input id="f-comp-q" placeholder="nome, codice..." oninput="rComp()">
+      <label>Tipo:</label><select id="f-comp-t" onchange="rComp()"><option value="">Tutti</option><option>Toner Nero</option><option>Toner Ciano</option><option>Toner Magenta</option><option>Toner Giallo</option><option>Cartuccia Nero</option><option>Cartuccia Ciano</option><option>Cartuccia Magenta</option><option>Cartuccia Giallo</option><option>Cartuccia Foto/Gray</option><option>Tamburo</option><option>Fusore</option><option>Cinghia</option><option>Developer</option><option>Vaschetta recupero</option></select>
+      <label>Tecnologia:</label><select id="f-comp-tech" onchange="rComp()"><option value="">Tutte</option><option>Originale</option><option>Compatibile</option><option>Ricostruito</option></select>
+      <button class="btn bsm be" onclick="resetF(['f-comp-q','f-comp-t','f-comp-tech']);rComp()">✕ Reset</button>
+    </div>
+    <table id="t-comp"><thead><tr><th class="sort" onclick="sortT('t-comp',0,this)">Nome / Codice</th><th class="sort" onclick="sortT('t-comp',1,this)">Tipo</th><th class="sort" onclick="sortT('t-comp',2,this)">Capacità</th><th class="sort" onclick="sortT('t-comp',3,this)">Tecnologia</th><th class="sort" onclick="sortT('t-comp',4,this)" style="text-align:right">Costo / Resa</th><th class="sort" onclick="sortT('t-comp',5,this)" style="text-align:right">€/copia</th><th>Compatibilità</th><th class="np"></th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- MODELLI -->
+<div id="page-mod" class="page">
+  <div class="ph np"><h1>Modelli Stampante</h1><p>Slot configurabili per tipo. Laser colore: include slot Cinghia. Inkjet 4+vaschetta disponibile.</p></div>
+  <div class="card">
+    <div class="ct">Modelli <button class="btn bp bsm np" onclick="aprMod(null)">+ Nuovo</button></div>
+    <div class="fbar np">
+      <label>Cerca:</label><input id="f-mod-q" placeholder="nome modello..." oninput="rMod()">
+      <label>Tipo:</label><select id="f-mod-t" onchange="rMod()"><option value="">Tutti</option><option value="bn">Laser BN</option><option value="col">Laser Colore</option><option value="ij">Inkjet</option></select>
+      <button class="btn bsm be" onclick="resetF(['f-mod-q','f-mod-t']);rMod()">✕ Reset</button>
+    </div>
+    <table id="t-mod"><thead><tr><th class="sort" onclick="sortT('t-mod',0,this)">Modello</th><th class="sort" onclick="sortT('t-mod',1,this)">Tipo</th><th class="sort" onclick="sortT('t-mod',2,this)">CC BN @5%</th><th class="sort" onclick="sortT('t-mod',3,this)">CC Col. @5%</th><th>Slot</th><th class="np"></th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- CLIENTI -->
+<div id="page-cli" class="page">
+  <div class="ph np"><h1>Clienti</h1></div>
+  <div class="card">
+    <div class="ct">Clienti <button class="btn bp bsm np" onclick="aprCli(null)">+ Nuovo</button></div>
+    <div class="fbar np">
+      <label>Cerca:</label><input id="f-cli-q" placeholder="nome, p.iva, email..." oninput="rCli()">
+      <button class="btn bsm be" onclick="resetF(['f-cli-q']);rCli()">✕ Reset</button>
+    </div>
+    <table id="t-cli"><thead><tr><th class="sort" onclick="sortT('t-cli',0,this)">Ragione Sociale</th><th>P.IVA</th><th>Email</th><th>Telefono</th><th>Indirizzo</th><th>Referente</th><th class="sort" onclick="sortT('t-cli',6,this)">Ctr.</th><th class="np"></th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- MAGAZZINO -->
+<div id="page-mag" class="page">
+  <div class="ph np"><h1>Stampanti in Stock</h1><p>Residuo consumabili solo informativo — fatturazione sempre dal contatore fisico della macchina.</p></div>
+  <div class="card">
+    <div class="ct">Stock <button class="btn bp bsm np" onclick="aprMac(null)">+ Aggiungi macchina</button> <button class="btn bsm np" onclick="aprLetAuto()" style="background:#f3f0ff;border-color:#c8b8f4;color:#5030a8">+ Lettura autonoma</button></div>
+    <div class="fbar np">
+      <label>Cerca SN/modello:</label><input id="f-mag-q" placeholder="seriale o modello..." oninput="rMag()">
+      <label>Stato:</label><select id="f-mag-s" onchange="rMag()"><option value="">Tutti</option><option value="disp">Disponibile</option><option value="nol">In noleggio</option></select>
+      <button class="btn bsm be" onclick="resetF(['f-mag-q','f-mag-s']);rMag()">✕ Reset</button>
+    </div>
+    <table id="t-mag"><thead><tr><th class="sort" onclick="sortT('t-mag',0,this)">Seriale</th><th class="sort" onclick="sortT('t-mag',1,this)">Modello</th><th class="sort" onclick="sortT('t-mag',2,this)">Stato</th><th class="sort" onclick="sortT('t-mag',3,this)">Cont. BN</th><th>Cont. Col.</th><th>Consumabili a bordo</th><th>Note / Copertura</th><th class="np"></th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card" style="margin-top:6px">
+    <div class="ct">Letture autonome — uso interno / magazzino</div>
+    <table id="t-letA"><thead><tr>
+      <th>Periodo</th><th>M.</th><th>Macchina</th><th>Modello</th><th>BN ini</th><th>BN fin</th><th>BN eff.</th><th>Col.ini</th><th>Col.fin</th><th>Col.eff.</th><th>Note</th><th class="np"></th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- CONTRATTI -->
+<div id="page-ctr" class="page">
+  <div class="ph np"><h1>Contratti Noleggio</h1></div>
+  <div class="card">
+    <div class="ct">Contratti <button class="btn bp bsm np" onclick="aprCtr(null)">+ Nuovo contratto</button></div>
+    <div class="fbar np">
+      <label>Cliente:</label><select id="f-ctr-cli" onchange="rCtr()"><option value="">Tutti</option></select>
+      <label>Tipo:</label><select id="f-ctr-tipo" onchange="rCtr()"><option value="">Tutti</option><option value="lungo">Lungo termine (&gt;3 mesi)</option><option value="breve">Breve termine (≤3 mesi)</option></select>
+      <label>Stato:</label><select id="f-ctr-stato" onchange="rCtr()"><option value="">Tutti</option><option value="attivo">Attivi</option><option value="terminato">Terminati</option></select>
+      <button class="btn bsm be" onclick="resetCtrF();rCtr()">✕ Reset</button>
+    </div>
+    <div id="t-ctr-wrap"></div>
+  </div>
+</div>
+
+<!-- LETTURE -->
+<div id="page-let" class="page">
+  <div class="ph np"><h1>Letture Contatori</h1></div>
+  <div class="card">
+    <div class="ct">Letture <button class="btn bp bsm np" onclick="aprLet()">+ Nuova lettura</button></div>
+    <div class="fbar np">
+      <label>Cliente:</label><select id="f-let-cli" onchange="rLet()"><option value="">Tutti</option></select>
+      <label>Dal:</label><input type="month" id="f-let-dal" oninput="rLet()">
+      <label>Al:</label><input type="month" id="f-let-al" oninput="rLet()">
+      <button class="btn bsm be" onclick="resetF(['f-let-dal','f-let-al']);document.getElementById('f-let-cli').value='';rLet()">✕ Reset</button>
+    </div>
+    <table id="t-let"><thead><tr><th class="sort" onclick="sortT('t-let',0,this)">Periodo</th><th>M.</th><th class="sort" onclick="sortT('t-let',2,this)">Cliente</th><th>SN / Modello</th><th class="sort" onclick="sortT('t-let',4,this)">BN fatt.</th><th>Col.fatt.</th><th>HW ctrl</th><th class="sort" onclick="sortT('t-let',7,this)">Canone</th><th>Copie €</th><th>Interv.</th><th class="sort" onclick="sortT('t-let',10,this)">Totale</th><th>Copertura reale</th><th class="np"></th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- SOSTITUZIONI -->
+<div id="page-sos" class="page">
+  <div class="ph np"><h1>Sostituzioni Ricambi</h1><p>Registra il componente effettivamente installato. Aggiorna contratto e magazzino automaticamente.</p></div>
+  <div class="card">
+    <div class="ct">Sostituzioni <button class="btn bp bsm np" onclick="aprSos()">+ Registra</button></div>
+    <table id="t-sos"><thead><tr><th>Data</th><th>Cliente/SN</th><th>Slot</th><th>Rimosso</th><th>Res.%</th><th>Installato</th><th>Note</th><th class="np"></th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="page-rep" class="page">
+  <div class="ph np"><h1>Report e PDF</h1></div>
+  <div class="card np">
+    <div class="ct">Parametri report</div>
+    <div class="fr3">
+      <div><label>Cliente</label><select id="r-cli" onchange="rFillCtr()"><option value="">— tutti —</option></select></div>
+      <div><label>Contratto / SN</label><select id="r-ctr"><option value="">— tutti —</option></select></div>
+      <div></div>
+    </div>
+    <div class="fr3">
+      <div><label>Dal mese (inizio lettura) *</label><input type="month" id="r-dal"></div>
+      <div><label>Al mese (inizio lettura) *</label><input type="month" id="r-al"></div>
+      <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+        <button class="btn bp" onclick="genRep()" style="flex:2;min-width:80px">Genera</button>
+        <button class="btn bs" onclick="stampaPDF()">🖨 PDF</button>
+        <button class="btn be" onclick="resetRep()" title="Cancella filtri e risultato">✕ Reset</button>
+      </div>
+    </div>
+    <div class="ib ib-blue" style="margin-top:6px">ℹ Il filtro seleziona le letture il cui <b>mese di inizio</b> cade nel periodo indicato. Es: dal 12/2025 al 12/2025 → solo letture registrate in dicembre 2025.</div>
+  </div>
+  <div id="r-out" style="display:none">
+    <div id="r-toolbar" class="np" style="background:#f4f2ef;border:1px solid #e0dedd;border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="font-size:12px;font-weight:600;color:#555">Righe selezionate:</span>
+      <span id="r-sel-count" style="font-size:13px;font-weight:700;color:#2878c8">—</span>
+      <div style="flex:1"></div>
+      <button class="btn bsm be" onclick="repSelAll(true)">☑ Seleziona tutto</button>
+      <button class="btn bsm be" onclick="repSelAll(false)">☐ Deseleziona tutto</button>
+      <button class="btn bsm bp" onclick="ricalcolaReport()">🔄 Aggiorna totali</button>
+      <button class="btn bsm bs" onclick="stampaPDF()">🖨 Stampa PDF</button>
+    </div>
+    <div id="r-cont"></div>
+  </div>
+</div>
+
+<!-- REPORT STORICO MACCHINA (separate page section shown inline) -->
+<div id="page-storico" class="page">
+  <div class="ph np"><h1>Storico per Macchina</h1><p>Tutte le letture registrate per seriale — incluse letture autonome (uso interno/magazzino) e noleggi a clienti.</p></div>
+  <div class="card np">
+    <div class="ct">Parametri</div>
+    <div class="fr3">
+      <div><label>Seriale macchina</label><select id="st-sn"><option value="">— tutti —</option></select></div>
+      <div><label>Dal mese</label><input type="month" id="st-dal"></div>
+      <div><label>Al mese</label><input type="month" id="st-al"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:4px">
+      <button class="btn bp" onclick="genStorico()">Genera storico</button>
+      <button class="btn bs" onclick="stampaPDF()">🖨 PDF</button>
+    </div>
+  </div>
+  <div id="st-out" style="display:none"><div id="st-cont"></div></div>
+</div>
+
+<!-- ARCHIVIO MACCHINE VENDUTE -->
+<div id="page-archivio" class="page">
+  <div class="ph np"><h1>Archivio Macchine Vendute</h1><p>Macchine uscite dal parco attivo. Lo storico letture e contratti rimane consultabile.</p></div>
+  <div class="card">
+    <div class="ct">Macchine archiviate</div>
+    <table id="t-arch"><thead><tr>
+      <th>Seriale</th><th>Modello</th><th>Data vendita</th><th>Note vendita</th>
+      <th>Cont. BN finale</th><th>Cont. Col. finale</th>
+      <th>Contratti effettuati</th><th>Letture totali</th><th class="np"></th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+</div></td></tr></table>
+
+<!-- ===== MODAL COMPONENTE ===== -->
+<div id="m-comp" class="ov">
+<div class="mbox" style="width:560px">
+  <div class="mhd"><h2 id="mc-tit">Componente</h2><button class="btn bsm" onclick="chiudi('m-comp')">✕</button></div>
+  <input type="hidden" id="cc-id">
+  <div class="fr">
+    <div><label>Nome *</label><input id="cc-n" placeholder="es. Canon 067H Toner Nero XL"></div>
+    <div><label>Tipo *</label>
+      <select id="cc-t">
+        <optgroup label="Laser — Toner">
+          <option>Toner Nero</option><option>Toner Ciano</option><option>Toner Magenta</option><option>Toner Giallo</option>
+        </optgroup>
+        <optgroup label="Inkjet — Cartucce">
+          <option>Cartuccia Nero</option><option>Cartuccia Ciano</option><option>Cartuccia Magenta</option>
+          <option>Cartuccia Giallo</option><option>Cartuccia Foto/Gray</option>
+        </optgroup>
+        <optgroup label="Componenti laser">
+          <option>Tamburo</option><option>Fusore</option><option>Cinghia</option><option>Developer</option><option>Vaschetta recupero</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+  <div class="fr">
+    <div><label>Tecnologia</label><select id="cc-tech"><option>Originale</option><option>Compatibile</option><option>Ricostruito</option></select></div>
+    <div><label>Capacità</label><select id="cc-cap"><option>Standard</option><option>Alta Capacità (XL)</option><option>Extra Alta Capacità (XXL)</option><option>Starter (ridotta)</option></select></div>
+  </div>
+  <div class="fr">
+    <div><label>Codice / Part number</label><input id="cc-cod" placeholder="es. 3020C001"></div>
+    <div><label>Applicazione</label><select id="cc-app"><option value="bn">Nero / BN</option><option value="col">Colore</option><option value="ind">Indipendente</option></select></div>
+  </div>
+  <div class="fr">
+    <div><label>Costo acquisto (€) *</label><input id="cc-co" type="number" step="0.01" min="0" oninput="pvComp()"></div>
+    <div><label>Resa copie @ 5% ISO *</label><input id="cc-cp" type="number" min="1" oninput="pvComp()"></div>
+  </div>
+  <div id="cc-pv" class="ib ib-blue">Inserisci costo e resa per calcolare il costo per copia</div>
+  <hr class="dv">
+  <div class="ff">
+    <label style="margin-bottom:6px;display:block;font-weight:600">Modelli stampante compatibili <span class="mu">(seleziona tutti i modelli su cui questo componente può essere montato)</span></label>
+    <div id="cc-modelli-list" style="max-height:160px;overflow-y:auto;border:1px solid #dddbd8;border-radius:7px;padding:8px 10px;background:#faf9f7;display:flex;flex-direction:column;gap:4px">
+      <span class="mu">Nessun modello disponibile — aggiungine prima nella sezione Modelli Stampante</span>
+    </div>
+    <div class="ib ib-amber" style="margin-top:6px">⚠ Se non selezioni nessun modello, il componente sarà disponibile per <b>tutti</b> i modelli (comportamento precedente). Selezionando uno o più modelli il componente sarà filtrato solo per quelli.</div>
+  </div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-comp')">Annulla</button>
+    <button class="btn bp" onclick="salvaComp()">Salva</button>
+  </div>
+</div></div>
+
+<!-- ===== MODAL MODELLO ===== -->
+<div id="m-mod" class="ov">
+<div class="mbox" style="width:700px">
+  <div class="mhd"><h2 id="mm-tit">Modello stampante</h2><button class="btn bsm" onclick="chiudi('m-mod')">✕</button></div>
+  <input type="hidden" id="mm-id">
+  <div class="fr">
+    <div><label>Nome modello *</label><input id="mm-n" placeholder="es. Canon i-SENSYS MF445dw"></div>
+    <div><label>Tipo stampa *</label>
+      <select id="mm-t" onchange="aggSlots()">
+        <optgroup label="Laser BN">
+          <option value="bn1">BN — solo toner nero</option>
+          <option value="bn2">BN — toner + tamburo</option>
+          <option value="bn3">BN — toner + tamburo + fusore + developer + vaschetta</option>
+        </optgroup>
+        <optgroup label="Laser Colore">
+          <option value="col4">Colore — 4 toner CMYK</option>
+          <option value="col4x">Colore — 4 toner + cinghia + tamburo + fusore + dev + vaschetta</option>
+          <option value="col4d">Colore — 4 toner + cinghia + 4 tamburi + fusore + dev + vaschetta</option>
+        </optgroup>
+        <optgroup label="Inkjet">
+          <option value="ij1">Inkjet BN — 1 cartuccia nero</option>
+          <option value="ij2">Inkjet — cartuccia nero + colore</option>
+          <option value="ij4">Inkjet — 4 cartucce CMYK separate</option>
+          <option value="ij4v">Inkjet — 4 cartucce CMYK + vaschetta recupero</option>
+          <option value="ij5">Inkjet — 4 cartucce CMYK + foto/gray</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+  <div style="margin-bottom:8px">
+    <label style="margin-bottom:6px;display:block">Componente default per slot</label>
+    <div style="display:grid;grid-template-columns:170px 1fr 100px 90px;gap:6px;padding:0 10px 4px;font-size:10px;font-weight:700;color:#bbb;text-transform:uppercase">
+      <span>Slot</span><span>Componente default</span><span style="text-align:right">€/cop @5%</span><span style="text-align:right">Tecnologia</span>
+    </div>
+    <div id="mm-slots"></div>
+  </div>
+  <div id="mm-pv" class="ib ib-blue">Assegna componenti agli slot</div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-mod')">Annulla</button>
+    <button class="btn bp" onclick="salvaMod()">Salva</button>
+  </div>
+</div></div>
+
+<!-- ===== MODAL CLIENTE ===== -->
+<div id="m-cli" class="ov">
+<div class="mbox" style="width:520px">
+  <div class="mhd"><h2 id="mcl-tit">Cliente</h2><button class="btn bsm" onclick="chiudi('m-cli')">✕</button></div>
+  <input type="hidden" id="cl-id">
+  <div class="fr"><div><label>Ragione Sociale *</label><input id="cl-n"></div><div><label>P.IVA / C.F.</label><input id="cl-p"></div></div>
+  <div class="fr"><div><label>Email</label><input id="cl-e" type="email"></div><div><label>Telefono</label><input id="cl-t"></div></div>
+  <div class="ff"><label>Indirizzo</label><input id="cl-i"></div>
+  <div class="ff"><label>Referente / contatto</label><input id="cl-r" placeholder="es. Mario Rossi — responsabile acquisti"></div>
+  <div class="ff"><label>Note</label><textarea id="cl-no" rows="2" style="resize:vertical"></textarea></div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-cli')">Annulla</button>
+    <button class="btn bp" onclick="salvaCli()">Salva</button>
+  </div>
+</div></div>
+
+<!-- ===== MODAL MACCHINA ===== -->
+<div id="m-mac" class="ov">
+<div class="mbox" style="width:680px">
+  <div class="mhd"><h2 id="mmac-tit">Macchina magazzino</h2><button class="btn bsm" onclick="chiudi('m-mac')">✕</button></div>
+  <input type="hidden" id="mac-id">
+  <div class="fr">
+    <div><label>Numero seriale *</label><input id="mac-sn"></div>
+    <div><label>Modello *</label><select id="mac-mod" onchange="aggMacSlots()"><option value="">— seleziona —</option></select></div>
+  </div>
+  <div class="fr">
+    <div><label>Contatore BN attuale</label><input id="mac-bn" type="number" min="0" value="0"></div>
+    <div><label>Contatore Colore attuale</label><input id="mac-col" type="number" min="0" value="0"></div>
+  </div>
+  <div class="ff"><label>Note / provenienza</label><input id="mac-nt"></div>
+  <div class="fr">
+    <div>
+      <label>Copertura media BN storica (%)</label>
+      <input id="mac-covbn" type="number" step="0.1" min="0" max="100" placeholder="es. 4.5 — media delle letture effettuate">
+    </div>
+    <div>
+      <label>Copertura media Colore storica (%)</label>
+      <input id="mac-covcol" type="number" step="0.1" min="0" max="100" placeholder="es. 11.0 — lascia vuoto se solo BN">
+    </div>
+  </div>
+  <div class="ib ib-blue" style="margin-bottom:8px">💡 La copertura media permette di stimare la durata reale dei consumabili e pianificare il rifornimento. Viene aggiornata automaticamente dalle letture se disponibile.</div>
+  <div style="margin-bottom:8px">
+    <label style="margin-bottom:6px;display:block;font-weight:600">Consumabili a bordo <span class="mu">(residuo solo informativo)</span></label>
+    <div style="display:grid;grid-template-columns:150px 1fr 110px;gap:6px;padding:0 10px 4px;font-size:10px;font-weight:700;color:#bbb;text-transform:uppercase">
+      <span>Slot</span><span>Componente montato</span><span style="text-align:center">Residuo %</span>
+    </div>
+    <div id="mac-slots"></div>
+  </div>
+  <div class="ib ib-amber">ℹ Residuo solo informativo. Fatturazione sempre dal contatore fisico.</div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-mac')">Annulla</button>
+    <button class="btn bp" onclick="salvaMac()">Salva</button>
+  </div>
+</div></div>
+
+<!-- ===== MODAL CONTRATTO ===== -->
+<div id="m-ctr" class="ov">
+<div class="mbox" style="width:700px">
+  <div class="mhd"><h2 id="mctr-tit">Contratto noleggio</h2><button class="btn bsm" onclick="chiudi('m-ctr')">✕</button></div>
+  <input type="hidden" id="ctr-id">
+  <div class="fr">
+    <div><label>Cliente *</label><select id="ctr-cli"><option value="">— seleziona —</option></select></div>
+    <div><label>Macchina (seriale) *</label><select id="ctr-mac" onchange="aggCtrMac()"><option value="">— seleziona —</option></select></div>
+  </div>
+  <div id="ctr-mac-info" class="ib ib-gray">Seleziona una macchina</div>
+  <div class="fr">
+    <div><label>Ubicazione / sede macchina</label><input id="ctr-ubi"></div>
+    <div></div>
+  </div>
+  <div class="fr3">
+    <div><label>Data inizio</label><input id="ctr-ini" type="date"></div>
+    <div><label>Durata (mesi)</label><input id="ctr-dur" type="number" min="1" max="60" value="24" oninput="calcHW();pvPrezzi()"></div>
+    <div><label>Installazione una tantum (€)</label><input id="ctr-ins" type="number" step="0.01" min="0" value="0"></div>
+  </div>
+
+  <!-- HW BOX -->
+  <div class="hwbox">
+    <div class="hwt">📦 Costo Hardware — solo per stampanti nuove noleggiate/vendute</div>
+    <div class="fr3">
+      <div><label>Costo acquisto HW (€)</label><input id="ctr-hwa" type="number" step="0.01" min="0" value="0" placeholder="0 = non applicabile" oninput="calcHW()"></div>
+      <div><label>Margine % su HW</label><input id="ctr-hwm" type="number" step="0.1" min="0" value="20" oninput="calcHW()"></div>
+      <div><label>Quota HW / mese (calcolata)</label><input id="ctr-hwq" readonly placeholder="auto"></div>
+    </div>
+    <div id="hw-info" class="ib ib-purple" style="margin:4px 0 0">Inserisci il costo hardware per calcolare la quota mensile.</div>
+    <div class="hwg" id="hw-grid" style="display:none"></div>
+  </div>
+
+  <!-- COPERTURA -->
+  <div style="margin-bottom:12px">
+    <label style="margin-bottom:4px;display:block">Copertura reale stimata <span class="mu">(ISO standard = 5% — corretta solo su toner/cartucce)</span></label>
+    <div class="cwrap">
+      <span class="mu">1%</span>
+      <input type="range" id="ctr-cop" min="1" max="30" value="5" step="0.5" oninput="aggCop()">
+      <span class="mu">30%</span>
+      <span class="cv" id="ctr-copv">5.0%</span>
+    </div>
+    <div id="ctr-cop-info" class="ib ib-blue" style="margin-top:4px">Copertura 5% — nessuna correzione toner.</div>
+  </div>
+  <hr class="dv">
+  <div class="fr">
+    <div>
+      <label>Canone mensile (€) *</label>
+      <input id="ctr-can" type="number" step="0.01" min="0" value="0" oninput="checkCan();pvPrezzi()">
+    </div>
+    <div style="display:flex;align-items:flex-end">
+      <div id="ctr-can-warn" class="ib ib-red" style="display:none;margin:0;width:100%"></div>
+    </div>
+  </div>
+  <div class="fr3">
+    <div><label>Copie BN minime / mese</label><input id="ctr-mbn" type="number" min="0" value="500" oninput="pvPrezzi()"></div>
+    <div><label>Prezzo copia BN al cliente (€) *</label><input id="ctr-pbn" type="number" step="0.00001" min="0" placeholder="es. 0.01200" oninput="pvPrezzi()"></div>
+    <div><label>Margine BN (calcolato)</label><input id="ctr-mbn-mg" readonly placeholder="—" style="background:#f0fff4;color:#1a6030;font-weight:700"></div>
+  </div>
+  <div id="ctr-col-row" class="fr3" style="display:none">
+    <div><label>Copie Colore minime / mese</label><input id="ctr-mcol" type="number" min="0" value="100" oninput="pvPrezzi()"></div>
+    <div><label>Prezzo copia Colore al cliente (€) *</label><input id="ctr-pcol" type="number" step="0.00001" min="0" placeholder="es. 0.08000" oninput="pvPrezzi()"></div>
+    <div><label>Margine Colore (calcolato)</label><input id="ctr-mcol-mg" readonly placeholder="—" style="background:#f0fff4;color:#1a6030;font-weight:700"></div>
+  </div>
+  <div id="ctr-pv" class="ib ib-blue">Seleziona macchina e imposta i parametri</div>
+  <div class="ib ib-amber" style="margin-top:4px">⚠ Fattura: canone × mesi + copie + interventi | La quota HW è solo controllo: verifica che il canone non sia in perdita</div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-ctr')">Annulla</button>
+    <button class="btn bp" onclick="salvaCtr()">Salva contratto</button>
+  </div>
+</div></div>
+
+<!-- ===== MODAL LETTURA ===== -->
+<div id="m-let" class="ov">
+<div class="mbox" style="width:640px">
+  <div class="mhd"><h2>Lettura contatori</h2><button class="btn bsm" onclick="chiudi('m-let')">✕</button></div>
+  <input type="hidden" id="lt-edit-id" value="">
+  <div class="fr">
+    <div><label>Contratto *</label><select id="lt-ctr" onchange="aggLet()"><option value="">— seleziona —</option></select></div>
+    <div><label>Data lettura fisica</label><input id="lt-dat" type="date"></div>
+  </div>
+  <div class="fr3">
+    <div><label>Mese inizio *</label><input type="month" id="lt-ini" oninput="calcMesi()"></div>
+    <div><label>Mese fine *</label><input type="month" id="lt-fin" oninput="calcMesi()"></div>
+    <div><label>Mesi (auto)</label><input id="lt-mes" type="number" readonly value="1"></div>
+  </div>
+  <div class="fr">
+    <div><label>Contatore BN inizio</label><input id="lt-bni" type="number" min="0" value="0" oninput="pvLet()"></div>
+    <div><label>Contatore BN fine</label><input id="lt-bnf" type="number" min="0" value="0" oninput="pvLet()"></div>
+  </div>
+  <div id="lt-col-row" class="fr" style="display:none">
+    <div><label>Contatore Colore inizio</label><input id="lt-coli" type="number" min="0" value="0" oninput="pvLet()"></div>
+    <div><label>Contatore Colore fine</label><input id="lt-colf" type="number" min="0" value="0" oninput="pvLet()"></div>
+  </div>
+  <div class="fr">
+    <div><label>Interventi tecnici (€)</label><input id="lt-int" type="number" step="0.01" min="0" value="0" oninput="pvLet()"></div>
+    <div><label>Descrizione interventi</label><input id="lt-int-n" placeholder="es. Sostituzione fusore + trasferta"></div>
+  </div>
+  <div class="fr">
+    <div>
+      <label>Copertura media BN rilevata dalla stampante (%)</label>
+      <input id="lt-covbn" type="number" step="0.1" min="0" max="100" placeholder="es. 4.2 — lascia vuoto se non disponibile" oninput="pvLet()">
+    </div>
+    <div>
+      <label>Copertura media Colore rilevata (%)</label>
+      <input id="lt-covcol" type="number" step="0.1" min="0" max="100" placeholder="es. 12.5 — lascia vuoto se non disponibile">
+    </div>
+  </div>
+  <div style="margin-bottom:10px">
+    <label style="margin-bottom:6px;display:block;font-weight:600">Residuo consumabili rilevato <span class="mu">(% — lascia vuoto se non disponibile)</span></label>
+    <div id="lt-res-slots"></div>
+  </div>
+  <div id="lt-pv" class="ib ib-blue">Seleziona contratto e inserisci i dati</div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-let')">Annulla</button>
+    <button class="btn bp" onclick="salvaLet()">Salva</button>
+  </div>
+</div></div>
+
+<!-- ===== MODAL SOSTITUZIONE ===== -->
+<div id="m-sos" class="ov">
+<div class="mbox" style="width:620px">
+  <div class="mhd"><h2 id="sos-tit">Sostituzione ricambio</h2><button class="btn bsm" onclick="chiudi('m-sos')">✕</button></div>
+  <input type="hidden" id="ss-edit-id" value="">
+  <div class="fr">
+    <div><label>Contratto / Macchina *</label><select id="ss-ctr" onchange="aggSosSlots()"><option value="">— seleziona —</option></select></div>
+    <div><label>Data intervento</label><input id="ss-dat" type="date"></div>
+  </div>
+  <div class="fr">
+    <div><label>Slot *</label><select id="ss-slt" onchange="aggSosComp()"><option value="">— seleziona —</option></select></div>
+    <div><label>Componente attualmente montato</label><select id="ss-pre" disabled><option value="">—</option></select></div>
+  </div>
+  <div id="ss-res-row" class="fr" style="display:none">
+    <div><label>Residuo rimosso (%)</label><input id="ss-res" type="number" min="0" max="100" value="0"></div>
+    <div></div>
+  </div>
+  <div class="fr">
+    <div><label>Nuovo componente installato *</label><select id="ss-new"><option value="">— seleziona —</option></select></div>
+    <div><label>Note</label><input id="ss-nt" placeholder="es. Stampe sbiadite, cliente segnalava..."></div>
+  </div>
+  <div id="ss-pv" class="ib ib-gray">Seleziona contratto e slot</div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-sos')">Annulla</button>
+    <button class="btn bp" onclick="salvaS()">Registra</button>
+  </div>
+</div></div>
+
+<!-- PAGE ALLERTE -->
+<div id="page-allerte" class="page">
+  <div class="ph np"><h1>🔔 Allerte Consumabili</h1><p>Consumabili in esaurimento — basati sul residuo registrato nelle letture.</p></div>
+  <div class="card">
+    <div class="ct">
+      <span>Allerte consumabili</span>
+      <span style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:11px;color:#888">Soglia:</span>
+        <select id="al-soglia" onchange="rAllerte()" style="width:auto;padding:4px 8px;font-size:12px;border-radius:6px;border:1px solid #dddbd8">
+          <option value="25">≤ 25% — tutti</option>
+          <option value="15">≤ 15% — medi+urgenti</option>
+          <option value="5">≤ 5% — solo urgenti</option>
+        </select>
+      </span>
+    </div>
+    <table id="t-allerte"><thead><tr>
+      <th>Livello</th><th>Cliente</th><th>SN / Macchina</th><th>Slot</th><th>Componente</th><th>Residuo</th><th>Scorta cliente</th><th class="np">Azione</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- PAGE CONSEGNE -->
+<div id="page-consegne" class="page">
+  <div class="ph np"><h1>📦 Consegne Ricambi</h1><p>Traccia cosa è stato consegnato al cliente e lo stato della scorta in deposito.</p></div>
+  <div class="card">
+    <div class="ct">Consegne <button class="btn bp bsm np" onclick="aprConsegna(null)">+ Registra consegna</button></div>
+    <div class="fbar np">
+      <label>Cliente:</label><select id="f-con-cli" onchange="rConsegne()"><option value="">Tutti</option></select>
+      <label>Stato scorta:</label><select id="f-con-stato" onchange="rConsegne()">
+        <option value="">Tutti</option>
+        <option value="ok">✅ In deposito</option>
+        <option value="low">⚠️ Scorta bassa</option>
+        <option value="no">🔴 Urgente / Esaurito</option>
+      </select>
+      <button class="btn bsm be" onclick="resetF(['f-con-stato']);document.getElementById('f-con-cli').value='';rConsegne()">✕ Reset</button>
+    </div>
+    <table id="t-con"><thead><tr>
+      <th>Data</th><th>Cliente</th><th>SN / Macchina</th><th>Consumabile consegnato</th><th>Qtà</th><th>Scorta cliente</th><th>Note</th><th class="np"></th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<!-- MODAL STORIA MACCHINA -->
+<div id="m-storia" class="ov">
+<div class="mbox" style="width:820px">
+  <div class="mhd"><h2 id="storia-tit">Storia macchina</h2><button class="btn bsm" onclick="chiudi('m-storia')">✕</button></div>
+  <div id="storia-body"></div>
+</div></div>
+
+<!-- MODAL SOSTITUZIONE MACCHINA IN CONTRATTO -->
+<div id="m-sosmac" class="ov">
+<div class="mbox" style="width:660px">
+  <div class="mhd"><h2>Sostituzione macchina nel contratto</h2><button class="btn bsm" onclick="chiudi('m-sosmac')">✕</button></div>
+  <div class="ib ib-amber">⚠ La macchina attuale uscirà dal contratto. La nuova macchina la sostituisce mantenendo lo stesso contratto e prezzi. I contatori vengono tracciati.</div>
+  <input type="hidden" id="sm-ctrid">
+  <div class="ff" style="margin-top:8px"><label>Contratto</label><input id="sm-ctr-info" readonly style="background:#f8f7f5"></div>
+  <div class="fr">
+    <div><label>Contatore BN uscita vecchia macchina</label><input id="sm-old-bn" type="number" min="0" value="0"></div>
+    <div><label>Contatore Colore uscita vecchia macchina</label><input id="sm-old-col" type="number" min="0" value="0"></div>
+  </div>
+  <div class="fr">
+    <div><label>Data sostituzione</label><input id="sm-dat" type="date"></div>
+    <div><label>Nuova macchina (seriale) *</label><select id="sm-newmac"><option value="">— seleziona —</option></select></div>
+  </div>
+  <div id="sm-newmac-info" class="ib ib-gray">Seleziona la nuova macchina</div>
+  <div class="fr">
+    <div><label>Contatore BN ingresso nuova macchina</label><input id="sm-new-bn" type="number" min="0" value="0"></div>
+    <div><label>Contatore Colore ingresso nuova macchina</label><input id="sm-new-col" type="number" min="0" value="0"></div>
+  </div>
+  <div class="ff"><label>Motivo sostituzione</label><input id="sm-mot" placeholder="es. Guasto irreparabile, scheda madre bruciata"></div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-sosmac')">Annulla</button>
+    <button class="btn bp" onclick="salvaSosMac()">Conferma sostituzione</button>
+  </div>
+</div></div>
+
+<!-- MODAL CONSEGNA RICAMBIO -->
+<div id="m-con" class="ov">
+<div class="mbox" style="width:620px">
+  <div class="mhd"><h2 id="con-tit">Consegna ricambio al cliente</h2><button class="btn bsm" onclick="chiudi('m-con')">✕</button></div>
+  <input type="hidden" id="con-id">
+  <div class="fr">
+    <div><label>Data consegna *</label><input id="con-dat" type="date"></div>
+    <div><label>Contratto / Macchina *</label><select id="con-ctr" onchange="aggConSlots()"><option value="">— seleziona —</option></select></div>
+  </div>
+  <div id="con-mac-info" class="ib ib-gray">Seleziona un contratto</div>
+  <div class="fr">
+    <div><label>Consumabile consegnato *</label><select id="con-comp"><option value="">— seleziona —</option></select></div>
+    <div><label>Quantità</label><input id="con-qty" type="number" min="1" value="1"></div>
+  </div>
+  <div class="ff"><label>Stato scorta cliente dopo questa consegna</label>
+    <select id="con-scorta">
+      <option value="ok">✅ In deposito — il cliente ha il ricambio disponibile</option>
+      <option value="low">⚠️ Scorta bassa — consegnato ma quasi esaurito</option>
+      <option value="no">🔴 Esaurito / Da portare urgentemente</option>
+    </select>
+  </div>
+  <div class="ff"><label>Note</label><input id="con-note" placeholder="es. Consegnato 1 toner nero + 1 kit tamburo, cliente avvisato urgenza colore"></div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-con')">Annulla</button>
+    <button class="btn bp" onclick="salvaConsegna()">Salva</button>
+  </div>
+</div></div>
+
+<!-- MODAL RICALCOLO LETTURE -->
+<div id="m-ricalc" class="ov">
+<div class="mbox" style="width:760px">
+  <div class="mhd">
+    <h2>Ricalcolo importi letture</h2>
+    <button class="btn bsm" onclick="chiudi('m-ricalc')">✕</button>
+  </div>
+  <div id="ricalc-info" class="ib ib-amber" style="margin-bottom:10px"></div>
+  <div class="ib ib-blue" style="margin-bottom:12px">
+    Seleziona le letture da ricalcolare con i nuovi prezzi. Le letture <b>non selezionate</b> manterranno i valori storici originali.
+  </div>
+
+  <!-- filtro date -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+    <span style="font-size:12px;color:#666;font-weight:600">Filtra per periodo:</span>
+    <input type="month" id="rc-dal" placeholder="Dal" style="width:130px;padding:5px 8px;font-size:12px;border-radius:6px;border:1px solid #dddbd8">
+    <input type="month" id="rc-al" placeholder="Al" style="width:130px;padding:5px 8px;font-size:12px;border-radius:6px;border:1px solid #dddbd8">
+    <button class="btn bsm be" onclick="rcFiltro()">Filtra</button>
+    <div style="flex:1"></div>
+    <button class="btn bsm be" onclick="rcSelAll(true)">☑ Tutte</button>
+    <button class="btn bsm be" onclick="rcSelAll(false)">☐ Nessuna</button>
+  </div>
+
+  <!-- tabella letture -->
+  <div style="max-height:320px;overflow-y:auto;border:1px solid #e0dedd;border-radius:8px">
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead><tr style="position:sticky;top:0;background:#f4f2ef;z-index:1">
+        <th style="padding:7px 10px;text-align:center;width:36px"><input type="checkbox" id="rc-all-cb" onchange="rcSelAll(this.checked)" style="accent-color:#2878c8"></th>
+        <th style="padding:7px 10px;text-align:left">Periodo</th>
+        <th style="padding:7px 10px;text-align:right">BN fatt.</th>
+        <th style="padding:7px 10px;text-align:right">Col. fatt.</th>
+        <th style="padding:7px 10px;text-align:right">Canone att.</th>
+        <th style="padding:7px 10px;text-align:right;color:#c03030">Totale att.</th>
+        <th style="padding:7px 10px;text-align:right;color:#1a6030">Canone nuovo</th>
+        <th style="padding:7px 10px;text-align:right;color:#1a6030">Totale nuovo</th>
+        <th style="padding:7px 10px;text-align:right">Differenza</th>
+      </tr></thead>
+      <tbody id="rc-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- totali ricalcolo -->
+  <div id="rc-totali" style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"></div>
+
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-ricalc')">Chiudi senza modificare</button>
+    <button class="btn bp" onclick="eseguiRicalcolo()">✓ Applica ricalcolo selezionato</button>
+  </div>
+</div></div>
+
+<!-- MODAL LETTURA AUTONOMA (macchina in magazzino / uso interno) -->
+<div id="m-letA" class="ov">
+<div class="mbox" style="width:600px">
+  <div class="mhd"><h2>Lettura autonoma — uso interno / magazzino</h2><button class="btn bsm" onclick="chiudi('m-letA')">✕</button></div>
+  <div class="ib ib-purple">Registra copie effettuate da una macchina in magazzino (uso interno, test, demo). Non legate a nessun contratto cliente.</div>
+  <input type="hidden" id="la-edit-id" value="">
+  <div class="fr">
+    <div><label>Macchina (seriale) *</label><select id="la-mac"><option value="">— seleziona —</option></select></div>
+    <div><label>Data lettura</label><input id="la-dat" type="date"></div>
+  </div>
+  <div class="fr3">
+    <div><label>Mese inizio *</label><input type="month" id="la-ini" oninput="calcMesiA()"></div>
+    <div><label>Mese fine *</label><input type="month" id="la-fin" oninput="calcMesiA()"></div>
+    <div><label>Mesi (auto)</label><input id="la-mes" type="number" readonly value="1"></div>
+  </div>
+  <div class="fr">
+    <div><label>Contatore BN inizio</label><input id="la-bni" type="number" min="0" value="0"></div>
+    <div><label>Contatore BN fine</label><input id="la-bnf" type="number" min="0" value="0"></div>
+  </div>
+  <div class="fr">
+    <div><label>Contatore Colore inizio</label><input id="la-coi" type="number" min="0" value="0"></div>
+    <div><label>Contatore Colore fine</label><input id="la-cof" type="number" min="0" value="0"></div>
+  </div>
+  <div class="ff"><label>Note / descrizione utilizzo</label><input id="la-nt" placeholder="es. Demo cliente Rossi, test dopo manutenzione, uso ufficio interno..."></div>
+  <hr class="dv">
+  <div style="display:flex;gap:8px;justify-content:flex-end">
+    <button class="btn" onclick="chiudi('m-letA')">Annulla</button>
+    <button class="btn bp" onclick="salvaLetA()">Salva lettura</button>
+  </div>
+</div></div>
+
+<script>
+// ===== DATABASE =====
+const SK='pmv5';
+let DB={comp:[],mod:[],cli:[],mag:[],ctr:[],let:[],sos:[]};
+function load(){try{const r=localStorage.getItem(SK);if(r)DB=JSON.parse(r);}catch(e){}if(!DB.letA)DB.letA=[];if(!DB.consegne)DB.consegne=[];rAll();}
+function save(){try{localStorage.setItem(SK,JSON.stringify(DB));}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+const f5=n=>parseFloat(n||0).toFixed(5);
+const fD=d=>{if(!d||d==='—')return d||'—';const p=d.split('-');return p.length===3?`${p[2]}-${p[1]}-${p[0]}`:d;};
+// ── Sort & filter helpers ──
+const _sortState={};
+function sortT(tid,col,th){
+  const tbl=document.getElementById(tid);if(!tbl)return;
+  const key=tid+'_'+col;
+  const cur=_sortState[key]||'none';
+  const dir=cur==='asc'?'desc':'asc';
+  Object.keys(_sortState).forEach(k=>{if(k.startsWith(tid))_sortState[k]='none';});
+  _sortState[key]=dir;
+  tbl.querySelectorAll('th.sort').forEach(t=>{t.classList.remove('asc','desc');});
+  th.classList.add(dir);
+  const rows=Array.from(tbl.querySelectorAll('tbody tr'));
+  rows.sort((a,b)=>{
+    const ca=a.cells[col],cb=b.cells[col];
+    // prefer data-sort attribute (clean value set at render time)
+    const at=ca?(ca.dataset.sv!==undefined?ca.dataset.sv:ca.textContent.replace(/\s+/g,' ').trim()):'';
+    const bt=cb?(cb.dataset.sv!==undefined?cb.dataset.sv:cb.textContent.replace(/\s+/g,' ').trim()):'';
+    // numeric sort only if value is purely numeric (no letters)
+    const numOnly=/^\s*-?[\d.,]+\s*$/.test(at)&&/^\s*-?[\d.,]+\s*$/.test(bt);
+    const an=numOnly?parseFloat(at.replace(',','.')):NaN;
+    const bn=numOnly?parseFloat(bt.replace(',','.')):NaN;
+    let cmp;
+    if(numOnly&&!isNaN(an)&&!isNaN(bn)){cmp=an-bn;}
+    else{cmp=at.localeCompare(bt,'it',{sensitivity:'base',numeric:true});}
+    return dir==='asc'?cmp:-cmp;
+  });
+  const tb=tbl.querySelector('tbody');
+  rows.forEach(r=>tb.appendChild(r));
+}
+function resetF(ids){ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});}
+function resetCtrF(){
+  resetF(['f-ctr-stato']);
+  const c=document.getElementById('f-ctr-cli');if(c)c.value='';
+  const t=document.getElementById('f-ctr-tipo');if(t)t.value='';
+}
+function gv(id){const el=document.getElementById(id);return el?el.value:'';}
+const fE=n=>'€ '+parseFloat(n||0).toFixed(2);
+const fN=n=>parseInt(n||0).toLocaleString('it-IT');
+function esporta(){const b=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pm_v5_'+new Date().toISOString().slice(0,10)+'.json';a.click();}
+function importa(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{DB=JSON.parse(e.target.result);save();rAll();alert('Dati importati.');}catch(x){alert('File non valido.');}};r.readAsText(f);inp.value='';}
+
+// ===== NAV =====
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('active'));
+  const n=document.getElementById('nav-'+p);if(n)n.classList.add('active');
+  if(p==='dash')rDash();
+  if(p==='rep')fillRepSel();
+  if(p==='mag'){rMag();rLetA();}
+  if(p==='storico')fillStoricoSel();
+  if(p==='archivio')rArchivio();
+  if(p==='allerte')rAllerte();
+  if(p==='consegne')rConsegne();
+}
+function chiudi(id){document.getElementById(id).style.display='none';}
+function rAll(){rComp();rMod();rCli();rMag();rLetA();rCtr();rLet();rSos();rDash();}
+
+// ===== SLOT DEFINITIONS =====
+const SLOTS={
+  bn1:['Toner Nero'],
+  bn2:['Toner Nero','Tamburo'],
+  bn3:['Toner Nero','Tamburo','Fusore','Developer','Vaschetta recupero'],
+  col4:['Toner Nero','Toner Ciano','Toner Magenta','Toner Giallo'],
+  col4x:['Toner Nero','Toner Ciano','Toner Magenta','Toner Giallo','Cinghia','Tamburo','Fusore','Developer','Vaschetta recupero'],
+  col4d:['Toner Nero','Toner Ciano','Toner Magenta','Toner Giallo','Cinghia','Tamburo Nero','Tamburo Ciano','Tamburo Magenta','Tamburo Giallo','Fusore','Developer','Vaschetta recupero'],
+  ij1:['Cartuccia Nero'],
+  ij2:['Cartuccia Nero','Cartuccia Colore'],
+  ij4:['Cartuccia Nero','Cartuccia Ciano','Cartuccia Magenta','Cartuccia Giallo'],
+  ij4v:['Cartuccia Nero','Cartuccia Ciano','Cartuccia Magenta','Cartuccia Giallo','Vaschetta recupero'],
+  ij5:['Cartuccia Nero','Cartuccia Ciano','Cartuccia Magenta','Cartuccia Giallo','Cartuccia Foto/Gray']
+};
+const TLBL={bn1:'Laser BN toner',bn2:'Laser BN+tamburo',bn3:'Laser BN completo',col4:'Laser Col. 4T',col4x:'Laser Col.+cinghia+acc.',col4d:'Laser Col. 4 drum',ij1:'Inkjet BN',ij2:'Inkjet 2 cart.',ij4:'Inkjet 4 CMYK',ij4v:'Inkjet 4 CMYK+vaschetta',ij5:'Inkjet 5 cart.'};
+const BN_C=['Toner Nero','Cartuccia Nero','Tamburo','Tamburo Nero','Cinghia','Fusore','Developer','Vaschetta recupero'];
+const COL_C=['Toner Ciano','Toner Magenta','Toner Giallo','Cartuccia Ciano','Cartuccia Magenta','Cartuccia Giallo','Cartuccia Foto/Gray','Cartuccia Colore','Tamburo Ciano','Tamburo Magenta','Tamburo Giallo'];
+const TON_S=new Set(['Toner Nero','Toner Ciano','Toner Magenta','Toner Giallo','Cartuccia Nero','Cartuccia Ciano','Cartuccia Magenta','Cartuccia Giallo','Cartuccia Foto/Gray','Cartuccia Colore']);
+const TB={Originale:'b-blue',Compatibile:'b-amber',Ricostruito:'b-orange'};
+const CB={'Standard':'b-gray','Alta Capacità (XL)':'b-green','Extra Alta Capacità (XXL)':'b-teal','Starter (ridotta)':'b-red'};
+function isCol(t){return t.startsWith('col')||['ij2','ij4','ij4v','ij5'].includes(t);}
+function compOk(c,slot){
+  const ct=c.tipo.toLowerCase(),sl=slot.toLowerCase();
+  if(sl.startsWith('tamburo'))return ct==='tamburo';
+  if(sl==='cartuccia colore')return['cartuccia ciano','cartuccia magenta','cartuccia giallo','cartuccia foto/gray'].includes(ct);
+  return ct===sl;
+}
+function compOkForModel(c,slot,modId){
+  if(!compOk(c,slot))return false;
+  // if component has no modelli restrictions → universale → OK for all
+  if(!c.modelli||!c.modelli.length)return true;
+  return c.modelli.includes(modId);
+}
+function calcCC(m,pct){
+  const f=pct/5;let bn=0,col=0;
+  m.comp.forEach(c=>{
+    const isTon=TON_S.has(c.slot);
+    const cc=isTon?c.cc*f:c.cc;
+    if(BN_C.includes(c.slot)||c.slot.startsWith('Tamburo'))bn+=cc;
+    else if(COL_C.includes(c.slot))col+=cc;
+  });
+  return{bn,col:isCol(m.tipo)?(bn+col):null};
+}
+
+// ===== COMPONENTI =====
+function buildCompatList(selectedIds){
+  const div=document.getElementById('cc-modelli-list');
+  if(!DB.mod.length){div.innerHTML='<span class="mu">Nessun modello disponibile — aggiungine prima</span>';return;}
+  div.innerHTML=DB.mod.map(m=>`
+    <label class="compat-check">
+      <input type="checkbox" id="ccm_${m.id}" value="${m.id}" ${selectedIds&&selectedIds.includes(m.id)?'checked':''}>
+      <span>${m.nome} <span class="mu">(${TLBL[m.tipo]||m.tipo})</span></span>
+    </label>`).join('');
+}
+function getCompatSelected(){
+  return DB.mod.filter(m=>{const el=document.getElementById('ccm_'+m.id);return el&&el.checked;}).map(m=>m.id);
+}
+function aprComp(id){
+  document.getElementById('mc-tit').textContent=id?'Modifica componente':'Nuovo componente';
+  document.getElementById('cc-id').value=id||'';
+  if(id){
+    const c=DB.comp.find(x=>x.id===id);if(!c)return;
+    document.getElementById('cc-n').value=c.nome;
+    document.getElementById('cc-t').value=c.tipo;
+    document.getElementById('cc-tech').value=c.tech;
+    document.getElementById('cc-cap').value=c.cap;
+    document.getElementById('cc-cod').value=c.cod||'';
+    document.getElementById('cc-app').value=c.app;
+    document.getElementById('cc-co').value=c.costo;
+    document.getElementById('cc-cp').value=c.copie;
+    buildCompatList(c.modelli||[]);
+    pvComp();
+  } else {
+    ['cc-n','cc-co','cc-cp','cc-cod'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('cc-pv').textContent='Inserisci costo e resa';
+    buildCompatList([]);
+  }
+  document.getElementById('m-comp').style.display='flex';
+}
+function pvComp(){
+  const c=parseFloat(document.getElementById('cc-co').value||0);
+  const p=parseInt(document.getElementById('cc-cp').value||0);
+  const el=document.getElementById('cc-pv');
+  if(c>0&&p>0)el.innerHTML=`<b>€/copia @5%: ${f5(c/p)}</b> — ${fE(c)} ÷ ${fN(p)} copie`;
+  else el.textContent='Inserisci costo e resa per calcolare';
+}
+function salvaComp(){
+  const n=document.getElementById('cc-n').value.trim();if(!n){alert('Nome obbligatorio');return;}
+  const co=parseFloat(document.getElementById('cc-co').value||0);
+  const cp=parseInt(document.getElementById('cc-cp').value||0);
+  if(co<=0||cp<=0){alert('Costo e resa devono essere > 0');return;}
+  const id=document.getElementById('cc-id').value;
+  const obj={nome:n,tipo:document.getElementById('cc-t').value,tech:document.getElementById('cc-tech').value,
+    cap:document.getElementById('cc-cap').value,app:document.getElementById('cc-app').value,
+    cod:document.getElementById('cc-cod').value,costo:co,copie:cp,cc:co/cp,
+    modelli:getCompatSelected()};
+  if(id){const i=DB.comp.findIndex(x=>x.id===id);if(i>=0)DB.comp[i]={...DB.comp[i],...obj};}
+  else DB.comp.push({id:uid(),...obj});
+  save();rComp();chiudi('m-comp');
+}
+function rComp(){
+  const tb=document.querySelector('#t-comp tbody');
+  const q=(gv('f-comp-q')||'').toLowerCase();
+  const ft=gv('f-comp-t');const ftech=gv('f-comp-tech');
+  let data=DB.comp.filter(c=>{
+    if(ft&&c.tipo!==ft)return false;
+    if(ftech&&c.tech!==ftech)return false;
+    if(q&&!c.nome.toLowerCase().includes(q)&&!(c.cod||'').toLowerCase().includes(q))return false;
+    return true;
+  });
+  if(!data.length){tb.innerHTML='<tr><td colspan="8"><div class="emp"><div class="empi">⬡</div>Nessun componente trovato</div></td></tr>';return;}
+  tb.innerHTML=data.map(c=>{
+    const nMod=c.modelli&&c.modelli.length;
+    const modBadge=nMod
+      ?`<span class="compat-badge cb-ok" title="${c.modelli.map(id=>{const m=DB.mod.find(x=>x.id===id);return m?m.nome:id;}).join(', ')}">🔗 ${nMod} modelli</span>`
+      :`<span class="compat-badge cb-all">universale</span>`;
+    return`<tr>
+    <td data-sv="${c.nome}"><b>${c.nome}</b>${c.cod?`<span class="mu">${c.cod}</span>`:''}</td>
+    <td data-sv="${c.tipo}"><span class="bdg b-gray">${c.tipo}</span></td>
+    <td data-sv="${c.cap}"><span class="bdg ${CB[c.cap]||'b-gray'}">${c.cap}</span></td>
+    <td data-sv="${c.tech}"><span class="bdg ${TB[c.tech]||'b-gray'}">${c.tech}</span></td>
+    <td data-sv="${c.costo}" style="text-align:right">${fE(c.costo)}<span class="mu">${fN(c.copie)} cop.</span></td>
+    <td data-sv="${c.cc}" class="hl" style="text-align:right;font-size:13px">€ ${f5(c.cc)}</td>
+    <td>${modBadge}</td>
+    <td class="np" style="white-space:nowrap">
+      <button class="btn bsm be" onclick="aprComp('${c.id}')">✎</button>
+      <button class="btn bsm bd" onclick="delComp('${c.id}')">✕</button>
+    </td></tr>`;}).join('');
+}
+function delComp(id){if(!confirm('Eliminare componente?'))return;DB.comp=DB.comp.filter(x=>x.id!==id);save();rComp();}
+
+// ===== MODELLI =====
+function aprMod(id){
+  document.getElementById('mm-tit').textContent=id?'Modifica modello':'Nuovo modello';
+  document.getElementById('mm-id').value=id||'';
+  if(id){
+    const m=DB.mod.find(x=>x.id===id);if(!m)return;
+    document.getElementById('mm-n').value=m.nome;
+    document.getElementById('mm-t').value=m.tipo;
+    aggSlots();
+    setTimeout(()=>{
+      m.comp.forEach(c=>{
+        const el=document.getElementById('ms_'+c.slot.replace(/[\s\/]/g,'_'));
+        if(el)el.value=c.cid;
+      });
+      pvMod();
+    },60);
+  } else {
+    document.getElementById('mm-n').value='';
+    aggSlots();
+  }
+  document.getElementById('m-mod').style.display='flex';
+}
+function aggSlots(){
+  const tipo=document.getElementById('mm-t').value;
+  const slots=SLOTS[tipo]||[];
+  document.getElementById('mm-slots').innerHTML=slots.map(slot=>{
+    const opts=DB.comp.filter(c=>compOk(c,slot)).map(c=>`<option value="${c.id}">${c.nome} (${c.tech}, ${c.cap})</option>`).join('');
+    const sid='ms_'+slot.replace(/[\s\/]/g,'_');
+    return `<div class="srow">
+      <span class="sl">${slot}</span>
+      <select id="${sid}" onchange="pvMod()"><option value="">— non assegnato —</option>${opts}</select>
+      <span id="${sid}_c" style="font-size:12px;color:#2878c8;text-align:right">—</span>
+      <span id="${sid}_t" style="font-size:11px;color:#888;text-align:right">—</span>
+    </div>`;
+  }).join('');
+  pvMod();
+}
+function pvMod(){
+  const tipo=document.getElementById('mm-t').value;
+  const slots=SLOTS[tipo]||[];
+  let bn=0,col=0;
+  slots.forEach(slot=>{
+    const sid='ms_'+slot.replace(/[\s\/]/g,'_');
+    const el=document.getElementById(sid);if(!el||!el.value)return;
+    const c=DB.comp.find(x=>x.id===el.value);if(!c)return;
+    document.getElementById(sid+'_c').textContent='€ '+f5(c.cc);
+    document.getElementById(sid+'_t').textContent=c.tech;
+    if(BN_C.includes(slot)||slot.startsWith('Tamburo'))bn+=c.cc;
+    else if(COL_C.includes(slot))col+=c.cc;
+  });
+  const el=document.getElementById('mm-pv');
+  el.innerHTML=isCol(tipo)?`<b>CC BN @5%: € ${f5(bn)}</b> &nbsp;|&nbsp; <b>CC Colore @5%: € ${f5(bn+col)}</b>`:`<b>CC BN @5%: € ${f5(bn)}</b>`;
+}
+function salvaMod(){
+  const n=document.getElementById('mm-n').value.trim();if(!n){alert('Nome obbligatorio');return;}
+  const tipo=document.getElementById('mm-t').value;
+  const slots=SLOTS[tipo]||[];
+  let bn=0,col=0,comp=[];
+  slots.forEach(slot=>{
+    const sid='ms_'+slot.replace(/[\s\/]/g,'_');
+    const el=document.getElementById(sid);if(!el||!el.value)return;
+    const c=DB.comp.find(x=>x.id===el.value);if(!c)return;
+    comp.push({slot,cid:c.id,nome:c.nome,cc:c.cc,tech:c.tech,cap:c.cap});
+    if(BN_C.includes(slot)||slot.startsWith('Tamburo'))bn+=c.cc;
+    else if(COL_C.includes(slot))col+=c.cc;
+  });
+  if(!comp.length){alert('Assegna almeno un componente');return;}
+  const id=document.getElementById('mm-id').value;
+  const obj={nome:n,tipo,ccBN:bn,ccCol:isCol(tipo)?(bn+col):null,slots,comp};
+  if(id){const i=DB.mod.findIndex(x=>x.id===id);if(i>=0)DB.mod[i]={...DB.mod[i],...obj};}
+  else DB.mod.push({id:uid(),...obj});
+  save();rMod();chiudi('m-mod');
+}
+function rMod(){
+  const tb=document.querySelector('#t-mod tbody');
+  const q=(gv('f-mod-q')||'').toLowerCase();
+  const ft=gv('f-mod-t');
+  let data=DB.mod.filter(m=>{
+    if(ft&&!m.tipo.startsWith(ft))return false;
+    if(q&&!m.nome.toLowerCase().includes(q))return false;
+    return true;
+  });
+  if(!data.length){tb.innerHTML='<tr><td colspan="6"><div class="emp"><div class="empi">◈</div>Nessun modello trovato</div></td></tr>';return;}
+  tb.innerHTML=data.map(m=>`<tr>
+    <td data-sv="${m.nome}"><b>${m.nome}</b></td>
+    <td data-sv="${TLBL[m.tipo]||m.tipo}"><span class="bdg b-gray">${TLBL[m.tipo]||m.tipo}</span></td>
+    <td data-sv="${m.ccBN}" class="hl">€ ${f5(m.ccBN)}</td>
+    <td data-sv="${m.ccCol!==null?m.ccCol:-1}">${m.ccCol!==null?`<span class="hl">€ ${f5(m.ccCol)}</span>`:'<span class="mu">—</span>'}</td>
+    <td><span class="bdg b-purple">${m.comp.length} slot</span></td>
+    <td class="np" style="white-space:nowrap">
+      <button class="btn bsm be" onclick="aprMod('${m.id}')">✎</button>
+      <button class="btn bsm bd" onclick="delMod('${m.id}')">✕</button>
+    </td></tr>`).join('');
+}
+function delMod(id){if(!confirm('Eliminare?'))return;DB.mod=DB.mod.filter(x=>x.id!==id);save();rMod();}
+
+// ===== CLIENTI =====
+function aprCli(id){
+  document.getElementById('mcl-tit').textContent=id?'Modifica cliente':'Nuovo cliente';
+  document.getElementById('cl-id').value=id||'';
+  if(id){
+    const c=DB.cli.find(x=>x.id===id);if(!c)return;
+    document.getElementById('cl-n').value=c.nome||'';
+    document.getElementById('cl-p').value=c.piva||'';
+    document.getElementById('cl-e').value=c.email||'';
+    document.getElementById('cl-t').value=c.tel||'';
+    document.getElementById('cl-i').value=c.ind||'';
+    document.getElementById('cl-r').value=c.ref||'';
+    document.getElementById('cl-no').value=c.note||'';
+  } else {
+    ['cl-n','cl-p','cl-e','cl-t','cl-i','cl-r','cl-no'].forEach(i=>document.getElementById(i).value='');
+  }
+  document.getElementById('m-cli').style.display='flex';
+}
+function salvaCli(){
+  const n=document.getElementById('cl-n').value.trim();if(!n){alert('Ragione sociale obbligatoria');return;}
+  const id=document.getElementById('cl-id').value;
+  const obj={nome:n,piva:document.getElementById('cl-p').value,email:document.getElementById('cl-e').value,
+    tel:document.getElementById('cl-t').value,ind:document.getElementById('cl-i').value,
+    ref:document.getElementById('cl-r').value,note:document.getElementById('cl-no').value};
+  if(id){const i=DB.cli.findIndex(x=>x.id===id);if(i>=0)DB.cli[i]={...DB.cli[i],...obj};}
+  else DB.cli.push({id:uid(),...obj});
+  save();rCli();chiudi('m-cli');
+}
+function rCli(){
+  const tb=document.querySelector('#t-cli tbody');
+  const q=(gv('f-cli-q')||'').toLowerCase();
+  let data=DB.cli.filter(c=>{
+    if(!q)return true;
+    return c.nome.toLowerCase().includes(q)||(c.piva||'').includes(q)||(c.email||'').toLowerCase().includes(q);
+  });
+  if(!data.length){tb.innerHTML='<tr><td colspan="8"><div class="emp"><div class="empi">◉</div>Nessun cliente trovato</div></td></tr>';return;}
+  tb.innerHTML=data.map(c=>{
+    const n=DB.ctr.filter(x=>x.cliId===c.id).length;
+    return`<tr>
+    <td data-sv="${c.nome}"><b>${c.nome}</b>${c.note?`<span class="mu">${c.note}</span>`:''}</td>
+    <td>${c.piva||'—'}</td>
+    <td>${c.email?`<a href="mailto:${c.email}" style="color:#2878c8">${c.email}</a>`:'—'}</td>
+    <td>${c.tel||'—'}</td>
+    <td>${c.ind||'—'}</td>
+    <td>${c.ref||'—'}</td>
+    <td data-sv="${n}"><span class="bdg b-blue">${n}</span></td>
+    <td class="np" style="white-space:nowrap">
+      <button class="btn bsm be" onclick="aprCli('${c.id}')">✎</button>
+      <button class="btn bsm bd" onclick="delCli('${c.id}')">✕</button>
+    </td></tr>`;
+  }).join('');
+}
+function delCli(id){if(!confirm('Eliminare?'))return;DB.cli=DB.cli.filter(x=>x.id!==id);save();rCli();}
+
+// ===== MAGAZZINO =====
+function aprMac(id){
+  document.getElementById('mmac-tit').textContent=id?'Modifica macchina':'Aggiungi macchina';
+  document.getElementById('mac-id').value=id||'';
+  const sm=document.getElementById('mac-mod');
+  sm.innerHTML='<option value="">— seleziona —</option>'+DB.mod.map(m=>`<option value="${m.id}">${m.nome}</option>`).join('');
+  if(id){
+    const mac=DB.mag.find(x=>x.id===id);if(!mac)return;
+    document.getElementById('mac-sn').value=mac.sn;
+    sm.value=mac.modId;
+    document.getElementById('mac-bn').value=mac.cBN;
+    document.getElementById('mac-col').value=mac.cCol||0;
+    document.getElementById('mac-nt').value=mac.note||'';
+    document.getElementById('mac-covbn').value=mac.covBN||'';
+    document.getElementById('mac-covcol').value=mac.covCol||'';
+    aggMacSlots();
+    setTimeout(()=>{
+      mac.cons.forEach(cb=>{
+        const sid='macs_'+cb.slot.replace(/[\s\/]/g,'_');
+        const el=document.getElementById(sid);const re=document.getElementById(sid+'_r');
+        if(el)el.value=cb.cid;if(re)re.value=cb.res;
+      });
+    },60);
+  } else {
+    ['mac-sn','mac-nt','mac-covbn','mac-covcol'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('mac-bn').value=0;
+    document.getElementById('mac-col').value=0;
+    document.getElementById('mac-slots').innerHTML='';
+  }
+  document.getElementById('m-mac').style.display='flex';
+}
+function aggMacSlots(){
+  const mid=document.getElementById('mac-mod').value;
+  const m=DB.mod.find(x=>x.id===mid);
+  const cont=document.getElementById('mac-slots');
+  if(!m){cont.innerHTML='';return;}
+  cont.innerHTML=(m.slots||[]).map(slot=>{
+    const match=DB.comp.filter(c=>compOk(c,slot));
+    const def=m.comp.find(x=>x.slot===slot);
+    const opts=match.map(c=>`<option value="${c.id}" ${def&&def.cid===c.id?'selected':''}>${c.nome} (${c.tech}, ${c.cap})</option>`).join('');
+    const sid='macs_'+slot.replace(/[\s\/]/g,'_');
+    return `<div class="crow">
+      <span class="sl">${slot}</span>
+      <select id="${sid}"><option value="">— non montato —</option>${opts}</select>
+      <div style="text-align:center">
+        <input type="number" id="${sid}_r" min="0" max="100" value="100" style="width:66px;text-align:right">
+        <div class="mu" style="margin-top:1px">% residuo</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function salvaMac(){
+  const sn=document.getElementById('mac-sn').value.trim();
+  const mid=document.getElementById('mac-mod').value;
+  if(!sn||!mid){alert('Seriale e modello obbligatori');return;}
+  const id=document.getElementById('mac-id').value;
+  if(!id&&DB.mag.find(x=>x.sn===sn)){alert('Seriale già presente');return;}
+  const m=DB.mod.find(x=>x.id===mid);
+  const cons=[];
+  (m.slots||[]).forEach(slot=>{
+    const sid='macs_'+slot.replace(/[\s\/]/g,'_');
+    const el=document.getElementById(sid);const re=document.getElementById(sid+'_r');
+    if(!el||!el.value)return;
+    const c=DB.comp.find(x=>x.id===el.value);if(!c)return;
+    cons.push({slot,cid:c.id,nome:c.nome,tech:c.tech,cap:c.cap,res:Math.min(100,Math.max(0,parseInt(re?re.value:100)||100))});
+  });
+  const obj={sn,modId:mid,cBN:parseInt(document.getElementById('mac-bn').value||0),
+    cCol:parseInt(document.getElementById('mac-col').value||0),
+    note:document.getElementById('mac-nt').value,
+    covBN:parseFloat(document.getElementById('mac-covbn').value||0)||null,
+    covCol:parseFloat(document.getElementById('mac-covcol').value||0)||null,
+    cons,stato:'disponibile'};
+  if(id){const i=DB.mag.findIndex(x=>x.id===id);if(i>=0)DB.mag[i]={...DB.mag[i],...obj};}
+  else DB.mag.push({id:uid(),...obj});
+  save();rMag();rLetA();chiudi('m-mac');
+}
+function statMac(mac){
+  if(mac.venduta)return{cls:'b-red',lbl:'Venduta'};
+  const inUso=DB.ctr.find(ct=>ct.macId===mac.id&&ct.attivo);
+  if(inUso)return{cls:'b-amber',lbl:'In noleggio'};
+  return{cls:'b-green',lbl:'Disponibile'};
+}
+function rMag(){
+  const tb=document.querySelector('#t-mag tbody');
+  // filter applied below
+  const qm=(gv('f-mag-q')||'').toLowerCase();
+  const fs=gv('f-mag-s');
+  let magData=DB.mag.filter(mac=>{
+    if(mac.venduta)return false;
+    const m=DB.mod.find(x=>x.id===mac.modId);
+    if(qm&&!mac.sn.toLowerCase().includes(qm)&&!(m&&m.nome.toLowerCase().includes(qm)))return false;
+    const inUso=DB.ctr.find(ct=>ct.macId===mac.id&&ct.attivo);
+    if(fs==='disp'&&inUso)return false;
+    if(fs==='nol'&&!inUso)return false;
+    return true;
+  });
+  if(!magData.length){tb.innerHTML='<tr><td colspan="8"><div class="emp"><div class="empi">◫</div>Nessuna macchina trovata</div></td></tr>';return;}
+  tb.innerHTML=magData.map(mac=>{
+    const m=DB.mod.find(x=>x.id===mac.modId);
+    const st=statMac(mac);
+    const consHtml=mac.cons.map(c=>{
+      const p=c.res;
+      const col=p<=5?'#c03030':p<=15?'#d06020':p<=25?'#c09020':p>50?'#28a060':'#d08020';
+      const bg=p<=5?'#fff0f0':p<=15?'#fff6f0':p<=25?'#fffbf0':'transparent';
+      const icon=p<=5?'🔴':p<=15?'🟠':p<=25?'🟡':'';
+      return`<span style="font-size:11px;display:inline-block;margin-right:6px;white-space:nowrap;background:${bg};padding:1px 5px;border-radius:4px">${icon}<b>${c.slot}:</b> ${c.nome} <b style="color:${col}">${p}%</b></span>`;
+    }).join('')||'<span class="mu">nessuno</span>';
+    const canEdit=!mac.venduta;
+    return`<tr>
+      <td data-sv="${mac.sn}"><b>${mac.sn}</b></td>
+      <td data-sv="${m?m.nome:''}" style="font-size:12px">${m?m.nome:'—'}</td>
+      <td data-sv="${st.lbl}">
+        <span class="bdg ${st.cls}">${st.lbl}</span>
+        ${(()=>{
+          if(mac.venduta)return'';
+          const urgM=mac.cons.filter(c=>c.res<=5).length;
+          const attM=mac.cons.filter(c=>c.res>5&&c.res<=15).length;
+          const avvM=mac.cons.filter(c=>c.res>15&&c.res<=25).length;
+          if(urgM>0)return`<br><span class="bdg al-5" style="margin-top:2px">🔴 ${urgM} urgenti</span>`;
+          if(attM>0)return`<br><span class="bdg al-15" style="margin-top:2px">🟠 ${attM} attenzione</span>`;
+          if(avvM>0)return`<br><span class="bdg al-25" style="margin-top:2px">🟡 ${avvM} avvisi</span>`;
+          return'';
+        })()}
+      </td>
+      <td data-sv="${mac.cBN}">${fN(mac.cBN)}</td>
+      <td>${mac.cCol?fN(mac.cCol):'—'}</td>
+      <td style="max-width:340px;line-height:2">${consHtml}</td>
+      <td class="mu">${mac.note||'—'}${mac.covBN?`<br><span style="font-size:11px;color:#5030a8">📊 BN ${mac.covBN}%${mac.covCol?' | Col '+mac.covCol+'%':''}</span>`:''}</td>
+      <td class="np" style="white-space:nowrap">
+        <button class="btn bsm" style="background:#eaf4ff;border-color:#b8d4f4;color:#1a5fa8" onclick="apriStoriaMac('${mac.id}')" title="Storia noleggi">📋</button>
+        ${canEdit?`<button class="btn bsm be" onclick="aprMac('${mac.id}')">✎</button>`:''}
+        ${!mac.venduta&&!DB.ctr.find(ct=>ct.macId===mac.id&&ct.attivo)?`<button class="btn bsm" style="background:#fff8e0;border-color:#f0d870;color:#7a5800" onclick="vendiMac('${mac.id}')" title="Segna come venduta">💶 Vendi</button>`:''}
+        ${mac.venduta?`<button class="btn bsm be" onclick="riportaMac('${mac.id}')" title="Riporta in magazzino">↩ Ripristina</button>`:''}
+        <button class="btn bsm bd" onclick="delMac('${mac.id}')">✕</button>
+      </td></tr>`;
+  }).join('');
+}
+function vendiMac(id){
+  const mac=DB.mag.find(x=>x.id===id);if(!mac)return;
+  const data=prompt(`Data vendita macchina ${mac.sn} (AAAA-MM-GG):`, new Date().toISOString().slice(0,10));
+  if(data===null)return;
+  const note=prompt('Note vendita (acquirente, prezzo, ecc.) — facoltativo:','') || '';
+  mac.venduta=true;
+  mac.dataVendita=data;
+  mac.noteVendita=note;
+  save();rMag();rArchivio();
+}
+function riportaMac(id){
+  const mac=DB.mag.find(x=>x.id===id);if(!mac)return;
+  if(!confirm(`Ripristinare la macchina ${mac.sn} nel magazzino attivo?`))return;
+  mac.venduta=false;mac.dataVendita=null;mac.noteVendita='';
+  save();rMag();rArchivio();
+}
+function delMac(id){if(!confirm('Eliminare macchina?'))return;DB.mag=DB.mag.filter(x=>x.id!==id);save();rMag();}
+
+// ===== CONTRATTI =====
+function fillCtrSel(editId){
+  const sc=document.getElementById('ctr-cli');
+  sc.innerHTML='<option value="">— seleziona —</option>'+DB.cli.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
+  const sm=document.getElementById('ctr-mac');
+  sm.innerHTML='<option value="">— seleziona —</option>'+DB.mag.filter(mac=>{
+    if(mac.venduta)return false;
+    const inUso=DB.ctr.find(ct=>ct.macId===mac.id&&ct.attivo&&ct.id!==editId);
+    return !inUso;
+  }).map(mac=>{
+    const m=DB.mod.find(x=>x.id===mac.modId);
+    return`<option value="${mac.id}">[SN: ${mac.sn}] ${m?m.nome:'?'}</option>`;
+  }).join('');
+}
+function aprCtr(id){
+  document.getElementById('mctr-tit').textContent=id?'Modifica contratto':'Nuovo contratto';
+  document.getElementById('ctr-id').value=id||'';
+  fillCtrSel(id||'');
+  if(id){
+    const ct=DB.ctr.find(x=>x.id===id);if(!ct)return;
+    // aggiungi macchina corrente all'elenco se necessario
+    const sm=document.getElementById('ctr-mac');
+    if(!sm.querySelector(`option[value="${ct.macId}"]`)){
+      const mac=DB.mag.find(x=>x.id===ct.macId);
+      if(mac){const m=DB.mod.find(x=>x.id===mac.modId);const o=document.createElement('option');o.value=mac.id;o.textContent=`[SN: ${mac.sn}] ${m?m.nome:'?'}`;sm.appendChild(o);}
+    }
+    document.getElementById('ctr-cli').value=ct.cliId;
+    sm.value=ct.macId;
+    document.getElementById('ctr-ubi').value=ct.ubi||'';
+    document.getElementById('ctr-ini').value=ct.ini||'';
+    document.getElementById('ctr-dur').value=ct.dur;
+    document.getElementById('ctr-ins').value=ct.inst||0;
+    document.getElementById('ctr-hwa').value=ct.hwa||0;
+    document.getElementById('ctr-hwm').value=ct.hwm!==undefined?ct.hwm:20;
+    document.getElementById('ctr-cop').value=ct.cop;
+    document.getElementById('ctr-copv').textContent=ct.cop.toFixed(1)+'%';
+    document.getElementById('ctr-can').value=ct.canone;
+    document.getElementById('ctr-mbn').value=ct.minBN;
+    document.getElementById('ctr-pbn').value=ct.pBN||'';
+    document.getElementById('ctr-mcol').value=ct.minCol||0;
+    document.getElementById('ctr-pcol').value=ct.pCol||'';
+    aggCtrMac();aggCop();calcHW();
+  } else {
+    ['ctr-ubi','ctr-ini'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('ctr-dur').value=24;
+    document.getElementById('ctr-ins').value=0;
+    document.getElementById('ctr-hwa').value=0;
+    document.getElementById('ctr-hwm').value=20;
+    document.getElementById('ctr-cop').value=5;
+    document.getElementById('ctr-copv').textContent='5.0%';
+    document.getElementById('ctr-can').value=0;
+    document.getElementById('ctr-mbn').value=500;
+    document.getElementById('ctr-pbn').value='';
+    document.getElementById('ctr-mcol').value=100;
+    document.getElementById('ctr-pcol').value='';
+    document.getElementById('ctr-mac-info').className='ib ib-gray';
+    document.getElementById('ctr-mac-info').textContent='Seleziona una macchina';
+    document.getElementById('ctr-col-row').style.display='none';
+    document.getElementById('ctr-can-warn').style.display='none';
+    document.getElementById('hw-grid').style.display='none';
+    document.getElementById('ctr-hwq').value='';
+    document.getElementById('hw-info').className='ib ib-purple';
+    document.getElementById('hw-info').textContent='Inserisci il costo hardware per calcolare la quota mensile.';
+    document.getElementById('ctr-cop-info').className='ib ib-blue';
+    document.getElementById('ctr-cop-info').textContent='Copertura 5% — nessuna correzione toner.';
+    document.getElementById('ctr-pv').textContent='Seleziona macchina e imposta i parametri';
+  }
+  document.getElementById('m-ctr').style.display='flex';
+}
+function aggCtrMac(){
+  const macId=document.getElementById('ctr-mac').value;
+  const mac=DB.mag.find(x=>x.id===macId);
+  const info=document.getElementById('ctr-mac-info');
+  if(!mac){info.className='ib ib-gray';info.textContent='Seleziona una macchina';return;}
+  const m=DB.mod.find(x=>x.id===mac.modId);
+  info.className='ib ib-green';
+  info.innerHTML=`<b>${mac.sn}</b> — ${m?m.nome:'?'} | BN: ${fN(mac.cBN)}${mac.cCol?' | Col.: '+fN(mac.cCol):''}<br>
+    <span class="mu">${mac.cons.map(c=>`${c.slot}: ${c.nome} (${c.res}%)`).join(' | ')||'Nessun consumabile registrato'}</span>`;
+  document.getElementById('ctr-col-row').style.display=m&&isCol(m.tipo)?'grid':'none';
+  pvPrezzi();
+}
+function calcHW(){
+  const hwa=parseFloat(document.getElementById('ctr-hwa').value||0);
+  const hwm=parseFloat(document.getElementById('ctr-hwm').value||0);
+  const dur=Math.max(1,parseInt(document.getElementById('ctr-dur').value||1));
+  const info=document.getElementById('hw-info');
+  const grid=document.getElementById('hw-grid');
+  const hwqEl=document.getElementById('ctr-hwq');
+  if(hwa<=0){hwqEl.value='';info.className='ib ib-purple';info.textContent='Inserisci il costo hardware per calcolare la quota mensile.';grid.style.display='none';checkCan();return;}
+  const vTot=hwa*(1+hwm/100);
+  const qm=vTot/dur;
+  hwqEl.value=qm.toFixed(2);
+  info.className='ib ib-purple';
+  info.innerHTML=`Costo: <b>${fE(hwa)}</b> + margine ${hwm}% = <b>${fE(vTot)}</b> ÷ ${dur} mesi = <b>${fE(qm)}/mese</b>`;
+  grid.style.display='grid';
+  grid.innerHTML=`<div class="hwi"><div class="hwil">Costo acquisto</div><div class="hwiv">${fE(hwa)}</div></div>
+    <div class="hwi"><div class="hwil">+ Margine ${hwm}%</div><div class="hwiv">+ ${fE(hwa*hwm/100)}</div></div>
+    <div class="hwi"><div class="hwil">Quota / mese</div><div class="hwiv">${fE(qm)}</div></div>`;
+  checkCan();pvPrezzi();
+}
+function checkCan(){
+  const hwa=parseFloat(document.getElementById('ctr-hwa').value||0);
+  const warnEl=document.getElementById('ctr-can-warn');
+  const canEl=document.getElementById('ctr-can');
+  if(hwa<=0){warnEl.style.display='none';canEl.classList.remove('warn');return;}
+  const hwm=parseFloat(document.getElementById('ctr-hwm').value||0);
+  const dur=Math.max(1,parseInt(document.getElementById('ctr-dur').value||1));
+  const qHW=(hwa*(1+hwm/100))/dur;
+  const can=parseFloat(document.getElementById('ctr-can').value||0);
+  if(can>0&&can<qHW){
+    warnEl.style.display='block';
+    warnEl.innerHTML=`⚠ Canone ${fE(can)}/m inferiore alla quota HW ${fE(qHW)}/m — contratto in perdita sull'hardware.`;
+    canEl.classList.add('warn');
+  } else {
+    warnEl.style.display='none';canEl.classList.remove('warn');
+  }
+}
+function aggCop(){
+  const cop=parseFloat(document.getElementById('ctr-cop').value||5);
+  document.getElementById('ctr-copv').textContent=cop.toFixed(1)+'%';
+  const f=cop/5;const info=document.getElementById('ctr-cop-info');
+  if(Math.abs(f-1)<0.01){info.className='ib ib-blue';info.textContent='Copertura 5% — nessuna correzione toner.';}
+  else if(f>1){info.className='ib ib-amber';info.innerHTML=`Copertura ${cop.toFixed(1)}% — toner più veloci. Fattore ×<b>${f.toFixed(2)}</b> (+${((f-1)*100).toFixed(0)}% sui toner).`;}
+  else{info.className='ib ib-green';info.innerHTML=`Copertura ${cop.toFixed(1)}% — toner più lenti. Fattore ×<b>${f.toFixed(2)}</b> (−${((1-f)*100).toFixed(0)}%).`;}
+  pvPrezzi();
+}
+function pvPrezzi(){
+  const macId=document.getElementById('ctr-mac').value;
+  const mac=DB.mag.find(x=>x.id===macId);
+  const el=document.getElementById('ctr-pv');
+  if(!mac){el.textContent='Seleziona una macchina';return;}
+  const m=DB.mod.find(x=>x.id===mac.modId);if(!m)return;
+  const cop=parseFloat(document.getElementById('ctr-cop').value||5);
+  const hwa=parseFloat(document.getElementById('ctr-hwa').value||0);
+  const hwm=parseFloat(document.getElementById('ctr-hwm').value||0);
+  const dur=Math.max(1,parseInt(document.getElementById('ctr-dur').value||1));
+  const hwq=hwa>0?(hwa*(1+hwm/100))/dur:0;
+  const{bn,col}=calcCC(m,cop);
+  // Read free prices
+  const pBN=parseFloat(document.getElementById('ctr-pbn').value||0);
+  const pCol=parseFloat(document.getElementById('ctr-pcol').value||0);
+  // Calc margins
+  const mgBN=bn>0&&pBN>0?((pBN-bn)/bn*100):null;
+  const mgCol=col>0&&pCol>0?((pCol-col)/col*100):null;
+  // Update readonly margin fields
+  const mgBNel=document.getElementById('ctr-mbn-mg');
+  const mgColel=document.getElementById('ctr-mcol-mg');
+  if(mgBNel){
+    if(mgBN!==null){
+      mgBNel.value=(mgBN>=0?'+':'')+mgBN.toFixed(1)+'%';
+      mgBNel.style.color=mgBN>=0?'#1a6030':'#a02828';
+      mgBNel.style.background=mgBN>=0?'#f0fff4':'#fff0f0';
+    } else mgBNel.value='—';
+  }
+  if(mgColel){
+    if(mgCol!==null){
+      mgColel.value=(mgCol>=0?'+':'')+mgCol.toFixed(1)+'%';
+      mgColel.style.color=mgCol>=0?'#1a6030':'#a02828';
+      mgColel.style.background=mgCol>=0?'#f0fff4':'#fff0f0';
+    } else mgColel.value='—';
+  }
+  // Preview box
+  let html='';
+  if(bn>0){
+    html+=`CC BN @${cop.toFixed(1)}%: <b>€ ${f5(bn)}</b>`;
+    if(pBN>0) html+=` → Prezzo cliente: <b>€ ${f5(pBN)}</b> ${mgBN!==null?`<span style="color:${mgBN>=0?'#1a6030':'#a02828'}">(${mgBN>=0?'+':''}${mgBN.toFixed(1)}%)</span>`:''}`;
+    else html+=` → <span style="color:#c03030">inserisci prezzo BN</span>`;
+  }
+  if(col!==null){
+    html+=`<br>CC Colore @${cop.toFixed(1)}%: <b>€ ${f5(col)}</b>`;
+    if(pCol>0) html+=` → Prezzo cliente: <b>€ ${f5(pCol)}</b> ${mgCol!==null?`<span style="color:${mgCol>=0?'#1a6030':'#a02828'}">(${mgCol>=0?'+':''}${mgCol.toFixed(1)}%)</span>`:''}`;
+    else html+=` → <span style="color:#c03030">inserisci prezzo Colore</span>`;
+  }
+  if(hwq>0){
+    const can=parseFloat(document.getElementById('ctr-can').value||0);
+    html+=`<br><span style="color:#5030a8">⬡ Quota HW (uso interno): <b>${fE(hwq)}/mese</b>`;
+    if(can>0)html+=` | Canone ${fE(can)}/m ${can>=hwq?'<span style="color:#1a6030">✓ copre HW</span>':'<span style="color:#a02828">⚠ sotto HW</span>'}`;
+    html+=`</span>`;
+  }
+  el.innerHTML=html||'Seleziona macchina e imposta parametri';
+}
+function salvaCtr(){
+  const cliId=document.getElementById('ctr-cli').value;
+  const macId=document.getElementById('ctr-mac').value;
+  if(!cliId||!macId){alert('Seleziona cliente e macchina');return;}
+  const mac=DB.mag.find(x=>x.id===macId);
+  const m=DB.mod.find(x=>x.id===mac.modId);
+  const cop=parseFloat(document.getElementById('ctr-cop').value||5);
+  const hwa=parseFloat(document.getElementById('ctr-hwa').value||0);
+  const hwm=parseFloat(document.getElementById('ctr-hwm').value||0);
+  const dur=Math.max(1,parseInt(document.getElementById('ctr-dur').value||24));
+  const hwq=hwa>0?(hwa*(1+hwm/100))/dur:0;
+  const{bn,col}=calcCC(m,cop);
+  const pBN=parseFloat(document.getElementById('ctr-pbn').value||0);
+  const pCol=parseFloat(document.getElementById('ctr-pcol').value||0);
+  if(pBN<=0){alert('Inserisci il prezzo copia BN');return;}
+  if(col!==null&&pCol<=0){alert('Inserisci il prezzo copia Colore');return;}
+  // calc implied margins for storage
+  const rbn=bn>0?((pBN-bn)/bn*100):0;
+  const rcol=col>0&&pCol>0?((pCol-col)/col*100):0;
+  const ini=document.getElementById('ctr-ini').value;
+  let fine='';
+  if(ini){const d=new Date(ini);d.setMonth(d.getMonth()+dur);fine=d.toISOString().slice(0,7);}
+  const id=document.getElementById('ctr-id').value;
+  const rc={};m.comp.forEach(c=>rc[c.slot]=c.cid);
+  const obj={cliId,macId,modId:mac.modId,snSnap:mac.sn,modSnap:m?m.nome:'',ubi:document.getElementById('ctr-ubi').value,
+    ini,fine,dur,canone:parseFloat(document.getElementById('ctr-can').value||0),
+    inst:parseFloat(document.getElementById('ctr-ins').value||0),
+    hwa,hwm,hwq,cop,rbn,rcol,ccBN:bn,ccCol:col,
+    pBN,pCol:col!==null?pCol:null,
+    minBN:parseInt(document.getElementById('ctr-mbn').value||0),
+    minCol:parseInt(document.getElementById('ctr-mcol').value||0),
+    rc,attivo:true};
+  if(id){
+    const oldCt=DB.ctr.find(x=>x.id===id);
+    const prezziCambiati=oldCt&&(oldCt.pBN!==pBN||oldCt.pCol!==pCol||oldCt.canone!==parseFloat(document.getElementById('ctr-can').value||0));
+    const i=DB.ctr.findIndex(x=>x.id===id);
+    if(i>=0)DB.ctr[i]={...DB.ctr[i],...obj,rc:DB.ctr[i].rc};
+    save();rCtr();rMag();chiudi('m-ctr');
+    if(prezziCambiati){
+      // ask user what to recalculate
+      setTimeout(()=>aprRicalcoloLetture(id,pBN,pCol,obj.canone),200);
+    }
+  } else {
+    DB.ctr.push({id:uid(),...obj});mac.stato='noleggio';
+    save();rCtr();rMag();chiudi('m-ctr');
+  }
+}
+function rCtr(){
+  const wrap=document.getElementById('t-ctr-wrap');
+  if(!wrap)return;
+  // populate client filter
+  const fcli=document.getElementById('f-ctr-cli');
+  if(fcli&&fcli.options.length<=1){
+    DB.cli.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.nome;fcli.appendChild(o);});
+  }
+  const fCli=gv('f-ctr-cli');
+  const fTipo=gv('f-ctr-tipo');
+  const fStato=gv('f-ctr-stato');
+
+  let data=DB.ctr.filter(ct=>{
+    if(fCli&&ct.cliId!==fCli)return false;
+    if(fTipo==='lungo'&&ct.dur<=3)return false;
+    if(fTipo==='breve'&&ct.dur>3)return false;
+    if(fStato==='attivo'&&!ct.attivo)return false;
+    if(fStato==='terminato'&&ct.attivo)return false;
+    return true;
+  });
+
+  if(!data.length){wrap.innerHTML='<div class="emp"><div class="empi">◎</div>Nessun contratto trovato</div>';return;}
+
+  // Group by client
+  const byClient={};
+  data.forEach(ct=>{
+    const cl=DB.cli.find(x=>x.id===ct.cliId);
+    const key=ct.cliId||'__noClient__';
+    if(!byClient[key])byClient[key]={cl,ctrs:[]};
+    byClient[key].ctrs.push(ct);
+  });
+
+  // Sort clients alphabetically
+  const sortedKeys=Object.keys(byClient).sort((a,b)=>{
+    const na=byClient[a].cl?byClient[a].cl.nome:'';
+    const nb=byClient[b].cl?byClient[b].cl.nome:'';
+    return na.localeCompare(nb,'it');
+  });
+
+  const colCount=14;
+  let html=`<table style="width:100%;border-collapse:collapse;font-size:13px">
+    <thead><tr>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Modello/SN</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Tipo</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Cop.</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">HW/m</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Canone</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">CC BN</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Prez.BN</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Mg.</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Prez.Col.</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Mg.</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Min BN</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Periodo</th>
+      <th style="text-align:left;padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0;font-size:11px;font-weight:700;color:#999;text-transform:uppercase">Stato</th>
+      <th class="np" style="padding:7px 10px;background:#f8f7f5;border-bottom:1px solid #e6e4e0"></th>
+    </tr></thead><tbody>`;
+
+  sortedKeys.forEach(key=>{
+    const{cl,ctrs}=byClient[key];
+    const lungo=ctrs.filter(x=>x.dur>3);
+    const breve=ctrs.filter(x=>x.dur<=3);
+    const nomeCliente=cl?cl.nome:'Cliente sconosciuto';
+    const totAttivi=ctrs.filter(x=>x.attivo).length;
+
+    // Client header row
+    html+=`<tr class="grp-hdr"><td colspan="${colCount}">
+      <span style="font-size:13px">◉ ${nomeCliente}</span>
+      <span style="margin-left:12px;font-size:11px;color:#5070a0">${ctrs.length} contratti</span>
+      ${totAttivi?`<span class="bdg b-green" style="margin-left:8px">${totAttivi} attivi</span>`:''}
+    </td></tr>`;
+
+    const renderCtr=(ct,isBreve)=>{
+      const m=DB.mod.find(x=>x.id===ct.modId);
+      const cb=ct.cop===5?'b-gray':ct.cop>5?'b-amber':'b-teal';
+      const tag=isBreve?'<span class="tag-breve">Breve</span>':'<span class="tag-lungo">Lungo</span>';
+      const mac4=DB.mag.find(x=>x.id===ct.macId);
+      const alertsC=mac4&&mac4.cons?mac4.cons.filter(c=>c.res<=25):[];
+      const urgC=alertsC.filter(c=>c.res<=5).length;
+      const attC=alertsC.filter(c=>c.res>5&&c.res<=15).length;
+      const alertBadge=urgC>0?`<span class="bdg al-5" style="margin-left:4px">🔴 ${urgC} urgenti</span>`:
+        attC>0?`<span class="bdg al-15" style="margin-left:4px">🟠 ${attC} attenzione</span>`:
+        alertsC.length>0?`<span class="bdg al-25" style="margin-left:4px">🟡 ${alertsC.length} avvisi</span>`:'';
+      return`<tr class="grp-sub">
+        <td style="font-size:12px">${m?m.nome:'—'}<br><span class="bdg b-purple">${ct.snSnap}</span>${alertBadge}${ct.ubi?`<br><span class="mu">${ct.ubi}</span>`:''}</td>
+        <td>${tag}</td>
+        <td><span class="bdg ${cb}">${ct.cop}%</span></td>
+        <td>${ct.hwq>0?`<span class="bdg b-purple">${fE(ct.hwq)}</span>`:'<span class="mu">—</span>'}</td>
+        <td>${fE(ct.canone)}/m</td>
+        <td class="hl">€ ${f5(ct.ccBN)}</td>
+        <td class="hl">€ ${f5(ct.pBN)}</td>
+        <td>${ct.ccBN>0?`<span class="bdg ${ct.rbn>=0?'b-green':'b-red'}">${ct.rbn>=0?'+':''}${ct.rbn.toFixed(1)}%</span>`:'—'}</td>
+        <td>${ct.pCol!==null?`<span class="hl">€ ${f5(ct.pCol)}</span>`:'—'}</td>
+        <td>${ct.pCol!==null&&ct.ccCol>0?`<span class="bdg ${ct.rcol>=0?'b-green':'b-red'}">${ct.rcol>=0?'+':''}${ct.rcol.toFixed(1)}%</span>`:'—'}</td>
+        <td>${fN(ct.minBN)}</td>
+        <td style="font-size:11px">${fD(ct.ini)} <span style="color:#aaa">→</span><br>${fD(ct.fine)} <span class="mu">(${ct.dur}m)</span></td>
+        <td><span class="bdg ${ct.attivo?'b-green':'b-gray'}">${ct.attivo?'Attivo':'Terminato'}</span></td>
+        <td class="np" style="white-space:nowrap">
+          <button class="btn bsm be" onclick="aprCtr('${ct.id}')">✎</button>
+          <button class="btn bsm" style="background:#f0eeff;border-color:#c8b8f4;color:#5030a8;font-size:11px" onclick="aprRicalcoloLetture('${ct.id}',${ct.pBN},${ct.pCol||'null'},${ct.canone})" title="Ricalcola importi letture">∑ Ricalcola</button>
+          ${ct.attivo?`<button class="btn bsm" style="background:#fff8e0;border-color:#f0c830;color:#7a5800;font-size:11px" onclick="aprSosMac('${ct.id}')" title="Sostituisci macchina">🔄</button>`:''}
+          <button class="btn bsm" onclick="togCtr('${ct.id}')" style="font-size:11px">${ct.attivo?'Termina':'Riattiva'}</button>
+          <button class="btn bsm bd" onclick="delCtr('${ct.id}')">✕</button>
+        </td></tr>`;
+    };
+
+    if(lungo.length){
+      html+=`<tr style="background:#f0f6f0"><td colspan="${colCount}" style="padding:4px 14px;font-size:11px;color:#1a6030;font-weight:700">📄 LUNGO TERMINE (${lungo.length})</td></tr>`;
+      lungo.forEach(ct=>html+=renderCtr(ct,false));
+    }
+    if(breve.length){
+      html+=`<tr style="background:#fff8f0"><td colspan="${colCount}" style="padding:4px 14px;font-size:11px;color:#8a5808;font-weight:700">⚡ BREVE TERMINE — scrutini/esami (${breve.length})</td></tr>`;
+      breve.forEach(ct=>html+=renderCtr(ct,true));
+    }
+  });
+
+  html+=`</tbody></table>`;
+  wrap.innerHTML=html;
+}
+function togCtr(id){const ct=DB.ctr.find(x=>x.id===id);if(!ct)return;ct.attivo=!ct.attivo;if(!ct.attivo){const mac=DB.mag.find(x=>x.id===ct.macId);if(mac)mac.stato='disponibile';}save();rCtr();rMag();}
+function delCtr(id){if(!confirm('Eliminare contratto?'))return;DB.ctr=DB.ctr.filter(x=>x.id!==id);save();rCtr();}
+
+// ===== LETTURE =====
+function editLet(id){
+  const l=DB.let.find(x=>x.id===id);if(!l)return;
+  aprLet();
+  setTimeout(()=>{
+    document.getElementById('lt-ctr').value=l.ctrId;
+    aggLet();
+    document.getElementById('lt-dat').value=l.dat||'';
+    document.getElementById('lt-ini').value=l.ini;
+    document.getElementById('lt-fin').value=l.fin;
+    document.getElementById('lt-mes').value=l.mes;
+    document.getElementById('lt-bni').value=l.bni;
+    document.getElementById('lt-bnf').value=l.bnf;
+    document.getElementById('lt-coli').value=l.coi||0;
+    document.getElementById('lt-colf').value=l.cof||0;
+    document.getElementById('lt-int').value=l.intv||0;
+    document.getElementById('lt-int-n').value=l.note||'';
+    // store editing id
+    document.getElementById('lt-edit-id').value=id;
+    document.getElementById('lt-covbn').value=l.covBN||'';
+    document.getElementById('lt-covcol').value=l.covCol||'';
+    pvLet();
+  },80);
+}
+function aprLet(){
+  const sl=document.getElementById('lt-ctr');
+  sl.innerHTML='<option value="">— seleziona —</option>'+DB.ctr.map(ct=>{
+    const cl=DB.cli.find(x=>x.id===ct.cliId);
+    const m=DB.mod.find(x=>x.id===ct.modId);
+    return`<option value="${ct.id}">${cl?cl.nome:'?'} — ${m?m.nome:'?'} [${ct.snSnap}]</option>`;
+  }).join('');
+  ['lt-bni','lt-bnf','lt-coli','lt-colf','lt-int'].forEach(i=>document.getElementById(i).value=0);
+  document.getElementById('lt-int-n').value='';
+  document.getElementById('lt-dat').value='';
+  document.getElementById('lt-ini').value='';
+  document.getElementById('lt-fin').value='';
+  document.getElementById('lt-mes').value=1;
+  document.getElementById('lt-col-row').style.display='none';
+  document.getElementById('lt-pv').textContent='Seleziona contratto e inserisci i dati';
+  document.getElementById('lt-edit-id').value='';
+  document.getElementById('lt-covbn').value='';
+  document.getElementById('lt-covcol').value='';
+  document.getElementById('m-let').style.display='flex';
+}
+function aggLet(){
+  const ct=DB.ctr.find(x=>x.id===document.getElementById('lt-ctr').value);
+  if(!ct)return;
+  document.getElementById('lt-col-row').style.display=ct.pCol!==null?'grid':'none';
+  // populate residuo slots
+  const mac=DB.mag.find(x=>x.id===ct.macId);
+  const slotsDiv=document.getElementById('lt-res-slots');
+  if(mac&&mac.cons&&mac.cons.length){
+    slotsDiv.innerHTML=mac.cons.map(c=>{
+      const sid='ltres_'+c.slot.replace(/[\s\/]/g,'_');
+      const pct=c.res;
+      const col=pct<=5?'#c03030':pct<=15?'#c06020':pct<=25?'#c08020':'#1a6030';
+      return`<div style="display:grid;grid-template-columns:160px 1fr 80px;gap:8px;align-items:center;margin-bottom:5px;padding:6px 10px;background:#faf9f7;border-radius:7px;border:1px solid #eceae6">
+        <span style="font-size:12px;font-weight:700">${c.slot}</span>
+        <span style="font-size:12px;color:#666">${c.nome} <span class="mu">(${c.tech})</span></span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <input type="number" id="${sid}" min="0" max="100" value="${pct}" step="1"
+            style="width:60px;text-align:right;border-color:${col}" oninput="pvResSlot(this,'${sid}_bar')">
+          <span class="mu">%</span>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    slotsDiv.innerHTML='<div class="mu" style="padding:4px 0">Nessun consumabile registrato su questa macchina</div>';
+  }
+  pvLet();
+}
+function pvResSlot(inp,barId){
+  const v=parseInt(inp.value||0);
+  inp.style.borderColor=v<=5?'#c03030':v<=15?'#d06020':v<=25?'#c09020':'#1a6030';
+}
+function mesiTra(a,b){if(!a||!b)return 1;const[ya,ma]=a.split('-').map(Number);const[yb,mb]=b.split('-').map(Number);return Math.max(1,(yb-ya)*12+(mb-ma)+1);}
+function calcMesi(){document.getElementById('lt-mes').value=mesiTra(document.getElementById('lt-ini').value,document.getElementById('lt-fin').value);pvLet();}
+function pvLet(){
+  const ct=DB.ctr.find(x=>x.id===document.getElementById('lt-ctr').value);
+  const el=document.getElementById('lt-pv');
+  if(!ct){el.textContent='Seleziona un contratto';return;}
+  const ini=document.getElementById('lt-ini').value,fin=document.getElementById('lt-fin').value;
+  const mes=mesiTra(ini,fin);
+  const bni=parseInt(document.getElementById('lt-bni').value||0),bnf=parseInt(document.getElementById('lt-bnf').value||0);
+  const coi=parseInt(document.getElementById('lt-coli').value||0),cof=parseInt(document.getElementById('lt-colf').value||0);
+  const intv=parseFloat(document.getElementById('lt-int').value||0);
+  const bnE=Math.max(0,bnf-bni),coE=ct.pCol!==null?Math.max(0,cof-coi):0;
+  const bnMin=ct.minBN*mes,coMin=(ct.pCol!==null?(ct.minCol||0):0)*mes;
+  const bnF=Math.max(bnE,bnMin),coF=ct.pCol!==null?Math.max(coE,coMin):0;
+  const canP=ct.canone*mes,hwCtrl=(ct.hwq||0)*mes;
+  const tBN=bnF*ct.pBN,tCol=ct.pCol!==null?coF*ct.pCol:0;
+  const tot=canP+tBN+tCol+intv;
+  let html=`<b>${fD(ini)} → ${fD(fin)} (${mes} ${mes===1?'mese':'mesi'})</b><br>`;
+  html+=`Canone ${fE(ct.canone)} × ${mes} = <b>${fE(canP)}</b>`;
+  html+=`<br>BN eff: <b>${fN(bnE)}</b> | min×${mes}=${fN(bnMin)} | <b>Fatt: ${fN(bnF)}</b>`;
+  if(bnE>bnMin)html+=` <span style="color:#c03030">esubero +${fN(bnE-bnMin)}</span>`;
+  if(ct.pCol!==null){html+=`<br>Col. eff: <b>${fN(coE)}</b> | min×${mes}=${fN(coMin)} | <b>Fatt: ${fN(coF)}</b>`;if(coE>coMin)html+=` <span style="color:#c03030">esubero +${fN(coE-coMin)}</span>`;}
+  html+=`<br><b style="font-size:14px">TOTALE DA FATTURARE: ${fE(tot)}</b> = canone ${fE(canP)} + copie ${fE(tBN+tCol)} + interv. ${fE(intv)}`;
+  if(hwCtrl>0)html+=`<br><span style="color:#5030a8;font-size:11px">ℹ Ctrl HW: quota ${fE(ct.hwq)}/m × ${mes} = ${fE(hwCtrl)} | Canone ${fE(ct.canone)}/m ${ct.canone>=ct.hwq?'✓ copre HW':'⚠ sotto quota HW'}</span>`;
+  // copertura reale analysis
+  const covBN=parseFloat(document.getElementById('lt-covbn').value||0);
+  if(covBN>0){
+    const f=covBN/5;
+    const ccBNreale=ct.ccBN*f;
+    const margineReale=ct.pBN>0?((ct.pBN-ccBNreale)/ct.pBN*100):0;
+    const col2=margineReale>=0?'#1a6030':'#a02828';
+    html+=`<br><span style="color:${col2};font-size:12px">📊 Copertura BN reale ${covBN.toFixed(1)}% (fattore ×${f.toFixed(2)}): CC BN reale = € ${f5(ccBNreale)} | Prezzo ${fE(ct.pBN)} → margine reale <b>${margineReale.toFixed(1)}%</b> ${margineReale>=0?'✓':'⚠ IN PERDITA'}</span>`;
+  }
+  const covCol=parseFloat(document.getElementById('lt-covcol').value||0);
+  if(covCol>0&&ct.pCol!==null&&ct.ccCol!==null){
+    const fc=covCol/5;
+    const ccColReale=ct.ccCol*fc;
+    const margColReale=ct.pCol>0?((ct.pCol-ccColReale)/ct.pCol*100):0;
+    const colc=margColReale>=0?'#1a6030':'#a02828';
+    html+=`<br><span style="color:${colc};font-size:12px">📊 Copertura Colore reale ${covCol.toFixed(1)}% (fattore ×${fc.toFixed(2)}): CC Col. reale = € ${f5(ccColReale)} | Prezzo ${fE(ct.pCol)} → margine reale <b>${margColReale.toFixed(1)}%</b> ${margColReale>=0?'✓':'⚠ IN PERDITA'}</span>`;
+  }
+  el.innerHTML=html;
+}
+function salvaLet(){
+  const cid=document.getElementById('lt-ctr').value;
+  const ct=DB.ctr.find(x=>x.id===cid);if(!ct){alert('Seleziona contratto');return;}
+  const ini=document.getElementById('lt-ini').value,fin=document.getElementById('lt-fin').value;
+  if(!ini||!fin){alert('Inserisci mese inizio e fine');return;}
+  const mes=mesiTra(ini,fin);
+  const bni=parseInt(document.getElementById('lt-bni').value||0),bnf=parseInt(document.getElementById('lt-bnf').value||0);
+  const coi=parseInt(document.getElementById('lt-coli').value||0),cof=parseInt(document.getElementById('lt-colf').value||0);
+  const intv=parseFloat(document.getElementById('lt-int').value||0);
+  const note=document.getElementById('lt-int-n').value;
+  const bnE=Math.max(0,bnf-bni),coE=ct.pCol!==null?Math.max(0,cof-coi):0;
+  const bnMin=ct.minBN*mes,coMin=(ct.pCol!==null?(ct.minCol||0):0)*mes;
+  const bnF=Math.max(bnE,bnMin),coF=ct.pCol!==null?Math.max(coE,coMin):0;
+  const canP=ct.canone*mes,hwCtrl=(ct.hwq||0)*mes;
+  const tBN=bnF*ct.pBN,tCol=ct.pCol!==null?coF*ct.pCol:0;
+  const tot=canP+tBN+tCol+intv;
+  const editId=document.getElementById('lt-edit-id').value;
+  // collect residui from slot inputs
+  const residui={};
+  const ct2=DB.ctr.find(x=>x.id===cid);
+  const mac2=ct2?DB.mag.find(x=>x.id===ct2.macId):null;
+  if(mac2&&mac2.cons){
+    mac2.cons.forEach(c=>{
+      const sid='ltres_'+c.slot.replace(/[\s\/]/g,'_');
+      const el=document.getElementById(sid);
+      if(el&&el.value!==''){
+        const v=Math.min(100,Math.max(0,parseInt(el.value)));
+        residui[c.slot]=v;
+        // update machine cons residuo
+        c.res=v;
+      }
+    });
+  }
+  const recObj={ctrId:cid,ini,fin,mes,dat:document.getElementById('lt-dat').value,bni,bnf,coi,cof,bnE,coE,bnF,coF,bnMin,coMin,canP,hwCtrl,intv,note,tot,covBN:parseFloat(document.getElementById('lt-covbn').value||0)||null,covCol:parseFloat(document.getElementById('lt-covcol').value||0)||null,residui};
+  if(editId){const i=DB.let.findIndex(x=>x.id===editId);if(i>=0)DB.let[i]={...DB.let[i],...recObj};}
+  else DB.let.push({id:uid(),...recObj});
+  // auto-update machine avg coverage
+  const ctForCov=DB.ctr.find(x=>x.id===cid);
+  if(ctForCov){
+    const macForCov=DB.mag.find(x=>x.id===ctForCov.macId);
+    if(macForCov){
+      const letsForMac=DB.let.filter(l=>{const c=DB.ctr.find(x=>x.id===l.ctrId);return c&&c.macId===macForCov.id&&l.covBN>0;});
+      if(letsForMac.length){macForCov.covBN=parseFloat((letsForMac.reduce((a,l)=>a+l.covBN,0)/letsForMac.length).toFixed(1));}
+      const letsColMac=DB.let.filter(l=>{const c=DB.ctr.find(x=>x.id===l.ctrId);return c&&c.macId===macForCov.id&&l.covCol>0;});
+      if(letsColMac.length){macForCov.covCol=parseFloat((letsColMac.reduce((a,l)=>a+l.covCol,0)/letsColMac.length).toFixed(1));}
+    }
+  }
+  save();rLet();chiudi('m-let');
+}
+function rLet(){
+  const tb=document.querySelector('#t-let tbody');
+  // populate client filter if empty
+  const fcli=document.getElementById('f-let-cli');
+  if(fcli&&fcli.options.length<=1){
+    DB.cli.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.nome;fcli.appendChild(o);});
+  }
+  const fCli=gv('f-let-cli');
+  const fDal=gv('f-let-dal');
+  const fAl=gv('f-let-al');
+  let letData=[...DB.let].reverse().filter(l=>{
+    const ct=DB.ctr.find(x=>x.id===l.ctrId);
+    if(fCli&&(!ct||ct.cliId!==fCli))return false;
+    if(fDal&&l.fin<fDal)return false;
+    if(fAl&&l.ini>fAl)return false;
+    return true;
+  });
+  if(!letData.length){tb.innerHTML='<tr><td colspan="12"><div class="emp"><div class="empi">◷</div>Nessuna lettura trovata</div></td></tr>';return;}
+  tb.innerHTML=letData.map(l=>{
+    const ct=DB.ctr.find(x=>x.id===l.ctrId);
+    const cl=ct?DB.cli.find(x=>x.id===ct.cliId):null;
+    return`<tr>
+      <td data-sv="${l.ini}" style="font-size:12px"><b>${fD(l.ini)}</b><br><span class="mu">→${fD(l.fin)}</span></td>
+      <td><span class="bdg b-gray">${l.mes}</span></td>
+      <td data-sv="${cl?cl.nome:''}">${cl?cl.nome:'—'}</td>
+      <td><b>${ct?ct.snSnap:'—'}</b>${(()=>{const mac=ct?DB.mag.find(x=>x.id===ct.macId):null;const m=mac?DB.mod.find(x=>x.id===mac.modId):null;const nome=m?m.nome:ct&&ct.modSnap?ct.modSnap:'';return nome?`<span class="mu">${nome}</span>`:''})()}</td>
+      <td data-sv="${l.bnF}"><b>${fN(l.bnF)}</b>${l.bnF>l.bnE?`<br><span class="mu">eff.${fN(l.bnE)}</span>`:''}</td>
+      <td>${ct&&ct.pCol!==null?`<b>${fN(l.coF)}</b>${l.coF>l.coE?`<br><span class="mu">eff.${fN(l.coE)}</span>`:''}`:'—'}</td>
+      <td>${l.hwCtrl>0?`<span class="bdg b-gray" title="Solo controllo — non incluso nel totale">${fE(l.hwCtrl)} ctrl</span>`:'—'}</td>
+      <td data-sv="${l.canP}">${fE(l.canP)}</td>
+      <td>${fE(l.bnF*(ct?ct.pBN:0)+(ct&&ct.pCol!==null?l.coF*ct.pCol:0))}</td>
+      <td>${l.intv>0?fE(l.intv)+(l.note?`<br><span class="mu">${l.note}</span>`:''):'—'}</td>
+      <td data-sv="${l.tot}" class="hl"><b>${fE(l.tot)}</b></td>
+      <td style="font-size:11px">${(()=>{
+        const ct2=DB.ctr.find(x=>x.id===l.ctrId);
+        let s='';
+        if(l.covBN){const f=l.covBN/5;const ccR=ct2?ct2.ccBN*f:0;const mg=ct2&&ct2.pBN>0?((ct2.pBN-ccR)/ct2.pBN*100):null;
+          s+=`<span style="color:${mg===null||mg>=0?'#1a6030':'#c03030'}">BN ${l.covBN}% ${mg!==null?(mg>=0?'✓':'⚠'):''}</span>`;}
+        if(l.covCol&&ct2&&ct2.pCol!==null){const fc=l.covCol/5;const ccRc=ct2.ccCol*fc;const mgc=ct2.pCol>0?((ct2.pCol-ccRc)/ct2.pCol*100):null;
+          s+=`${s?' ':''}`;
+          s+=`<span style="color:${mgc===null||mgc>=0?'#1a6030':'#c03030'}">Col ${l.covCol}% ${mgc!==null?(mgc>=0?'✓':'⚠'):''}</span>`;}
+        return s||'<span class="mu">—</span>';
+      })()}</td>
+      <td class="np" style="white-space:nowrap"><button class="btn bsm be" onclick="editLet('${l.id}')">✎</button> <button class="btn bsm bd" onclick="delLet('${l.id}')">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+function delLet(id){if(!confirm('Eliminare?'))return;DB.let=DB.let.filter(x=>x.id!==id);save();rLet();}
+
+// ===== SOSTITUZIONI =====
+function aprSos(){
+  const sl=document.getElementById('ss-ctr');
+  sl.innerHTML='<option value="">— seleziona —</option>'+DB.ctr.map(ct=>{
+    const cl=DB.cli.find(x=>x.id===ct.cliId);
+    const m=DB.mod.find(x=>x.id===ct.modId);
+    return`<option value="${ct.id}">${cl?cl.nome:'?'} — ${m?m.nome:'?'} [${ct.snSnap}]</option>`;
+  }).join('');
+  document.getElementById('ss-slt').innerHTML='<option value="">—</option>';
+  document.getElementById('ss-new').innerHTML='<option value="">—</option>';
+  document.getElementById('ss-pre').innerHTML='<option value="">—</option>';
+  document.getElementById('ss-res').value=0;
+  document.getElementById('ss-nt').value='';
+  document.getElementById('ss-dat').value='';
+  document.getElementById('ss-res-row').style.display='none';
+  document.getElementById('ss-pv').className='ib ib-gray';
+  document.getElementById('ss-pv').textContent='Seleziona contratto e slot';
+  document.getElementById('ss-edit-id').value='';
+  document.getElementById('sos-tit').textContent='Sostituzione ricambio';
+  document.getElementById('m-sos').style.display='flex';
+}
+function aggSosSlots(){
+  const ct=DB.ctr.find(x=>x.id===document.getElementById('ss-ctr').value);
+  const sl=document.getElementById('ss-slt');
+  if(!ct){sl.innerHTML='<option value="">—</option>';return;}
+  const m=DB.mod.find(x=>x.id===ct.modId);
+  sl.innerHTML='<option value="">— seleziona slot —</option>'+(m?m.slots:[]).map(s=>`<option value="${s}">${s}</option>`).join('');
+  document.getElementById('ss-new').innerHTML='<option value="">—</option>';
+  document.getElementById('ss-pre').innerHTML='<option value="">—</option>';
+  document.getElementById('ss-res-row').style.display='none';
+}
+function aggSosComp(){
+  const slot=document.getElementById('ss-slt').value;
+  const ct=DB.ctr.find(x=>x.id===document.getElementById('ss-ctr').value);
+  const scNew=document.getElementById('ss-new');
+  const scPre=document.getElementById('ss-pre');
+  const resRow=document.getElementById('ss-res-row');
+  const pv=document.getElementById('ss-pv');
+  scNew.innerHTML='<option value="">— seleziona —</option>';
+  if(!slot)return;
+  const modId=ct?ct.modId:null;
+  // Separate: approved for this model vs slot-compatible but not model-specific
+  const approved=DB.comp.filter(c=>compOkForModel(c,slot,modId));
+  const others=DB.comp.filter(c=>compOk(c,slot)&&!compOkForModel(c,slot,modId));
+  if(approved.length){
+    const og=document.createElement('optgroup');
+    og.label='✅ Approvati per questo modello';
+    approved.forEach(c=>{
+      const o=document.createElement('option');
+      o.value=c.id;
+      o.textContent=`${c.nome} (${c.tech}, ${c.cap}) — €/cop: ${f5(c.cc)}`;
+      og.appendChild(o);
+    });
+    scNew.appendChild(og);
+  }
+  if(others.length){
+    const og2=document.createElement('optgroup');
+    og2.label='⚠ Compatibili per tipo slot (non verificati per questo modello)';
+    others.forEach(c=>{
+      const o=document.createElement('option');
+      o.value=c.id;
+      o.dataset.notApproved='1';
+      o.textContent=`${c.nome} (${c.tech}, ${c.cap}) — €/cop: ${f5(c.cc)}`;
+      og2.appendChild(o);
+    });
+    scNew.appendChild(og2);
+  }
+  if(!approved.length&&!others.length){
+    scNew.innerHTML='<option value="">Nessun componente compatibile trovato</option>';
+  }
+  // Add warning on selection of non-approved component
+  scNew.onchange=function(){
+    const selOpt=scNew.options[scNew.selectedIndex];
+    if(selOpt&&selOpt.dataset.notApproved){
+      pv.className='ib ib-amber';
+      pv.innerHTML=`⚠ <b>Attenzione:</b> questo componente non è nella lista approvata per <b>${ct?ct.modSnap||ct.snSnap:''}</b>. Verificare la compatibilità prima di procedere.`;
+    } else if(selOpt&&selOpt.value){
+      pv.className='ib ib-green';
+      pv.innerHTML=`✅ Componente approvato per questo modello.`;
+    }
+  };
+  if(ct&&ct.rc&&ct.rc[slot]){
+    const curr=DB.comp.find(x=>x.id===ct.rc[slot]);
+    if(curr){
+      scPre.innerHTML=`<option value="${curr.id}">${curr.nome} (${curr.tech})</option>`;
+      resRow.style.display='grid';
+      pv.className='ib ib-blue';
+      pv.innerHTML=`Attualmente montato: <b>${curr.nome}</b> (${curr.tech}, ${curr.cap}).<br>
+        Scegli il nuovo componente tra quelli <b>approvati</b> per questo modello.`;
+      return;
+    }
+  }
+  scPre.innerHTML='<option value="">— nessun precedente —</option>';
+  resRow.style.display='none';
+  pv.className='ib ib-gray';
+  pv.textContent='Seleziona il nuovo componente da installare.';
+}
+function editSos(id){
+  const s=DB.sos.find(x=>x.id===id);if(!s)return;
+  aprSos();
+  document.getElementById('sos-tit').textContent='Modifica sostituzione';
+  setTimeout(()=>{
+    document.getElementById('ss-ctr').value=s.ctrId;
+    aggSosSlots();
+    setTimeout(()=>{
+      document.getElementById('ss-slt').value=s.slot;
+      aggSosComp();
+      setTimeout(()=>{
+        // restore previous component in pre-select
+        if(s.preId){
+          const scPre=document.getElementById('ss-pre');
+          scPre.innerHTML=`<option value="${s.preId}">${s.preN} (${s.preTech})</option>`;
+          document.getElementById('ss-res-row').style.display='grid';
+        }
+        document.getElementById('ss-new').value=s.newId;
+        document.getElementById('ss-res').value=s.res;
+        document.getElementById('ss-dat').value=s.dat||'';
+        document.getElementById('ss-nt').value=s.note||'';
+        document.getElementById('ss-edit-id').value=id;
+      },80);
+    },80);
+  },60);
+}
+function salvaS(){
+  const cid=document.getElementById('ss-ctr').value;
+  const slot=document.getElementById('ss-slt').value;
+  const newId=document.getElementById('ss-new').value;
+  if(!cid||!slot||!newId){alert('Contratto, slot e nuovo componente obbligatori');return;}
+  const ct=DB.ctr.find(x=>x.id===cid);
+  const nC=DB.comp.find(x=>x.id===newId);
+  const preId=ct.rc?ct.rc[slot]:null;
+  const preC=preId?DB.comp.find(x=>x.id===preId):null;
+  if(!ct.rc)ct.rc={};
+  ct.rc[slot]=newId;
+  const mac=DB.mag.find(x=>x.id===ct.macId);
+  if(mac){
+    const idx=mac.cons.findIndex(x=>x.slot===slot);
+    const entry={slot,cid:newId,nome:nC.nome,tech:nC.tech,cap:nC.cap,res:100};
+    if(idx>=0)mac.cons[idx]=entry;else mac.cons.push(entry);
+  }
+  const sosObj={ctrId:cid,slot,preId,preN:preC?preC.nome:'—',preTech:preC?preC.tech:'',
+    newId,newN:nC.nome,newTech:nC.tech,newCap:nC.cap,
+    res:parseFloat(document.getElementById('ss-res').value||0),
+    dat:document.getElementById('ss-dat').value,note:document.getElementById('ss-nt').value};
+  const editSosId=document.getElementById('ss-edit-id').value;
+  if(editSosId){
+    const idx=DB.sos.findIndex(x=>x.id===editSosId);
+    if(idx>=0)DB.sos[idx]={...DB.sos[idx],...sosObj};
+  } else {
+    DB.sos.push({id:uid(),...sosObj});
+  }
+  save();rSos();rCtr();rMag();chiudi('m-sos');
+}
+function rSos(){
+  const tb=document.querySelector('#t-sos tbody');
+  if(!DB.sos.length){tb.innerHTML='<tr><td colspan="8"><div class="emp"><div class="empi">↺</div>Nessuna sostituzione</div></td></tr>';return;}
+  tb.innerHTML=[...DB.sos].reverse().map(s=>{
+    const ct=DB.ctr.find(x=>x.id===s.ctrId);
+    const cl=ct?DB.cli.find(x=>x.id===ct.cliId):null;
+    const r=s.res;const rc=r>25?'#28a060':'#e24b4a';
+    return`<tr>
+      <td><b>${fD(s.dat)}</b></td>
+      <td><b>${cl?cl.nome:'—'}</b><span class="mu"><span class="bdg b-purple" style="margin-top:3px">${ct?ct.snSnap:'—'}</span></span></td>
+      <td><span class="bdg b-gray">${s.slot}</span></td>
+      <td>${s.preN}<span class="mu">${s.preTech}</span></td>
+      <td><div style="display:flex;align-items:center;gap:6px"><b style="color:${rc};font-size:13px">${r}%</b><span class="pbar" style="width:60px"><span class="pbf" style="width:${r}%;background:${rc}"></span></span></div></td>
+      <td><b>${s.newN}</b><span class="mu"><span class="bdg ${TB[s.newTech]||'b-gray'}">${s.newTech}</span> <span class="bdg b-gray">${s.newCap}</span></span></td>
+      <td class="mu">${s.note||'—'}</td>
+      <td class="np" style="white-space:nowrap"><button class="btn bsm be" onclick="editSos('${s.id}')">✎</button> <button class="btn bsm bd" onclick="delSos('${s.id}')">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+function delSos(id){if(!confirm('Eliminare?'))return;DB.sos=DB.sos.filter(x=>x.id!==id);save();rSos();}
+
+// ===== DASHBOARD =====
+function rDash(){
+  const dm=document.getElementById('d-met');if(!dm)return;
+  const tot=DB.let.reduce((a,l)=>a+l.tot,0);
+  const disp=DB.mag.filter(m=>!DB.ctr.find(ct=>ct.macId===m.id&&ct.attivo)).length;
+  if(!DB.consegne)DB.consegne=[];
+  // count alerts
+  let urgenti=0,attenzione=0,avvisi=0;
+  DB.ctr.filter(ct=>ct.attivo).forEach(ct=>{
+    const mac=DB.mag.find(x=>x.id===ct.macId);
+    if(!mac||!mac.cons)return;
+    mac.cons.forEach(c=>{
+      if(c.res<=5)urgenti++;else if(c.res<=15)attenzione++;else if(c.res<=25)avvisi++;
+    });
+  });
+  const alertHtml=urgenti>0?`<div class="m-sub" style="color:#c03030;font-weight:700">🔴 ${urgenti} urgenti</div>`:
+    attenzione>0?`<div class="m-sub" style="color:#d06020">🟠 ${attenzione} in attenzione</div>`:
+    avvisi>0?`<div class="m-sub" style="color:#c09020">🟡 ${avvisi} avvisi</div>`:
+    '<div class="m-sub" style="color:#1a6030">✅ Tutto OK</div>';
+  dm.innerHTML=`
+    <div class="met"><div class="ml">Clienti</div><div class="mv">${DB.cli.length}</div></div>
+    <div class="met"><div class="ml">Contratti attivi</div><div class="mv">${DB.ctr.filter(x=>x.attivo).length}</div><div class="ms">${DB.mag.length} mac | ${disp} disponibili</div></div>
+    <div class="met"><div class="ml">Letture / Sost.</div><div class="mv">${DB.let.length}</div><div class="ms">${DB.sos.length} sostituzioni</div></div>
+    <div class="met"><div class="ml">Fatturato totale</div><div class="mv" style="font-size:18px">${fE(tot)}</div></div>
+    <div class="met" style="cursor:pointer" onclick="go('allerte')"><div class="ml">Allerte consumabili</div><div class="mv" style="font-size:18px">${urgenti+attenzione+avvisi}</div>${alertHtml}</div>`;
+  document.getElementById('d-ctr').innerHTML=!DB.ctr.length?'<div class="emp">Nessun contratto</div>':
+    `<table><thead><tr><th>Cliente</th><th>SN</th><th>Cop.</th><th>HW/m</th><th>Canone</th><th>Stato</th></tr></thead><tbody>
+    ${DB.ctr.slice(-6).map(ct=>{const cl=DB.cli.find(x=>x.id===ct.cliId);return`<tr><td>${cl?cl.nome:'—'}</td><td style="font-size:11px">${ct.snSnap}</td><td>${ct.cop}%</td><td>${ct.hwq>0?fE(ct.hwq):'—'}</td><td>${fE(ct.canone)}</td><td><span class="bdg ${ct.attivo?'b-green':'b-gray'}">${ct.attivo?'Att.':'Fin.'}</span></td></tr>`;}).join('')}
+    </tbody></table>`;
+  document.getElementById('d-let').innerHTML=!DB.let.length?'<div class="emp">Nessuna lettura</div>':
+    `<table><thead><tr><th>Periodo</th><th>Cliente</th><th>SN</th><th>Totale</th></tr></thead><tbody>
+    ${[...DB.let].reverse().slice(0,6).map(l=>{const ct=DB.ctr.find(x=>x.id===l.ctrId);const cl=ct?DB.cli.find(x=>x.id===ct.cliId):null;return`<tr><td style="font-size:11px">${fD(l.ini)}→${fD(l.fin)}</td><td>${cl?cl.nome:'—'}</td><td style="font-size:11px">${ct?ct.snSnap:'—'}</td><td class="hl">${fE(l.tot)}</td></tr>`;}).join('')}
+    </tbody></table>`;
+  document.getElementById('d-mag').innerHTML=!DB.mag.length?'<div class="emp">Nessuna macchina</div>':
+    `<table><thead><tr><th>SN</th><th>Modello</th><th>Stato</th><th>Cont.BN</th><th>Consumabili</th></tr></thead><tbody>
+    ${DB.mag.map(mac=>{const m=DB.mod.find(x=>x.id===mac.modId);const inUso=DB.ctr.find(ct=>ct.macId===mac.id&&ct.attivo);const cl=inUso?DB.cli.find(x=>x.id===inUso.cliId):null;return`<tr><td><b>${mac.sn}</b></td><td style="font-size:12px">${m?m.nome:'—'}</td><td><span class="bdg ${inUso?'b-amber':'b-green'}">${inUso?'c/o '+(cl?cl.nome:'?'):'Disponibile'}</span></td><td>${fN(mac.cBN)}</td><td style="font-size:11px">${mac.cons.map(c=>`${c.slot}: <b>${c.res}%</b>`).join(' | ')||'—'}</td></tr>`;}).join('')}
+    </tbody></table>`;
+}
+
+// ===== REPORT =====
+function fillRepSel(){
+  const sc=document.getElementById('r-cli');if(!sc)return;
+  sc.innerHTML='<option value="">— tutti —</option>'+DB.cli.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('');
+  rFillCtr();
+}
+function rFillCtr(){
+  const cid=document.getElementById('r-cli').value;
+  const sc=document.getElementById('r-ctr');
+  const cts=cid?DB.ctr.filter(x=>x.cliId===cid):DB.ctr;
+  sc.innerHTML='<option value="">— tutti —</option>'+cts.map(ct=>{const m=DB.mod.find(x=>x.id===ct.modId);return`<option value="${ct.id}">[SN: ${ct.snSnap}] ${m?m.nome:'?'}</option>`;}).join('');
+}
+function genRep(){
+  const cid=document.getElementById('r-cli').value;
+  const ctid=document.getElementById('r-ctr').value;
+  const dal=document.getElementById('r-dal').value;
+  const al=document.getElementById('r-al').value;
+  const lets=DB.let.filter(l=>{
+    const ct=DB.ctr.find(x=>x.id===l.ctrId);if(!ct)return false;
+    if(cid&&ct.cliId!==cid)return false;
+    if(ctid&&l.ctrId!==ctid)return false;
+    // strict: the lettura period must START within dal-al range
+    if(dal&&l.ini<dal)return false;
+    if(al&&l.ini>al)return false;
+    return true;
+  });
+  if(!lets.length){alert('Nessuna lettura per i filtri selezionati');return;}
+  const cl=cid?DB.cli.find(x=>x.id===cid):null;
+  const pLbl=dal&&al?`${fD(dal.slice(0,7)+'-01').slice(3)} — ${fD(al.slice(0,7)+'-01').slice(3)}`:dal?`dal ${dal}`:al?`fino a ${al}`:'Tutti i periodi';
+  const totM=lets.reduce((a,l)=>a+l.mes,0);
+  const totBN=lets.reduce((a,l)=>a+l.bnF,0);
+  const totCO=lets.reduce((a,l)=>a+l.coF,0);
+  const totCan=lets.reduce((a,l)=>a+l.canP,0);
+  const totHW=lets.reduce((a,l)=>a+(l.hwCtrl||0),0);
+  const totInt=lets.reduce((a,l)=>a+l.intv,0);
+  const totTot=lets.reduce((a,l)=>a+l.tot,0);
+  const totTotConInst=totTot+instRows.reduce((a,r)=>a+r.ct.inst,0);
+  const hasCol=lets.some(l=>{const ct=DB.ctr.find(x=>x.id===l.ctrId);return ct&&ct.pCol!==null;});
+  const hasHW=false; // HW è solo uso interno, non mostrato nel report cliente
+  const hasInst=lets.some(l=>l.inst>0);
+  const totInst=lets.reduce((a,l)=>a+(l.inst||0),0);
+  const sosPer=DB.sos.filter(s=>{
+    const ct=DB.ctr.find(x=>x.id===s.ctrId);if(!ct)return false;
+    if(cid&&ct.cliId!==cid)return false;
+    if(ctid&&s.ctrId!==ctid)return false;
+    if(dal&&s.dat&&s.dat.slice(0,7)<dal)return false;
+    if(al&&s.dat&&s.dat.slice(0,7)>al)return false;
+    return true;
+  });
+  // store for recalc
+  window._repLets=[...lets];
+  window._repHasCol=hasCol;
+
+  const righe=lets.map((l,idx)=>{
+    const ct=DB.ctr.find(x=>x.id===l.ctrId);
+    const lcl=ct?DB.cli.find(x=>x.id===ct.cliId):null;
+    const m=ct?DB.mod.find(x=>x.id===ct.modId):null;
+    const tBN=l.bnF*(ct?ct.pBN:0);
+    const tCol=ct&&ct.pCol!==null?l.coF*ct.pCol:0;
+    return`<tr id="rep-row-${l.id}" data-letid="${l.id}" data-tot="${l.tot}" data-can="${l.canP}" data-bn="${l.bnF}" data-co="${l.coF}" data-int="${l.intv}" data-mes="${l.mes}" data-copie="${tBN+tCol}">
+      <td class="np" style="text-align:center;width:30px"><input type="checkbox" checked onchange="aggRepSel()" style="width:15px;height:15px;cursor:pointer;accent-color:#2878c8"></td>
+      <td>${fD(l.ini)}${l.mes>1?'→'+fD(l.fin):''}</td>
+      <td style="text-align:center">${l.mes}</td>
+      <td>${lcl?lcl.nome:'—'}</td>
+      <td style="font-size:11px">${m?m.nome:'—'}<br><b>${ct?ct.snSnap:'—'}</b>${ct&&ct.cop!==5?`<br><small>cop.${ct.cop}%</small>`:''}</td>
+      <td style="text-align:right;font-size:11px">${fN(l.bni)}<br>→${fN(l.bnf)}</td>
+      <td style="text-align:right"><b>${fN(l.bnF)}</b>${l.bnF>l.bnE?`<br><small style="color:#c03030">eff.${fN(l.bnE)}</small>`:''}</td>
+      ${hasCol?`<td style="text-align:right;font-size:11px">${ct&&ct.pCol!==null?fN(l.coi||0)+'<br>→'+fN(l.cof||0):'—'}</td><td style="text-align:right">${ct&&ct.pCol!==null?`<b>${fN(l.coF)}</b>`+(l.coF>l.coE?`<br><small style="color:#c03030">eff.${fN(l.coE)}</small>`:''):'—'}</td>`:''}
+      <td style="text-align:right">${fE(l.canP)}</td>
+      <td style="text-align:right">${fE(tBN+tCol)}</td>
+      <td style="text-align:right">${l.intv>0?fE(l.intv)+(l.note?`<br><small>${l.note}</small>`:''): '—'}</td>
+      <td style="text-align:right"><b>${fE(l.tot)}</b></td>
+    </tr>`;
+  }).join('');
+  // installazione una tantum — separate visible section
+  // collect contracts in this report that have inst > 0 (show once per contract)
+  const instRows=[];
+  const ctSeen=new Set();
+  lets.forEach(l=>{
+    const ct=DB.ctr.find(x=>x.id===l.ctrId);
+    if(ct&&ct.inst>0&&!ctSeen.has(ct.id)){
+      ctSeen.add(ct.id);
+      const cl=DB.cli.find(x=>x.id===ct.cliId);
+      instRows.push({ct,cl});
+    }
+  });
+  const instTotale=instRows.reduce((a,r)=>a+r.ct.inst,0);
+  let instSez='';
+  if(instRows.length){
+    instSez=`<div style="margin:18px 0;border:2px solid #5030a8;border-radius:10px;overflow:hidden">
+      <div style="background:#5030a8;color:#fff;padding:10px 16px;font-weight:700;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+        📋 COSTI UNA TANTUM — INSTALLAZIONE
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead><tr style="background:#f3f0ff;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+          <th style="padding:8px 12px;text-align:left;color:#5030a8;font-weight:700">Cliente</th>
+          <th style="padding:8px 12px;text-align:left;color:#5030a8;font-weight:700">Macchina / SN</th>
+          <th style="padding:8px 12px;text-align:left;color:#5030a8;font-weight:700">Descrizione</th>
+          <th style="padding:8px 12px;text-align:right;color:#5030a8;font-weight:700">Importo</th>
+        </tr></thead>
+        <tbody>
+          ${instRows.map(r=>`<tr style="border-bottom:1px solid #e8e4f8">
+            <td style="padding:8px 12px"><b>${r.cl?r.cl.nome:'—'}</b></td>
+            <td style="padding:8px 12px">${r.ct.modSnap||'—'}<br><b style="font-size:11px">${r.ct.snSnap}</b></td>
+            <td style="padding:8px 12px">Installazione e configurazione — una tantum</td>
+            <td style="padding:8px 12px;text-align:right;font-size:15px;font-weight:700;color:#5030a8">${fE(r.ct.inst)}</td>
+          </tr>`).join('')}
+        </tbody>
+        ${instRows.length>1?`<tfoot><tr style="background:#f3f0ff;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+          <td colspan="3" style="padding:8px 12px;color:#5030a8">TOTALE INSTALLAZIONI</td>
+          <td style="padding:8px 12px;text-align:right;font-size:16px;color:#5030a8">${fE(instTotale)}</td>
+        </tr></tfoot>`:''}
+      </table>
+    </div>`;
+  }
+  let sosSez='';
+  if(sosPer.length){
+    sosSez=`<div style="margin-top:18px"><div style="font-weight:700;color:#1a5fa8;font-size:13px;border-bottom:1px solid #cce0f8;padding-bottom:5px;margin-bottom:7px">SOSTITUZIONI NEL PERIODO</div>
+    <table class="ptbl"><thead><tr><th>Data</th><th>SN</th><th>Slot</th><th>Rimosso</th><th>Res.%</th><th>Installato</th><th>Tecnologia / Cap.</th></tr></thead>
+    <tbody>${sosPer.map(s=>{const ct=DB.ctr.find(x=>x.id===s.ctrId);return`<tr><td>${fD(s.dat)}</td><td>${ct?ct.snSnap:'—'}</td><td>${s.slot}</td><td>${s.preN}</td><td>${s.res}%</td><td><b>${s.newN}</b></td><td>${s.newTech}, ${s.newCap}</td></tr>`;}).join('')}</tbody></table></div>`;
+  }
+  const html=`<div style="background:#fff;padding:20px;font-family:'Segoe UI',system-ui,sans-serif;color:#1a1a1a">
+    <div style="border-bottom:2px solid #2878c8;padding-bottom:12px;margin-bottom:16px">
+      <div style="font-size:18px;font-weight:700;color:#2878c8">RIEPILOGO NOLEGGIO STAMPANTI — COSTO COPIA</div>
+      <div style="font-size:13px;color:#666;margin-top:2px">${cl?`Cliente: <b>${cl.nome}</b>${cl.piva?' | P.IVA: '+cl.piva:''} | `:''}Periodo: <b>${pLbl}</b> | Generato: <b>${new Date().toLocaleDateString('it-IT')}</b></div>
+    </div>
+    <table class="ptbl">
+      <thead><tr>
+        <th class="np" style="width:30px"></th>
+        <th>Periodo</th><th>M.</th><th>Cliente</th><th>Modello / SN</th>
+        <th style="text-align:right">Cont.BN<br>ini→fin</th>
+        <th style="text-align:right">BN fatt.</th>
+        ${hasCol?'<th style="text-align:right">Cont.Col<br>ini→fin</th><th style="text-align:right">Col.fatt.</th>':''}
+        <th style="text-align:right">Canone</th>
+        <th style="text-align:right">Copie €</th>
+        <th style="text-align:right">Interv.</th>
+        <th style="text-align:right">Totale</th>
+      </tr></thead>
+      <tbody>${righe}</tbody>
+      <tfoot><tr style="font-weight:700;background:#e0edfb;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+        <td class="np"></td><td colspan="2"><b>TOTALI</b></td><td></td><td></td>
+        <td></td>
+        <td style="text-align:right" id="tft-bn">${fN(totBN)}</td>
+        ${hasCol?`<td></td><td style="text-align:right" id="tft-co">${fN(totCO)}</td>`:''}
+        <td style="text-align:right" id="tft-can">${fE(totCan)}</td>
+        <td></td>
+        <td style="text-align:right" id="tft-int">${fE(totInt)}</td>
+        <td style="text-align:right;color:#2878c8;font-size:14px;font-weight:800" id="tft-tot">${fE(totTot)}</td>
+      </tr></tfoot>
+    </table>
+    ${instSez}
+    ${sosSez}
+    <div class="tgrid" id="rep-tgrid">
+      <div class="tg"><div class="tgl">Mesi fatturati</div><div class="tgv" id="rt-mes">${totM}</div></div>
+      <div class="tg"><div class="tgl">Copie totali</div><div class="tgv" id="rt-cop">${fN(totBN+totCO)}</div></div>
+      <div class="tg"><div class="tgl">Canoni</div><div class="tgv" id="rt-can" style="font-size:12px">${fE(totCan)}</div></div>
+      <div class="tg"><div class="tgl">Copie + Interventi</div><div class="tgv" id="rt-copi" style="font-size:12px">${fE(totTot-totCan)}</div></div>
+      <div class="tg tgp"><div class="tgl">TOTALE DA FATTURARE</div><div class="tgv" id="rt-tot" style="font-size:18px">${fE(totTotConInst)}</div></div>
+    </div>
+    <div style="margin-top:14px;padding-top:8px;border-top:1px solid #e0dedd;font-size:10px;color:#bbb">
+      Totale = canone × mesi + copie fatturate + interventi + installazioni una tantum | Fatturato = max(effettive, minimo × mesi) | Fattore copertura corretto solo su toner/cartucce | I prezzi copia indicati sono i prezzi netti al cliente. PrintManager v6d
+    </div>
+  </div>`;
+  document.getElementById('r-cont').innerHTML=html;
+  document.getElementById('r-out').style.display='block';
+  document.getElementById('r-out').scrollIntoView({behavior:'smooth'});
+  aggRepSel();
+}
+function aggRepSel(){
+  const rows=document.querySelectorAll('#r-cont tr[data-letid]');
+  let sel=0;
+  rows.forEach(r=>{
+    const cb=r.querySelector('input[type=checkbox]');
+    if(cb&&cb.checked)sel++;
+  });
+  const sc=document.getElementById('r-sel-count');
+  if(sc)sc.textContent=sel+' / '+rows.length;
+}
+function repSelAll(v){
+  document.querySelectorAll('#r-cont tr[data-letid] input[type=checkbox]').forEach(cb=>cb.checked=v);
+  aggRepSel();
+}
+function ricalcolaReport(){
+  const rows=document.querySelectorAll('#r-cont tr[data-letid]');
+  let totM=0,totBN=0,totCO=0,totCan=0,totCopie=0,totInt=0,totTot=0;
+  rows.forEach(r=>{
+    const cb=r.querySelector('input[type=checkbox]');
+    if(!cb)return;
+    if(cb.checked){
+      r.style.display='';
+      totM+=parseInt(r.dataset.mes||0);
+      totBN+=parseInt(r.dataset.bn||0);
+      totCO+=parseInt(r.dataset.co||0);
+      totCan+=parseFloat(r.dataset.can||0);
+      totCopie+=parseFloat(r.dataset.copie||0);
+      totInt+=parseFloat(r.dataset.int||0);
+      totTot+=parseFloat(r.dataset.tot||0);
+    } else {
+      r.style.display='none';
+    }
+  });
+  // update tfoot cells by ID
+  const setTft=(id,v)=>{const e=document.getElementById(id);if(e)e.innerHTML=v;};
+  setTft('tft-bn', fN(totBN));
+  setTft('tft-co', fN(totCO));
+  setTft('tft-can', fE(totCan));
+  setTft('tft-int', fE(totInt));
+  setTft('tft-tot', `<span style="color:#2878c8;font-size:14px;font-weight:800">${fE(totTot)}</span>`);
+  // update tgrid
+  const setEl=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  setEl('rt-mes',totM);
+  setEl('rt-cop',fN(totBN+totCO));
+  setEl('rt-can',fE(totCan));
+  setEl('rt-copi',fE(totCopie+totInt));
+  setEl('rt-tot',fE(totTot));
+  aggRepSel();
+}
+function resetRep(){
+  document.getElementById('r-cli').value='';
+  document.getElementById('r-ctr').value='';
+  document.getElementById('r-dal').value='';
+  document.getElementById('r-al').value='';
+  document.getElementById('r-out').style.display='none';
+  document.getElementById('r-cont').innerHTML='';
+  rFillCtr();
+}
+function stampaPDF(){
+  if(document.getElementById('r-out').style.display==='none'){alert('Genera prima il report');return;}
+  // ensure deselected rows are hidden (ricalcola if not done yet)
+  ricalcolaReport();
+  window.print();
+}
+
+// ===== LETTURE AUTONOME (macchina in magazzino) =====
+function aprLetAuto(){
+  const sl=document.getElementById('la-mac');
+  sl.innerHTML='<option value="">— seleziona —</option>'+DB.mag.map(mac=>{
+    const m=DB.mod.find(x=>x.id===mac.modId);
+    return`<option value="${mac.id}">[${mac.sn}] ${m?m.nome:'?'} — ${DB.ctr.find(ct=>ct.macId===mac.id&&ct.attivo)?'IN NOLEGGIO':'disponibile'}</option>`;
+  }).join('');
+  ['la-bni','la-bnf','la-coi','la-cof'].forEach(i=>document.getElementById(i).value=0);
+  document.getElementById('la-nt').value='';
+  document.getElementById('la-dat').value='';
+  document.getElementById('la-ini').value='';
+  document.getElementById('la-fin').value='';
+  document.getElementById('la-mes').value=1;
+  document.getElementById('la-edit-id').value='';
+  document.getElementById('m-letA').style.display='flex';
+}
+function editLetA(id){
+  const l=DB.letA.find(x=>x.id===id);if(!l)return;
+  aprLetAuto();
+  setTimeout(()=>{
+    document.getElementById('la-mac').value=l.macId;
+    document.getElementById('la-dat').value=l.dat||'';
+    document.getElementById('la-ini').value=l.ini;
+    document.getElementById('la-fin').value=l.fin;
+    document.getElementById('la-mes').value=l.mes;
+    document.getElementById('la-bni').value=l.bni;
+    document.getElementById('la-bnf').value=l.bnf;
+    document.getElementById('la-coi').value=l.coi||0;
+    document.getElementById('la-cof').value=l.cof||0;
+    document.getElementById('la-nt').value=l.note||'';
+    document.getElementById('la-edit-id').value=id;
+  },80);
+}
+function calcMesiA(){document.getElementById('la-mes').value=mesiTra(document.getElementById('la-ini').value,document.getElementById('la-fin').value);}
+function salvaLetA(){
+  const macId=document.getElementById('la-mac').value;if(!macId){alert('Seleziona macchina');return;}
+  const ini=document.getElementById('la-ini').value,fin=document.getElementById('la-fin').value;
+  if(!ini||!fin){alert('Inserisci mese inizio e fine');return;}
+  const mac=DB.mag.find(x=>x.id===macId);
+  const mes=mesiTra(ini,fin);
+  const bni=parseInt(document.getElementById('la-bni').value||0),bnf=parseInt(document.getElementById('la-bnf').value||0);
+  const coi=parseInt(document.getElementById('la-coi').value||0),cof=parseInt(document.getElementById('la-cof').value||0);
+  const obj={macId,snSnap:mac?mac.sn:'',modNome:mac&&DB.mod.find(x=>x.id===mac.modId)?DB.mod.find(x=>x.id===mac.modId).nome:'',ini,fin,mes,dat:document.getElementById('la-dat').value,
+    bni,bnf,coi,cof,bnE:Math.max(0,bnf-bni),coE:Math.max(0,cof-coi),note:document.getElementById('la-nt').value};
+  if(!DB.letA)DB.letA=[];
+  const editId=document.getElementById('la-edit-id').value;
+  if(editId){const i=DB.letA.findIndex(x=>x.id===editId);if(i>=0)DB.letA[i]={...DB.letA[i],...obj};}
+  else DB.letA.push({id:uid(),...obj});
+  save();chiudi('m-letA');alert('Lettura autonoma salvata.');
+}
+
+// ===== STORICO MACCHINA =====
+function fillStoricoSel(){
+  const sl=document.getElementById('st-sn');if(!sl)return;
+  sl.innerHTML='<option value="">— tutte —</option>'+DB.mag.map(mac=>{
+    const m=DB.mod.find(x=>x.id===mac.modId);
+    return`<option value="${mac.id}">[${mac.sn}] ${m?m.nome:'?'}</option>`;
+  }).join('');
+}
+function genStorico(){
+  if(!DB.letA)DB.letA=[];
+  const macFilter=document.getElementById('st-sn').value;
+  const dal=document.getElementById('st-dal').value;
+  const al=document.getElementById('st-al').value;
+
+  // Collect all machines to show
+  const macchine=macFilter?DB.mag.filter(x=>x.id===macFilter):DB.mag;
+
+  let html='';
+  macchine.forEach(mac=>{
+    const modello=DB.mod.find(x=>x.id===mac.modId);
+    // Gather letture da contratti per questa macchina
+    const letCtr=DB.let.filter(l=>{
+      const ct=DB.ctr.find(x=>x.id===l.ctrId);
+      if(!ct||ct.macId!==mac.id)return false;
+      if(dal&&l.fin<dal)return false;
+      if(al&&l.ini>al)return false;
+      return true;
+    }).map(l=>{
+      const ct=DB.ctr.find(x=>x.id===l.ctrId);
+      const cl=ct?DB.cli.find(x=>x.id===ct.cliId):null;
+      return{tipo:'noleggio',ini:l.ini,fin:l.fin,mes:l.mes,dat:l.dat,
+        bni:l.bni,bnf:l.bnf,bnE:l.bnE,coi:l.coi||0,cof:l.cof||0,coE:l.coE,
+        cliente:cl?cl.nome:'—',note:l.note||'',tot:l.tot,canP:l.canP,pBN:ct?ct.pBN:0,pCol:ct?ct.pCol:null};
+    });
+    // Gather letture autonome per questa macchina
+    const letAuto=DB.letA.filter(l=>{
+      if(l.macId!==mac.id)return false;
+      if(dal&&l.fin<dal)return false;
+      if(al&&l.ini>al)return false;
+      return true;
+    }).map(l=>({tipo:'interno',ini:l.ini,fin:l.fin,mes:l.mes,dat:l.dat,
+      bni:l.bni,bnf:l.bnf,bnE:l.bnE,coi:l.coi||0,cof:l.cof||0,coE:l.coE,
+      cliente:'— uso interno —',note:l.note||'',tot:0,canP:0,pBN:0,pCol:null}));
+    // Merge and sort by ini
+    const all=[...letCtr,...letAuto].sort((a,b)=>a.ini.localeCompare(b.ini));
+    if(!all.length&&macFilter)return;
+    if(!all.length)return;
+
+    const totBN=all.reduce((a,x)=>a+x.bnE,0);
+    const totCol=all.reduce((a,x)=>a+x.coE,0);
+    const totFatt=all.filter(x=>x.tipo==='noleggio').reduce((a,x)=>a+x.tot,0);
+
+    html+=`<div style="margin-bottom:28px;page-break-inside:avoid">
+      <div style="background:#2878c8;color:#fff;padding:9px 14px;border-radius:8px 8px 0 0;display:flex;justify-content:space-between;align-items:center">
+        <div><b style="font-size:14px">${mac.sn}</b> &nbsp;—&nbsp; ${modello?modello.nome:'?'}</div>
+        <div style="font-size:12px;opacity:.85">BN tot: ${fN(totBN)} | Col. tot: ${fN(totCol)} | Fatturato noleggi: ${fE(totFatt)}</div>
+      </div>
+      <table class="ptbl" style="margin:0;border-top:none">
+        <thead><tr>
+          <th>Periodo</th><th>M.</th><th>Tipo</th><th>Cliente / Uso</th>
+          <th style="text-align:right">Cnt.BN ini</th><th style="text-align:right">Cnt.BN fin</th><th style="text-align:right">BN eff.</th>
+          <th style="text-align:right">Cnt.Col ini</th><th style="text-align:right">Cnt.Col fin</th><th style="text-align:right">Col. eff.</th>
+          <th style="text-align:right">Totale fatt.</th><th>Note</th>
+        </tr></thead>
+        <tbody>
+        ${all.map(r=>`<tr style="${r.tipo==='interno'?'background:#faf5ff':''}">
+          <td style="font-size:12px"><b>${fD(r.ini)}</b>${r.mes>1?'→'+fD(r.fin):''}</td>
+          <td style="text-align:center">${r.mes}</td>
+          <td><span class="bdg ${r.tipo==='noleggio'?'b-green':'b-purple'}">${r.tipo==='noleggio'?'Noleggio':'Interno'}</span></td>
+          <td>${r.cliente}</td>
+          <td style="text-align:right">${fN(r.bni)}</td>
+          <td style="text-align:right">${fN(r.bnf)}</td>
+          <td style="text-align:right"><b>${fN(r.bnE)}</b></td>
+          <td style="text-align:right">${r.coi>0||r.cof>0?fN(r.coi):'—'}</td>
+          <td style="text-align:right">${r.coi>0||r.cof>0?fN(r.cof):'—'}</td>
+          <td style="text-align:right">${r.coE>0?`<b>${fN(r.coE)}</b>`:'—'}</td>
+          <td style="text-align:right">${r.tipo==='noleggio'?`<b>${fE(r.tot)}</b>`:'<span style="color:#888">—</span>'}</td>
+          <td style="font-size:11px;color:#666">${r.note||'—'}</td>
+        </tr>`).join('')}
+        </tbody>
+        <tfoot><tr style="font-weight:700;background:#e8f0fb">
+          <td colspan="2"><b>TOTALE</b></td><td></td><td></td>
+          <td></td><td></td><td style="text-align:right">${fN(totBN)}</td>
+          <td></td><td></td><td style="text-align:right">${fN(totCol)}</td>
+          <td style="text-align:right;color:#2878c8">${fE(totFatt)}</td><td></td>
+        </tr></tfoot>
+      </table>
+    </div>`;
+  });
+
+  if(!html){alert('Nessuna lettura trovata per i filtri selezionati');return;}
+
+  const pLbl=dal&&al?`${dal} — ${al}`:dal?`dal ${dal}`:al?`fino a ${al}`:'Tutto lo storico';
+  const wrap=`<div style="background:#fff;padding:20px;font-family:'Segoe UI',system-ui,sans-serif;color:#1a1a1a">
+    <div style="border-bottom:2px solid #2878c8;padding-bottom:10px;margin-bottom:16px">
+      <div style="font-size:18px;font-weight:700;color:#2878c8">STORICO LETTURE CONTATORI PER MACCHINA</div>
+      <div style="font-size:13px;color:#666;margin-top:2px">Periodo: <b>${pLbl}</b> | Generato: <b>${new Date().toLocaleDateString('it-IT')}</b></div>
+      <div style="font-size:11px;color:#aaa;margin-top:2px">Le righe in viola indicano utilizzo interno (uso magazzino/demo) — non fatturate.</div>
+    </div>
+    ${html}
+    <div style="margin-top:14px;padding-top:8px;border-top:1px solid #e0dedd;font-size:10px;color:#bbb">
+      Letture di tipo "Noleggio" = registrate su contratto cliente attivo. Tipo "Interno" = letture autonome (uso interno, demo, test). PrintManager v6d
+    </div>
+  </div>`;
+  document.getElementById('st-cont').innerHTML=wrap;
+  document.getElementById('st-out').style.display='block';
+  document.getElementById('st-out').scrollIntoView({behavior:'smooth'});
+}
+
+// ===== STORIA MACCHINA =====
+function apriStoriaMac(macId){
+  const mac=DB.mag.find(x=>x.id===macId);if(!mac)return;
+  const m=DB.mod.find(x=>x.id===mac.modId);
+  document.getElementById('storia-tit').textContent=`Storia macchina — ${mac.sn}${m?' ('+m.nome+')':''}`;
+  // gather all contracts that ever used this machine (via macId or via storico sostMac)
+  const contratti=DB.ctr.filter(ct=>ct.macId===macId||
+    (ct.storicoMac&&ct.storicoMac.some(s=>s.oldMacId===macId||s.newMacId===macId)));
+  // gather direct letture
+  const lettureCtr=DB.let.filter(l=>{
+    const ct=DB.ctr.find(x=>x.id===l.ctrId);
+    // find all macIds that have been used in this contract
+    return ct&&(ct.macId===macId||(ct.storicoMac&&ct.storicoMac.some(s=>s.oldMacId===macId)));
+  });
+  const lettureAuto=(DB.letA||[]).filter(l=>l.macId===macId);
+  // Build history
+  let html='';
+  // Section 1: contracts
+  if(contratti.length){
+    html+=`<div style="font-weight:700;color:#1a5fa8;margin-bottom:6px;font-size:13px">CONTRATTI</div>`;
+    html+=`<table class="ptbl" style="margin-bottom:16px"><thead><tr><th>Cliente</th><th>Periodo</th><th>Durata</th><th>Canone</th><th>Prezzo BN</th><th>Prezzo Col.</th><th>Stato</th></tr></thead><tbody>`;
+    contratti.forEach(ct=>{
+      const cl=DB.cli.find(x=>x.id===ct.cliId);
+      html+=`<tr><td><b>${cl?cl.nome:'—'}</b>${ct.ubi?`<br><span class="mu">${ct.ubi}</span>`:''}</td>
+        <td>${ct.ini||'—'} → ${ct.fine||'—'}</td>
+        <td>${ct.dur} mesi</td>
+        <td>${fE(ct.canone)}/m</td>
+        <td class="hl">€ ${f5(ct.pBN)}</td>
+        <td>${ct.pCol!==null?`<span class="hl">€ ${f5(ct.pCol)}</span>`:'—'}</td>
+        <td><span class="bdg ${ct.attivo?'b-green':'b-gray'}">${ct.attivo?'Attivo':'Terminato'}</span></td>
+      </tr>`;
+      // show machine swap events if any
+      if(ct.storicoMac&&ct.storicoMac.length){
+        ct.storicoMac.forEach(s=>{
+          const oldM=DB.mag.find(x=>x.id===s.oldMacId);
+          const newM=DB.mag.find(x=>x.id===s.newMacId);
+          html+=`<tr style="background:#fff8e0"><td colspan="7" style="font-size:11px;color:#7a5800">
+            🔄 Sostituzione ${fD(s.dat)}: <b>${oldM?oldM.sn:s.oldSn}</b> (BN out: ${fN(s.oldBN)}) → <b>${newM?newM.sn:s.newSn}</b> (BN in: ${fN(s.newBN)}) | ${s.motivo||'—'}
+          </td></tr>`;
+        });
+      }
+    });
+    html+=`</tbody></table>`;
+  } else html+=`<div class="ib ib-gray">Nessun contratto registrato per questa macchina.</div>`;
+  // Section 2: letture su contratto
+  const letAll=[...lettureCtr].sort((a,b)=>a.ini.localeCompare(b.ini));
+  if(letAll.length){
+    const totBN=letAll.reduce((a,l)=>a+l.bnE,0);
+    const totFatt=letAll.reduce((a,l)=>a+l.tot,0);
+    html+=`<div style="font-weight:700;color:#1a5fa8;margin-bottom:6px;font-size:13px">LETTURE DA CONTRATTO</div>`;
+    html+=`<table class="ptbl" style="margin-bottom:16px"><thead><tr><th>Periodo</th><th>M.</th><th>Cliente</th><th>BN ini</th><th>BN fin</th><th>BN eff.</th><th>Col.eff.</th><th>Totale fatt.</th></tr></thead><tbody>`;
+    letAll.forEach(l=>{
+      const ct=DB.ctr.find(x=>x.id===l.ctrId);
+      const cl=ct?DB.cli.find(x=>x.id===ct.cliId):null;
+      html+=`<tr><td>${fD(l.ini)}${l.mes>1?'→'+fD(l.fin):''}</td><td>${l.mes}</td>
+        <td>${cl?cl.nome:'—'}</td>
+        <td>${fN(l.bni)}</td><td>${fN(l.bnf)}</td><td><b>${fN(l.bnE)}</b></td>
+        <td>${l.coE>0?fN(l.coE):'—'}</td><td><b>${fE(l.tot)}</b></td></tr>`;
+    });
+    html+=`<tr style="font-weight:700;background:#e8f0fb"><td colspan="5"><b>TOTALE</b></td><td><b>${fN(totBN)}</b></td><td></td><td><b style="color:#2878c8">${fE(totFatt)}</b></td></tr>`;
+    html+=`</tbody></table>`;
+  }
+  // Section 3: letture autonome
+  if(lettureAuto.length){
+    const totBNA=lettureAuto.reduce((a,l)=>a+l.bnE,0);
+    html+=`<div style="font-weight:700;color:#5030a8;margin-bottom:6px;font-size:13px">LETTURE AUTONOME (uso interno / magazzino)</div>`;
+    html+=`<table class="ptbl"><thead><tr><th>Periodo</th><th>M.</th><th>BN ini</th><th>BN fin</th><th>BN eff.</th><th>Col.eff.</th><th>Note</th></tr></thead><tbody>`;
+    lettureAuto.sort((a,b)=>a.ini.localeCompare(b.ini)).forEach(l=>{
+      html+=`<tr style="background:#faf5ff"><td>${fD(l.ini)}${l.mes>1?'→'+fD(l.fin):''}</td><td>${l.mes}</td>
+        <td>${fN(l.bni)}</td><td>${fN(l.bnf)}</td><td><b>${fN(l.bnE)}</b></td>
+        <td>${l.coE>0?fN(l.coE):'—'}</td><td class="mu">${l.note||'—'}</td></tr>`;
+    });
+    html+=`<tr style="font-weight:700;background:#f0ecff"><td colspan="4"><b>TOTALE autonome</b></td><td><b>${fN(totBNA)}</b></td><td></td><td></td></tr>`;
+    html+=`</tbody></table>`;
+  }
+  if(!contratti.length&&!letAll.length&&!lettureAuto.length){
+    html='<div class="ib ib-gray">Nessun dato storico per questa macchina.</div>';
+  }
+  document.getElementById('storia-body').innerHTML=html;
+  document.getElementById('m-storia').style.display='flex';
+}
+
+// ===== SOSTITUZIONE MACCHINA NEL CONTRATTO =====
+function aprSosMac(ctrid){
+  const ct=DB.ctr.find(x=>x.id===ctrid);if(!ct)return;
+  const cl=DB.cli.find(x=>x.id===ct.cliId);
+  const mac=DB.mag.find(x=>x.id===ct.macId);
+  const m=DB.mod.find(x=>x.id===ct.modId);
+  document.getElementById('sm-ctrid').value=ctrid;
+  document.getElementById('sm-ctr-info').value=`${cl?cl.nome:'?'} — ${m?m.nome:'?'} [SN: ${ct.snSnap}] | Contratto ${ct.ini||'—'} → ${ct.fine||'—'}`;
+  document.getElementById('sm-old-bn').value=mac?mac.cBN:0;
+  document.getElementById('sm-old-col').value=mac?mac.cCol:0;
+  document.getElementById('sm-dat').value=new Date().toISOString().slice(0,10);
+  document.getElementById('sm-mot').value='';
+  // fill new mac select (available + not venduta, excluding current)
+  const sm=document.getElementById('sm-newmac');
+  sm.innerHTML='<option value="">— seleziona nuova macchina —</option>'+DB.mag.filter(x=>{
+    if(x.id===ct.macId)return false;
+    if(x.venduta)return false;
+    const inUso=DB.ctr.find(c=>c.macId===x.id&&c.attivo&&c.id!==ctrid);
+    return !inUso;
+  }).map(x=>{
+    const xm=DB.mod.find(q=>q.id===x.modId);
+    return`<option value="${x.id}">[${x.sn}] ${xm?xm.nome:'?'} — BN: ${fN(x.cBN)}</option>`;
+  }).join('');
+  document.getElementById('sm-new-bn').value=0;
+  document.getElementById('sm-new-col').value=0;
+  document.getElementById('sm-newmac-info').className='ib ib-gray';
+  document.getElementById('sm-newmac-info').textContent='Seleziona la nuova macchina';
+  sm.onchange=function(){
+    const newMac=DB.mag.find(x=>x.id===sm.value);
+    const info=document.getElementById('sm-newmac-info');
+    if(!newMac){info.className='ib ib-gray';info.textContent='Seleziona la nuova macchina';return;}
+    const nm=DB.mod.find(x=>x.id===newMac.modId);
+    info.className='ib ib-green';
+    info.innerHTML=`<b>${newMac.sn}</b> — ${nm?nm.nome:'?'} | Cont. BN: <b>${fN(newMac.cBN)}</b>${newMac.cCol?' | Cont. Col.: '+fN(newMac.cCol):''}`;
+    document.getElementById('sm-new-bn').value=newMac.cBN;
+    document.getElementById('sm-new-col').value=newMac.cCol||0;
+  };
+  document.getElementById('m-sosmac').style.display='flex';
+}
+function salvaSosMac(){
+  const ctrid=document.getElementById('sm-ctrid').value;
+  const newMacId=document.getElementById('sm-newmac').value;
+  if(!newMacId){alert('Seleziona la nuova macchina');return;}
+  const ct=DB.ctr.find(x=>x.id===ctrid);if(!ct)return;
+  const oldMac=DB.mag.find(x=>x.id===ct.macId);
+  const newMac=DB.mag.find(x=>x.id===newMacId);
+  const newM=DB.mod.find(x=>x.id===newMac.modId);
+  const dat=document.getElementById('sm-dat').value;
+  const motivo=document.getElementById('sm-mot').value;
+  // store swap event in contract history
+  if(!ct.storicoMac)ct.storicoMac=[];
+  ct.storicoMac.push({
+    dat,motivo,
+    oldMacId:ct.macId,oldSn:ct.snSnap,oldModNome:ct.modSnap||'',
+    oldBN:parseInt(document.getElementById('sm-old-bn').value||0),
+    oldCol:parseInt(document.getElementById('sm-old-col').value||0),
+    newMacId,newSn:newMac.sn,newModNome:newM?newM.nome:'',
+    newBN:parseInt(document.getElementById('sm-new-bn').value||0),
+    newCol:parseInt(document.getElementById('sm-new-col').value||0)
+  });
+  // free old machine
+  if(oldMac){oldMac.stato='disponibile';}
+  // update contract to new machine
+  ct.macId=newMacId;
+  ct.snSnap=newMac.sn;
+  ct.modId=newMac.modId;
+  ct.modSnap=newM?newM.nome:'';
+  // rebuild ricambiCorrenti from new model
+  const rc={};if(newM)newM.comp.forEach(c=>rc[c.slot]=c.cid);ct.rc=rc;
+  // mark new machine as in use
+  newMac.stato='noleggio';
+  save();rCtr();rMag();chiudi('m-sosmac');
+  alert(`Macchina sostituita.\n${ct.snSnap} è ora attiva nel contratto.`);
+}
+
+// ===== ARCHIVIO MACCHINE VENDUTE =====
+function rLetA(){
+  if(!DB.letA)DB.letA=[];
+  const tb=document.querySelector('#t-letA tbody');
+  if(!tb)return;
+  if(!DB.letA.length){
+    tb.innerHTML='<tr><td colspan="12"><div class="emp" style="padding:16px"><div class="empi" style="font-size:20px">📋</div>Nessuna lettura autonoma registrata</div></td></tr>';
+    return;
+  }
+  tb.innerHTML=[...DB.letA].reverse().map(l=>{
+    const mac=DB.mag.find(x=>x.id===l.macId);
+    const m=mac?DB.mod.find(x=>x.id===mac.modId):null;
+    return`<tr>
+      <td style="white-space:nowrap"><b>${fD(l.ini)}</b>${l.mes>1?'<br><span class="mu">→'+fD(l.fin)+'</span>':''}</td>
+      <td><span class="bdg b-gray">${l.mes}</span></td>
+      <td><b>${l.snSnap||mac&&mac.sn||'—'}</b></td>
+      <td style="font-size:12px">${m?m.nome:'—'}</td>
+      <td>${fN(l.bni)}</td><td>${fN(l.bnf)}</td>
+      <td><b>${fN(l.bnE)}</b></td>
+      <td>${l.coi>0?fN(l.coi):'—'}</td><td>${l.cof>0?fN(l.cof):'—'}</td>
+      <td>${l.coE>0?`<b>${fN(l.coE)}</b>`:'—'}</td>
+      <td class="mu">${l.note||'—'}</td>
+      <td class="np" style="white-space:nowrap">
+        <button class="btn bsm be" onclick="editLetA('${l.id}')">✎</button>
+        <button class="btn bsm bd" onclick="delLetA('${l.id}')">✕</button>
+      </td></tr>`;
+  }).join('');
+}
+function delLetA(id){if(!confirm('Eliminare?'))return;DB.letA=DB.letA.filter(x=>x.id!==id);save();rLetA();}
+function rArchivio(){
+  const tb=document.querySelector('#t-arch tbody');
+  if(!tb)return;
+  const vendute=DB.mag.filter(x=>x.venduta);
+  if(!vendute.length){
+    tb.innerHTML='<tr><td colspan="9"><div class="emp"><div class="empi">⊠</div>Nessuna macchina in archivio</div></td></tr>';
+    return;
+  }
+  tb.innerHTML=vendute.map(mac=>{
+    const m=DB.mod.find(x=>x.id===mac.modId);
+    // count contracts and readings
+    const ctrs=DB.ctr.filter(ct=>ct.macId===mac.id||
+      (ct.storicoMac&&ct.storicoMac.some(s=>s.oldMacId===mac.id)));
+    const lets=DB.let.filter(l=>{
+      const ct=DB.ctr.find(x=>x.id===l.ctrId);
+      return ct&&(ct.macId===mac.id||(ct.storicoMac&&ct.storicoMac.some(s=>s.oldMacId===mac.id)));
+    });
+    const letA=(DB.letA||[]).filter(l=>l.macId===mac.id);
+    return`<tr>
+      <td><b>${mac.sn}</b></td>
+      <td style="font-size:12px">${m?m.nome:'—'}</td>
+      <td>${fD(mac.dataVendita)}</td>
+      <td class="mu">${mac.noteVendita||'—'}</td>
+      <td>${fN(mac.cBN)}</td>
+      <td>${mac.cCol?fN(mac.cCol):'—'}</td>
+      <td><span class="bdg b-blue">${ctrs.length} contratti</span></td>
+      <td><span class="bdg b-gray">${lets.length+letA.length} letture</span></td>
+      <td class="np" style="white-space:nowrap">
+        <button class="btn bsm" style="background:#eaf4ff;border-color:#b8d4f4;color:#1a5fa8" onclick="apriStoriaMac('${mac.id}')" title="Vedi storia">📋</button>
+        <button class="btn bsm be" onclick="aprMac('${mac.id}')" title="Modifica dati">✎</button>
+        <button class="btn bsm be" onclick="riportaMac('${mac.id}')" title="Rimetti in magazzino">↩ Ripristina</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// ALLERTE CONSUMABILI
+// ══════════════════════════════════════════════
+function resSoglia(pct){
+  if(pct<=5)return{cls:'al-5',lbl:'🔴 URGENTE',pri:3};
+  if(pct<=15)return{cls:'al-15',lbl:'🟠 Attenzione',pri:2};
+  if(pct<=25)return{cls:'al-25',lbl:'🟡 Avviso',pri:1};
+  return{cls:'al-ok',lbl:'✅ OK',pri:0};
+}
+function rAllerte(){
+  const tb=document.querySelector('#t-allerte tbody');if(!tb)return;
+  const soglia=parseInt((document.getElementById('al-soglia')||{value:'25'}).value);
+  const alerts=[];
+  DB.ctr.filter(ct=>ct.attivo).forEach(ct=>{
+    const cl=DB.cli.find(x=>x.id===ct.cliId);
+    const mac=DB.mag.find(x=>x.id===ct.macId);
+    const m=DB.mod.find(x=>x.id===ct.modId);
+    if(!mac||!mac.cons)return;
+    mac.cons.forEach(c=>{
+      if(c.res<=soglia){
+        const hasCons=(DB.consegne||[]).some(cg=>cg.ctrId===ct.id&&cg.slot===c.slot&&cg.scorta==='ok');
+        alerts.push({ct,cl,mac,m,slot:c.slot,nome:c.nome,res:c.res,sg:resSoglia(c.res),hasCons});
+      }
+    });
+  });
+  alerts.sort((a,b)=>b.sg.pri-a.sg.pri||a.res-b.res);
+  if(!alerts.length){
+    tb.innerHTML='<tr><td colspan="8"><div class="emp"><div class="empi">✅</div>Nessun consumabile in esaurimento sotto la soglia selezionata</div></td></tr>';
+    return;
+  }
+  const barCol=r=>r<=5?'#c03030':r<=15?'#d06020':'#e0a030';
+  tb.innerHTML=alerts.map(al=>`<tr>
+    <td><span class="bdg ${al.sg.cls}">${al.sg.lbl}</span></td>
+    <td><b>${al.cl?al.cl.nome:'—'}</b>${al.ct.ubi?`<span class="mu">${al.ct.ubi}</span>`:''}</td>
+    <td><b>${al.mac.sn}</b><span class="mu">${al.m?al.m.nome:'—'}</span></td>
+    <td><span class="bdg b-gray">${al.slot}</span></td>
+    <td>${al.nome}</td>
+    <td>
+      <div style="display:flex;align-items:center;gap:6px">
+        <div style="width:80px;background:#e8e6e2;border-radius:99px;height:8px;overflow:hidden">
+          <div style="width:${al.res}%;height:100%;background:${barCol(al.res)};border-radius:99px"></div>
+        </div>
+        <b style="color:${barCol(al.res)}">${al.res}%</b>
+      </div>
+    </td>
+    <td>${al.hasCons?'<span class="sc-ok">📦 In deposito</span>':'<span class="sc-no">📭 Nessun ricambio</span>'}</td>
+    <td class="np"><button class="btn bsm bp" onclick="aprConsegnaDa('${al.ct.id}','${al.slot}')">📦 Consegna</button></td>
+  </tr>`).join('');
+}
+// ══════════════════════════════════════════════
+// CONSEGNE RICAMBI
+// ══════════════════════════════════════════════
+function aprConsegna(id){
+  if(!DB.consegne)DB.consegne=[];
+  document.getElementById('con-tit').textContent=id?'Modifica consegna':'Registra consegna ricambio';
+  document.getElementById('con-id').value=id||'';
+  const sl=document.getElementById('con-ctr');
+  sl.innerHTML='<option value="">— seleziona —</option>'+DB.ctr.map(ct=>{
+    const cl=DB.cli.find(x=>x.id===ct.cliId);
+    const m=DB.mod.find(x=>x.id===ct.modId);
+    return`<option value="${ct.id}">${cl?cl.nome:'?'} — ${m?m.nome:'?'} [${ct.snSnap}]</option>`;
+  }).join('');
+  if(id){
+    const cg=DB.consegne.find(x=>x.id===id);if(!cg)return;
+    sl.value=cg.ctrId;aggConSlots();
+    setTimeout(()=>{
+      document.getElementById('con-dat').value=cg.dat||'';
+      document.getElementById('con-comp').value=cg.compId||'';
+      document.getElementById('con-qty').value=cg.qty||1;
+      document.getElementById('con-scorta').value=cg.scorta||'ok';
+      document.getElementById('con-note').value=cg.note||'';
+    },60);
+  } else {
+    document.getElementById('con-dat').value=new Date().toISOString().slice(0,10);
+    document.getElementById('con-comp').innerHTML='<option value="">— seleziona contratto prima —</option>';
+    document.getElementById('con-qty').value=1;
+    document.getElementById('con-scorta').value='ok';
+    document.getElementById('con-note').value='';
+    document.getElementById('con-mac-info').className='ib ib-gray';
+    document.getElementById('con-mac-info').textContent='Seleziona un contratto';
+  }
+  document.getElementById('m-con').style.display='flex';
+}
+function aprConsegnaDa(ctrid,slot){
+  aprConsegna(null);
+  setTimeout(()=>{
+    document.getElementById('con-ctr').value=ctrid;
+    aggConSlots();
+    // pre-select slot component
+    setTimeout(()=>{
+      const sel=document.getElementById('con-comp');
+      for(let o of sel.options){if(o.dataset.slot===slot){sel.value=o.value;break;}}
+    },80);
+  },60);
+}
+function aggConSlots(){
+  const ct=DB.ctr.find(x=>x.id===document.getElementById('con-ctr').value);
+  const info=document.getElementById('con-mac-info');
+  const sel=document.getElementById('con-comp');
+  if(!ct){info.className='ib ib-gray';info.textContent='Seleziona un contratto';sel.innerHTML='<option value="">—</option>';return;}
+  const cl=DB.cli.find(x=>x.id===ct.cliId);
+  const mac=DB.mag.find(x=>x.id===ct.macId);
+  const m=DB.mod.find(x=>x.id===ct.modId);
+  info.className='ib ib-green';
+  info.innerHTML=`<b>${cl?cl.nome:'?'}</b> — ${mac?mac.sn:'?'} (${m?m.nome:'?'})${mac&&mac.cons?'<br>'+mac.cons.map(c=>{const col=c.res<=5?'#c03030':c.res<=15?'#d06020':c.res<=25?'#c09020':'#1a6030';return`<span style="margin-right:10px;font-size:11px"><b>${c.slot}:</b> <b style="color:${col}">${c.res}%</b></span>`;}).join(''):''}`;
+  // populate components: show all approved components for each slot
+  sel.innerHTML='<option value="">— seleziona consumabile —</option>';
+  if(m&&m.slots){
+    const modId=m.id;
+    m.slots.forEach(slot=>{
+      // get currently mounted
+      const cons=mac&&mac.cons?mac.cons.find(x=>x.slot===slot):null;
+      const res=cons?cons.res:null;
+      const resStr=res!==null?` — residuo ${res}%`:'';
+      // group: currently mounted + all approved for this model+slot
+      const approved=DB.comp.filter(c=>compOkForModel(c,slot,modId));
+      if(approved.length){
+        const og=document.createElement('optgroup');
+        og.label=`${slot}${resStr}`;
+        approved.forEach(c=>{
+          const o=document.createElement('option');
+          o.value=c.id;
+          o.dataset.slot=slot;
+          o.textContent=`${c.nome} (${c.tech}, ${c.cap})`;
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      } else {
+        // fallback: slot-compatible components
+        const fallback=DB.comp.filter(c=>compOk(c,slot));
+        if(fallback.length){
+          const og=document.createElement('optgroup');
+          og.label=`${slot}${resStr} ⚠ nessun approvato — tutti compatibili per tipo`;
+          fallback.forEach(c=>{
+            const o=document.createElement('option');
+            o.value=c.id;o.dataset.slot=slot;
+            o.textContent=`${c.nome} (${c.tech}, ${c.cap})`;
+            og.appendChild(o);
+          });
+          sel.appendChild(og);
+        }
+      }
+    });
+  }
+}
+function salvaConsegna(){
+  if(!DB.consegne)DB.consegne=[];
+  const ctrId=document.getElementById('con-ctr').value;
+  if(!ctrId){alert('Seleziona un contratto');return;}
+  const compId=document.getElementById('con-comp').value;
+  const ct=DB.ctr.find(x=>x.id===ctrId);
+  const sel=document.getElementById('con-comp');
+  const selOpt=sel.options[sel.selectedIndex];
+  const slot=selOpt?selOpt.dataset.slot:'';
+  const comp=compId?DB.comp.find(x=>x.id===compId):null;
+  const id=document.getElementById('con-id').value;
+  const obj={ctrId,compId,compNome:comp?comp.nome:'—',slot,
+    dat:document.getElementById('con-dat').value,
+    qty:parseInt(document.getElementById('con-qty').value||1),
+    scorta:document.getElementById('con-scorta').value,
+    note:document.getElementById('con-note').value};
+  if(id){const i=DB.consegne.findIndex(x=>x.id===id);if(i>=0)DB.consegne[i]={...DB.consegne[i],...obj};}
+  else DB.consegne.push({id:uid(),...obj});
+  save();rConsegne();chiudi('m-con');
+  // refresh allerte if open
+  if(document.getElementById('page-allerte').classList.contains('active'))rAllerte();
+}
+function rConsegne(){
+  if(!DB.consegne)DB.consegne=[];
+  const tb=document.querySelector('#t-con tbody');if(!tb)return;
+  const fcli=document.getElementById('f-con-cli');
+  if(fcli&&fcli.options.length<=1){
+    DB.cli.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.nome;fcli.appendChild(o);});
+  }
+  const fCli=gv('f-con-cli');
+  const fStato=gv('f-con-stato');
+  let data=[...DB.consegne].reverse().filter(cg=>{
+    const ct=DB.ctr.find(x=>x.id===cg.ctrId);
+    if(fCli&&(!ct||ct.cliId!==fCli))return false;
+    if(fStato==='ok'&&cg.scorta!=='ok')return false;
+    if(fStato==='no'&&cg.scorta==='ok'&&cg.scorta!=='low')return false;
+    if(fStato==='low'&&cg.scorta!=='low')return false;
+    return true;
+  });
+  if(!data.length){
+    tb.innerHTML='<tr><td colspan="8"><div class="emp"><div class="empi">📦</div>Nessuna consegna registrata</div></td></tr>';
+    return;
+  }
+  const scMap={ok:'sc-ok',low:'sc-low',no:'sc-no'};
+  const scLbl={ok:'✅ In deposito',low:'⚠️ Scorta bassa',no:'🔴 Urgente / Esaurito'};
+  tb.innerHTML=data.map(cg=>{
+    const ct=DB.ctr.find(x=>x.id===cg.ctrId);
+    const cl=ct?DB.cli.find(x=>x.id===ct.cliId):null;
+    return`<tr>
+      <td><b>${fD(cg.dat)}</b></td>
+      <td><b>${cl?cl.nome:'—'}</b></td>
+      <td><b>${ct?ct.snSnap:'—'}</b>${ct&&ct.modSnap?`<span class="mu">${ct.modSnap}</span>`:''}</td>
+      <td><b>${cg.compNome||'—'}</b><span class="mu">${cg.slot||'—'}</span></td>
+      <td style="text-align:center;font-weight:700">${cg.qty}</td>
+      <td><span class="${scMap[cg.scorta]||'sc-ok'}">${scLbl[cg.scorta]||'—'}</span></td>
+      <td class="mu">${cg.note||'—'}</td>
+      <td class="np" style="white-space:nowrap">
+        <button class="btn bsm be" onclick="aprConsegna('${cg.id}')">✎</button>
+        <button class="btn bsm bd" onclick="delConsegna('${cg.id}')">✕</button>
+      </td></tr>`;
+  }).join('');
+}
+function delConsegna(id){if(!confirm('Eliminare?'))return;DB.consegne=DB.consegne.filter(x=>x.id!==id);save();rConsegne();}
+
+// ===== RICALCOLO LETTURE =====
+let _ricalcCtrid=null,_ricalcPBN=0,_ricalcPCol=null,_ricalcCanone=0;
+
+function aprRicalcoloLetture(ctrid,pBN,pCol,canone){
+  _ricalcCtrid=ctrid;_ricalcPBN=pBN;_ricalcPCol=pCol;_ricalcCanone=canone;
+  const ct=DB.ctr.find(x=>x.id===ctrid);if(!ct)return;
+  const lets=DB.let.filter(x=>x.ctrId===ctrid).sort((a,b)=>a.ini.localeCompare(b.ini));
+  if(!lets.length){
+    alert('Nessuna lettura registrata per questo contratto.');
+    return;
+  }
+  const cl=DB.cli.find(x=>x.id===ct.cliId);
+  const changes=[];
+  if(pBN!==ct.pBN)changes.push(`Prezzo BN: <b>${f5(ct.pBN)}</b> → <b>${f5(pBN)}</b> €/cop`);
+  if(pCol!==null&&pCol!==ct.pCol)changes.push(`Prezzo Colore: <b>${f5(ct.pCol)}</b> → <b>${f5(pCol)}</b> €/cop`);
+  if(canone!==ct.canone)changes.push(`Canone: <b>${fE(ct.canone)}</b> → <b>${fE(canone)}</b>/mese`);
+  document.getElementById('ricalc-info').innerHTML=
+    `<b>${cl?cl.nome:'?'}</b> — SN: <b>${ct.snSnap}</b> | ${lets.length} letture registrate<br>
+    Modifiche rilevate: ${changes.join(' &nbsp;·&nbsp; ')}`;
+  document.getElementById('rc-dal').value='';
+  document.getElementById('rc-al').value='';
+  rcBuildTable(lets,pBN,pCol,canone,ct);
+  document.getElementById('m-ricalc').style.display='flex';
+}
+
+function rcBuildTable(lets,pBN,pCol,canone,ct){
+  const tbody=document.getElementById('rc-tbody');
+  let oldTotAll=0,newTotAll=0,selOld=0,selNew=0;
+  tbody.innerHTML=lets.map(l=>{
+    const nCanP=canone*l.mes;
+    const nTBN=l.bnF*pBN;
+    const nTCol=pCol!==null?l.coF*pCol:0;
+    const nTot=nCanP+nTBN+nTCol+l.intv;
+    const diff=nTot-l.tot;
+    const diffCol=diff<-0.001?'#1a6030':diff>0.001?'#a02828':'#888';
+    oldTotAll+=l.tot;newTotAll+=nTot;
+    return`<tr id="rcr-${l.id}" data-lid="${l.id}" data-ini="${l.ini}"
+      data-ncan="${nCanP.toFixed(4)}" data-ntot="${nTot.toFixed(4)}"
+      style="border-bottom:1px solid #f0eeea">
+      <td style="text-align:center;padding:6px 10px">
+        <input type="checkbox" checked class="rc-cb" data-lid="${l.id}"
+          onchange="rcUpdateTotali()" style="accent-color:#2878c8;width:14px;height:14px">
+      </td>
+      <td style="padding:6px 10px"><b>${fD(l.ini)}</b>${l.mes>1?'→'+fD(l.fin):''}
+        <span class="mu">${l.mes}m</span></td>
+      <td style="padding:6px 10px;text-align:right">${fN(l.bnF)}</td>
+      <td style="padding:6px 10px;text-align:right">${l.coF>0?fN(l.coF):'—'}</td>
+      <td style="padding:6px 10px;text-align:right;color:#888">${fE(l.canP)}</td>
+      <td style="padding:6px 10px;text-align:right;color:#c03030;font-weight:600">${fE(l.tot)}</td>
+      <td style="padding:6px 10px;text-align:right;color:#888">${fE(nCanP)}</td>
+      <td style="padding:6px 10px;text-align:right;color:#1a6030;font-weight:600">${fE(nTot)}</td>
+      <td style="padding:6px 10px;text-align:right;font-weight:700;color:${diffCol}">${diff>=0?'+':''}${fE(diff)}</td>
+    </tr>`;
+  }).join('');
+  rcUpdateTotali();
+}
+
+function rcUpdateTotali(){
+  const cbs=document.querySelectorAll('#rc-tbody .rc-cb');
+  let selOld=0,selNew=0,selN=0,totN=0;
+  cbs.forEach(cb=>{
+    const row=document.getElementById('rcr-'+cb.dataset.lid);
+    const l=DB.let.find(x=>x.id===cb.dataset.lid);
+    totN++;
+    if(cb.checked&&l){
+      selOld+=l.tot;
+      selNew+=parseFloat(row.dataset.ntot||0);
+      selN++;
+    }
+  });
+  const diff=selNew-selOld;
+  const dc=diff<-0.001?'#1a6030':diff>0.001?'#a02828':'#888';
+  document.getElementById('rc-totali').innerHTML=`
+    <div style="background:#f8f7f5;border:1px solid #e0dedd;border-radius:7px;padding:8px 14px;font-size:12px;flex:1">
+      Selezionate: <b>${selN} / ${totN}</b> letture
+    </div>
+    <div style="background:#fde8e8;border:1px solid #f0b0b0;border-radius:7px;padding:8px 14px;font-size:12px;flex:1">
+      Totale attuale selezionate: <b style="color:#c03030">${fE(selOld)}</b>
+    </div>
+    <div style="background:#e8f8ee;border:1px solid #88d4a0;border-radius:7px;padding:8px 14px;font-size:12px;flex:1">
+      Totale ricalcolato: <b style="color:#1a6030">${fE(selNew)}</b>
+    </div>
+    <div style="background:#f0f0f0;border:1px solid #d0d0d0;border-radius:7px;padding:8px 14px;font-size:12px;flex:1">
+      Differenza: <b style="color:${dc}">${diff>=0?'+':''}${fE(diff)}</b>
+    </div>`;
+  // update select-all checkbox state
+  const allCb=document.getElementById('rc-all-cb');
+  if(allCb)allCb.checked=selN===totN;
+}
+
+function rcSelAll(v){
+  document.querySelectorAll('#rc-tbody .rc-cb').forEach(cb=>cb.checked=v);
+  rcUpdateTotali();
+}
+
+function rcFiltro(){
+  const dal=document.getElementById('rc-dal').value;
+  const al=document.getElementById('rc-al').value;
+  document.querySelectorAll('#rc-tbody .rc-cb').forEach(cb=>{
+    const row=document.getElementById('rcr-'+cb.dataset.lid);
+    const ini=row?row.dataset.ini:'';
+    let match=true;
+    if(dal&&ini<dal)match=false;
+    if(al&&ini>al)match=false;
+    cb.checked=match;
+  });
+  rcUpdateTotali();
+}
+
+function eseguiRicalcolo(){
+  const ct=DB.ctr.find(x=>x.id===_ricalcCtrid);if(!ct){chiudi('m-ricalc');return;}
+  const selIds=[];
+  document.querySelectorAll('#rc-tbody .rc-cb:checked').forEach(cb=>selIds.push(cb.dataset.lid));
+  if(!selIds.length){
+    if(!confirm('Nessuna lettura selezionata. Chiudere senza modifiche?'))return;
+    chiudi('m-ricalc');return;
+  }
+  let n=0;
+  selIds.forEach(lid=>{
+    const l=DB.let.find(x=>x.id===lid);if(!l)return;
+    const nCanP=_ricalcCanone*l.mes;
+    const nTBN=l.bnF*_ricalcPBN;
+    const nTCol=_ricalcPCol!==null?l.coF*_ricalcPCol:0;
+    l.canP=nCanP;
+    l.hwCtrl=(ct.hwq||0)*l.mes;
+    l.tot=nCanP+nTBN+nTCol+l.intv;
+    n++;
+  });
+  save();rLet();
+  chiudi('m-ricalc');
+  alert(`Ricalcolate ${n} letture con i nuovi prezzi.`);
+}
+
+load();
+</script>
+</body>
+</html>

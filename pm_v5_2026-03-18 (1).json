@@ -1,0 +1,2334 @@
+{
+  "comp": [
+    {
+      "id": "mmp89v9ftc7k",
+      "nome": "HPCF259XNS",
+      "tipo": "Toner Nero",
+      "tech": "Compatibile",
+      "cap": "Alta Capacità (XL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 17.5,
+      "copie": 10000,
+      "cc": 0.00175,
+      "modelli": [
+        "mmp8b5kxa7au"
+      ]
+    },
+    {
+      "id": "mmp8n5k358zw",
+      "nome": "HPCF226XNS",
+      "tipo": "Toner Nero",
+      "tech": "Compatibile",
+      "cap": "Alta Capacità (XL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 16.5,
+      "copie": 9000,
+      "cc": 0.0018333333333333333,
+      "modelli": [
+        "mmp8o1htshe7"
+      ]
+    },
+    {
+      "id": "mmp8u0rhq54f",
+      "nome": "BRTN3600",
+      "tipo": "Toner Nero",
+      "tech": "Originale",
+      "cap": "Standard",
+      "app": "bn",
+      "cod": "",
+      "costo": 67,
+      "copie": 3000,
+      "cc": 0.022333333333333334,
+      "modelli": [
+        "mmqhbp0qtzf0",
+        "mmqhe33tq61q"
+      ]
+    },
+    {
+      "id": "mmp8vjb79m2q",
+      "nome": "BRDR3600",
+      "tipo": "Tamburo",
+      "tech": "Originale",
+      "cap": "Standard",
+      "app": "ind",
+      "cod": "",
+      "costo": 201,
+      "copie": 75000,
+      "cc": 0.00268,
+      "modelli": [
+        "mmqhbp0qtzf0",
+        "mmqhe33tq61q"
+      ]
+    },
+    {
+      "id": "mmp8ymulxtde",
+      "nome": "BRTN3650XXL",
+      "tipo": "Toner Nero",
+      "tech": "Originale",
+      "cap": "Extra Alta Capacità (XXL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 85,
+      "copie": 11000,
+      "cc": 0.007727272727272728,
+      "modelli": [
+        "mmqhbp0qtzf0",
+        "mmqhe33tq61q"
+      ]
+    },
+    {
+      "id": "mmp900452fiw",
+      "nome": "BRDR3650",
+      "tipo": "Tamburo",
+      "tech": "Originale",
+      "cap": "Standard",
+      "app": "ind",
+      "cod": "",
+      "costo": 89,
+      "copie": 75000,
+      "cc": 0.0011866666666666666,
+      "modelli": [
+        "mmqhbp0qtzf0",
+        "mmqhe33tq61q"
+      ]
+    },
+    {
+      "id": "mmqi0ufbmkrk",
+      "nome": "HPUCC364X",
+      "tipo": "Toner Nero",
+      "tech": "Compatibile",
+      "cap": "Extra Alta Capacità (XXL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 20,
+      "copie": 24000,
+      "cc": 0.0008333333333333334,
+      "modelli": [
+        "mmqi25qfvcke",
+        "mmt29h0pa28d"
+      ]
+    },
+    {
+      "id": "mmqlxkons6on",
+      "nome": "BRLC426XLBK",
+      "tipo": "Cartuccia Nero",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 37,
+      "copie": 6000,
+      "cc": 0.006166666666666667,
+      "modelli": [
+        "mmqmk5ectru0"
+      ]
+    },
+    {
+      "id": "mmqlyu5ph2nv",
+      "nome": "BRLC426XLC",
+      "tipo": "Cartuccia Ciano",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 40,
+      "copie": 5000,
+      "cc": 0.008,
+      "modelli": [
+        "mmqmk5ectru0"
+      ]
+    },
+    {
+      "id": "mmqm29joz1xg",
+      "nome": "BRLC426XLM",
+      "tipo": "Cartuccia Magenta",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 40,
+      "copie": 5000,
+      "cc": 0.008,
+      "modelli": [
+        "mmqmk5ectru0"
+      ]
+    },
+    {
+      "id": "mmqm3e485acx",
+      "nome": "BRLC426XLY",
+      "tipo": "Cartuccia Giallo",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 40,
+      "copie": 5000,
+      "cc": 0.008,
+      "modelli": [
+        "mmqmk5ectru0"
+      ]
+    },
+    {
+      "id": "mmqm5do24w1a",
+      "nome": "EPT9451",
+      "tipo": "Cartuccia Nero",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 62,
+      "copie": 5000,
+      "cc": 0.0124,
+      "modelli": [
+        "mmqmizj8ya86"
+      ]
+    },
+    {
+      "id": "mmqm6528ne56",
+      "nome": "EPT9452",
+      "tipo": "Cartuccia Ciano",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 78,
+      "copie": 5000,
+      "cc": 0.0156,
+      "modelli": [
+        "mmqmizj8ya86"
+      ]
+    },
+    {
+      "id": "mmqm6x2kxnjz",
+      "nome": "EPT9453",
+      "tipo": "Cartuccia Magenta",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 78,
+      "copie": 5000,
+      "cc": 0.0156,
+      "modelli": [
+        "mmqmizj8ya86"
+      ]
+    },
+    {
+      "id": "mmqm7oj2qwhl",
+      "nome": "EPT9454",
+      "tipo": "Cartuccia Giallo",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 78,
+      "copie": 5000,
+      "cc": 0.0156,
+      "modelli": [
+        "mmqmizj8ya86"
+      ]
+    },
+    {
+      "id": "mmqmedh0whfs",
+      "nome": "EPT6715C",
+      "tipo": "Vaschetta recupero",
+      "tech": "Compatibile",
+      "cap": "Standard",
+      "app": "col",
+      "cod": "",
+      "costo": 3,
+      "copie": 20000,
+      "cc": 0.00015,
+      "modelli": [
+        "mmqmizj8ya86"
+      ]
+    },
+    {
+      "id": "mmqmnpdddmz1",
+      "nome": "EPT7551",
+      "tipo": "Cartuccia Nero",
+      "tech": "Originale",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 70,
+      "copie": 5000,
+      "cc": 0.014,
+      "modelli": [
+        "mmqmxq800imj"
+      ]
+    },
+    {
+      "id": "mmqmqs8o2pqb",
+      "nome": "EPT7552C",
+      "tipo": "Cartuccia Ciano",
+      "tech": "Compatibile",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 3,
+      "copie": 5000,
+      "cc": 0.0006,
+      "modelli": [
+        "mmqmxq800imj"
+      ]
+    },
+    {
+      "id": "mmqmrd4cpmsm",
+      "nome": "EPT7553C",
+      "tipo": "Cartuccia Magenta",
+      "tech": "Compatibile",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 3,
+      "copie": 5000,
+      "cc": 0.0006,
+      "modelli": [
+        "mmqmxq800imj"
+      ]
+    },
+    {
+      "id": "mmqmsu625tdq",
+      "nome": "EPT7554C",
+      "tipo": "Cartuccia Giallo",
+      "tech": "Compatibile",
+      "cap": "Alta Capacità (XL)",
+      "app": "col",
+      "cod": "",
+      "costo": 3,
+      "copie": 5000,
+      "cc": 0.0006,
+      "modelli": [
+        "mmqmxq800imj"
+      ]
+    },
+    {
+      "id": "mmqmw46swprc",
+      "nome": "EPT6712C",
+      "tipo": "Vaschetta recupero",
+      "tech": "Compatibile",
+      "cap": "Standard",
+      "app": "col",
+      "cod": "",
+      "costo": 6,
+      "copie": 20000,
+      "cc": 0.0003,
+      "modelli": [
+        "mmqmxq800imj"
+      ]
+    },
+    {
+      "id": "mmt1070zsz9x",
+      "nome": "PANTL5125XC",
+      "tipo": "Toner Nero",
+      "tech": "Originale",
+      "cap": "Extra Alta Capacità (XXL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 46,
+      "copie": 15000,
+      "cc": 0.0030666666666666668,
+      "modelli": [
+        "mmt22759336b"
+      ]
+    },
+    {
+      "id": "mmt10w42pp1f",
+      "nome": "PANTL5125HNS",
+      "tipo": "Toner Nero",
+      "tech": "Compatibile",
+      "cap": "Alta Capacità (XL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 19,
+      "copie": 6000,
+      "cc": 0.0031666666666666666,
+      "modelli": [
+        "mmt22759336b"
+      ]
+    },
+    {
+      "id": "mmt11i5m6xyk",
+      "nome": "PANTL5125XCNS",
+      "tipo": "Toner Nero",
+      "tech": "Compatibile",
+      "cap": "Extra Alta Capacità (XXL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 24,
+      "copie": 15000,
+      "cc": 0.0016,
+      "modelli": [
+        "mmt22759336b"
+      ]
+    },
+    {
+      "id": "mmt12l1f1b59",
+      "nome": "PANDL5125C",
+      "tipo": "Tamburo",
+      "tech": "Originale",
+      "cap": "Standard",
+      "app": "ind",
+      "cod": "",
+      "costo": 58,
+      "copie": 30000,
+      "cc": 0.0019333333333333333,
+      "modelli": [
+        "mmt22759336b"
+      ]
+    },
+    {
+      "id": "mmt13408tcha",
+      "nome": "PANDL5125CNS",
+      "tipo": "Tamburo",
+      "tech": "Compatibile",
+      "cap": "Standard",
+      "app": "ind",
+      "cod": "",
+      "costo": 22,
+      "copie": 30000,
+      "cc": 0.0007333333333333333,
+      "modelli": [
+        "mmt22759336b"
+      ]
+    },
+    {
+      "id": "mmt212v271my",
+      "nome": "PANTL5125",
+      "tipo": "Toner Nero",
+      "tech": "Originale",
+      "cap": "Standard",
+      "app": "bn",
+      "cod": "",
+      "costo": 35,
+      "copie": 3000,
+      "cc": 0.011666666666666667,
+      "modelli": [
+        "mmt22759336b"
+      ]
+    },
+    {
+      "id": "mmtk7fci1iek",
+      "nome": "EPT7551C",
+      "tipo": "Cartuccia Nero",
+      "tech": "Compatibile",
+      "cap": "Alta Capacità (XL)",
+      "app": "bn",
+      "cod": "",
+      "costo": 6.5,
+      "copie": 5000,
+      "cc": 0.0013,
+      "modelli": []
+    }
+  ],
+  "mod": [
+    {
+      "id": "mmp8b5kxa7au",
+      "nome": "MULTIF.  HP LASERJET PRO MFP M428FDN",
+      "tipo": "bn1",
+      "ccBN": 0.00175,
+      "ccCol": null,
+      "slots": [
+        "Toner Nero"
+      ],
+      "comp": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp89v9ftc7k",
+          "nome": "HPCF259XNS",
+          "cc": 0.00175,
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)"
+        }
+      ]
+    },
+    {
+      "id": "mmp8o1htshe7",
+      "nome": "STAMP.  HP LASERJET M402dne",
+      "tipo": "bn1",
+      "ccBN": 0.0018333333333333333,
+      "ccCol": null,
+      "slots": [
+        "Toner Nero"
+      ],
+      "comp": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8n5k358zw",
+          "nome": "HPCF226XNS",
+          "cc": 0.0018333333333333333,
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)"
+        }
+      ]
+    },
+    {
+      "id": "mmqhbp0qtzf0",
+      "nome": "MULTIF.  BROTHER MFC-L5710DW",
+      "tipo": "bn2",
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "slots": [
+        "Toner Nero",
+        "Tamburo"
+      ],
+      "comp": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "cc": 0.022333333333333334,
+          "tech": "Originale",
+          "cap": "Standard"
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "cc": 0.0011866666666666666,
+          "tech": "Originale",
+          "cap": "Standard"
+        }
+      ]
+    },
+    {
+      "id": "mmqhe33tq61q",
+      "nome": "STAMP.  BROTHER HL-5210DN",
+      "tipo": "bn2",
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "slots": [
+        "Toner Nero",
+        "Tamburo"
+      ],
+      "comp": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "cc": 0.022333333333333334,
+          "tech": "Originale",
+          "cap": "Standard"
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "cc": 0.0011866666666666666,
+          "tech": "Originale",
+          "cap": "Standard"
+        }
+      ]
+    },
+    {
+      "id": "mmqi25qfvcke",
+      "nome": "STAMP.  HP LASERJET P4015X",
+      "tipo": "bn1",
+      "ccBN": 0.0008333333333333334,
+      "ccCol": null,
+      "slots": [
+        "Toner Nero"
+      ],
+      "comp": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmqi0ufbmkrk",
+          "nome": "HPUCC364X",
+          "cc": 0.0008333333333333334,
+          "tech": "Compatibile",
+          "cap": "Extra Alta Capacità (XXL)"
+        }
+      ]
+    },
+    {
+      "id": "mmqmizj8ya86",
+      "nome": "MULTIF.  EPSON WF-C5710",
+      "tipo": "ij4v",
+      "ccBN": 0.01255,
+      "ccCol": 0.05934999999999999,
+      "slots": [
+        "Cartuccia Nero",
+        "Cartuccia Ciano",
+        "Cartuccia Magenta",
+        "Cartuccia Giallo",
+        "Vaschetta recupero"
+      ],
+      "comp": [
+        {
+          "slot": "Cartuccia Nero",
+          "cid": "mmqm5do24w1a",
+          "nome": "EPT9451",
+          "cc": 0.0124,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Ciano",
+          "cid": "mmqm6528ne56",
+          "nome": "EPT9452",
+          "cc": 0.0156,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Magenta",
+          "cid": "mmqm6x2kxnjz",
+          "nome": "EPT9453",
+          "cc": 0.0156,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Giallo",
+          "cid": "mmqm7oj2qwhl",
+          "nome": "EPT9454",
+          "cc": 0.0156,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Vaschetta recupero",
+          "cid": "mmqmedh0whfs",
+          "nome": "EPT6715C",
+          "cc": 0.00015,
+          "tech": "Compatibile",
+          "cap": "Standard"
+        }
+      ]
+    },
+    {
+      "id": "mmqmk5ectru0",
+      "nome": "MULTIF.  BROTHER MFC-J4535",
+      "tipo": "ij4",
+      "ccBN": 0.006166666666666667,
+      "ccCol": 0.030166666666666668,
+      "slots": [
+        "Cartuccia Nero",
+        "Cartuccia Ciano",
+        "Cartuccia Magenta",
+        "Cartuccia Giallo"
+      ],
+      "comp": [
+        {
+          "slot": "Cartuccia Nero",
+          "cid": "mmqlxkons6on",
+          "nome": "BRLC426XLBK",
+          "cc": 0.006166666666666667,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Ciano",
+          "cid": "mmqlyu5ph2nv",
+          "nome": "BRLC426XLC",
+          "cc": 0.008,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Magenta",
+          "cid": "mmqm29joz1xg",
+          "nome": "BRLC426XLM",
+          "cc": 0.008,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Giallo",
+          "cid": "mmqm3e485acx",
+          "nome": "BRLC426XLY",
+          "cc": 0.008,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        }
+      ]
+    },
+    {
+      "id": "mmqmxq800imj",
+      "nome": "MULTIF.  EPSON WF-8510",
+      "tipo": "ij4v",
+      "ccBN": 0.0143,
+      "ccCol": 0.0161,
+      "slots": [
+        "Cartuccia Nero",
+        "Cartuccia Ciano",
+        "Cartuccia Magenta",
+        "Cartuccia Giallo",
+        "Vaschetta recupero"
+      ],
+      "comp": [
+        {
+          "slot": "Cartuccia Nero",
+          "cid": "mmqmnpdddmz1",
+          "nome": "EPT7551",
+          "cc": 0.014,
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Ciano",
+          "cid": "mmqmqs8o2pqb",
+          "nome": "EPT7552C",
+          "cc": 0.0006,
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Magenta",
+          "cid": "mmqmrd4cpmsm",
+          "nome": "EPT7553C",
+          "cc": 0.0006,
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Cartuccia Giallo",
+          "cid": "mmqmsu625tdq",
+          "nome": "EPT7554C",
+          "cc": 0.0006,
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)"
+        },
+        {
+          "slot": "Vaschetta recupero",
+          "cid": "mmqmw46swprc",
+          "nome": "EPT6712C",
+          "cc": 0.0003,
+          "tech": "Compatibile",
+          "cap": "Standard"
+        }
+      ]
+    },
+    {
+      "id": "mmt22759336b",
+      "nome": "MULTIF.  PANTUM BM5115FDW",
+      "tipo": "bn2",
+      "ccBN": 0.013600000000000001,
+      "ccCol": null,
+      "slots": [
+        "Toner Nero",
+        "Tamburo"
+      ],
+      "comp": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmt212v271my",
+          "nome": "PANTL5125",
+          "cc": 0.011666666666666667,
+          "tech": "Originale",
+          "cap": "Standard"
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmt12l1f1b59",
+          "nome": "PANDL5125C",
+          "cc": 0.0019333333333333333,
+          "tech": "Originale",
+          "cap": "Standard"
+        }
+      ]
+    },
+    {
+      "id": "mmt29h0pa28d",
+      "nome": "STAMP.  HP LASERJET M602",
+      "tipo": "bn1",
+      "ccBN": 0.0008333333333333334,
+      "ccCol": null,
+      "slots": [
+        "Toner Nero"
+      ],
+      "comp": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmqi0ufbmkrk",
+          "nome": "HPUCC364X",
+          "cc": 0.0008333333333333334,
+          "tech": "Compatibile",
+          "cap": "Extra Alta Capacità (XXL)"
+        }
+      ]
+    }
+  ],
+  "cli": [
+    {
+      "id": "mmp7slovo2k7",
+      "nome": "LICEO FERMI",
+      "piva": "80017380280",
+      "email": "PDPS02000C@istruzione.it",
+      "tel": "049 880 3444",
+      "ind": "Corso Vittorio Emanuele II, 50, 35123 Padova PD",
+      "ref": "DR. MAIO - MONICA MONASTRA/BAOLAN",
+      "note": "HANNO 5 STAMPANTI A NOLEGGIO BROTHER MFC-L5710DW PER 36 MESI"
+    },
+    {
+      "id": "mmqj3idq524t",
+      "nome": "LICEO MARCHESI",
+      "piva": "80010680280",
+      "email": "pdis00100n@istruzione.it",
+      "tel": "049 8752250",
+      "ind": "VIiale Codalunga 1, 35138 Padova",
+      "ref": "AVV. ORIANA SCIALABBA, MARIA ANTONIETTA, GIULIO, PIETRO, ",
+      "note": "HANNO 4 STAMPANTI A NOLEGGIO FINO A SETTEMBRE 2027"
+    },
+    {
+      "id": "mmqja5rte06s",
+      "nome": "LICEO CURIEL",
+      "piva": "80014560280",
+      "email": "pdps01000t@istruzione.it",
+      "tel": "049 612444 ",
+      "ind": " Via Durer, 14 - 35132 - Padova ",
+      "ref": "DR. ALESSANDRO, BARBARA, ANDREA",
+      "note": ""
+    },
+    {
+      "id": "mmqjcuhs9g7h",
+      "nome": "LICEO DUCA D'AOSTA",
+      "piva": "80012380285",
+      "email": "pdpm01000v@istruzione.it",
+      "tel": "049 8751040",
+      "ind": "Via del Santo, 57 - 35123 - Padova",
+      "ref": "ANTONELLA",
+      "note": ""
+    },
+    {
+      "id": "mmqjg5bmfe81",
+      "nome": "VII I.C. SAN CAMILLO",
+      "piva": "92200400288",
+      "email": "PDIC88400T@istruzione.it",
+      "tel": "049 8207270",
+      "ind": "Via Sanudo, 2 - 35128 Padova",
+      "ref": "FILIPPO",
+      "note": ""
+    }
+  ],
+  "mag": [
+    {
+      "id": "mmp8dq3l67vv",
+      "sn": "CNDRP3KJ4D",
+      "modId": "mmp8b5kxa7au",
+      "cBN": 35709,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp89v9ftc7k",
+          "nome": "HPCF259XNS",
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)",
+          "res": 95
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mmp8k3slgxuu",
+      "sn": "PHC6D83107",
+      "modId": "mmp8o1htshe7",
+      "cBN": 15111,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8n5k358zw",
+          "nome": "HPCF226XNS",
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)",
+          "res": 75
+        }
+      ],
+      "stato": "disponibile",
+      "covBN": 7.5
+    },
+    {
+      "id": "mmqi4u20ducb",
+      "sn": "CNFY389821",
+      "modId": "mmqi25qfvcke",
+      "cBN": 496432,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmqi0ufbmkrk",
+          "nome": "HPUCC364X",
+          "tech": "Compatibile",
+          "cap": "Extra Alta Capacità (XXL)",
+          "res": 10
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mmqiggub67dt",
+      "sn": "N387874",
+      "modId": "mmqhbp0qtzf0",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "NUOVA",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8ymulxtde",
+          "nome": "BRTN3650XXL",
+          "tech": "Originale",
+          "cap": "Extra Alta Capacità (XXL)",
+          "res": 100
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 80
+        }
+      ],
+      "stato": "noleggio",
+      "covBN": 5.1
+    },
+    {
+      "id": "mmqihsq63zre",
+      "sn": "N270585",
+      "modId": "mmqhbp0qtzf0",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "NUOVA",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 50
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "noleggio",
+      "covBN": 5.7
+    },
+    {
+      "id": "mmqiigcrv750",
+      "sn": "N333607",
+      "modId": "mmqhbp0qtzf0",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "NUOVA",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 50
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "noleggio",
+      "covBN": 5.1
+    },
+    {
+      "id": "mmqiiytg6vnm",
+      "sn": "N270601",
+      "modId": "mmqhbp0qtzf0",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "NUOVA",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8ymulxtde",
+          "nome": "BRTN3650XXL",
+          "tech": "Originale",
+          "cap": "Extra Alta Capacità (XXL)",
+          "res": 85
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 90
+        }
+      ],
+      "stato": "noleggio",
+      "covBN": 5.5
+    },
+    {
+      "id": "mmqik2be65gr",
+      "sn": "N270612",
+      "modId": "mmqhbp0qtzf0",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "NUOVA",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 15
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "noleggio",
+      "covBN": 4.5
+    },
+    {
+      "id": "mmqin98o9ea7",
+      "sn": "N207864",
+      "modId": "mmqhbp0qtzf0",
+      "cBN": 2215,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8ymulxtde",
+          "nome": "BRTN3650XXL",
+          "tech": "Originale",
+          "cap": "Extra Alta Capacità (XXL)",
+          "res": 80
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 90
+        }
+      ],
+      "stato": "disponibile",
+      "covBN": 6.2,
+      "covCol": null
+    },
+    {
+      "id": "mmrnlzl6s8rb",
+      "sn": "N335383",
+      "modId": "mmqhbp0qtzf0",
+      "cBN": 34,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 50
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "disponibile",
+      "covBN": 6.8,
+      "covCol": null,
+      "venduta": true,
+      "dataVendita": "2026-02-23",
+      "noteVendita": "CINETTO €340.17"
+    },
+    {
+      "id": "mms2k0cxjt6q",
+      "sn": "TT8Y010847",
+      "modId": "mmqmxq800imj",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "",
+      "cons": [
+        {
+          "slot": "Cartuccia Nero",
+          "cid": "mmqmnpdddmz1",
+          "nome": "EPT7551",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 50
+        },
+        {
+          "slot": "Cartuccia Ciano",
+          "cid": "mmqmqs8o2pqb",
+          "nome": "EPT7552C",
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)",
+          "res": 50
+        },
+        {
+          "slot": "Cartuccia Magenta",
+          "cid": "mmqmrd4cpmsm",
+          "nome": "EPT7553C",
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)",
+          "res": 50
+        },
+        {
+          "slot": "Cartuccia Giallo",
+          "cid": "mmqmsu625tdq",
+          "nome": "EPT7554C",
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)",
+          "res": 50
+        },
+        {
+          "slot": "Vaschetta recupero",
+          "cid": "mmqmw46swprc",
+          "nome": "EPT6712C",
+          "tech": "Compatibile",
+          "cap": "Standard",
+          "res": 50
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mms4nkfu5h3l",
+      "sn": "X3B3002446",
+      "modId": "mmqmizj8ya86",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "",
+      "cons": [
+        {
+          "slot": "Cartuccia Nero",
+          "cid": "mmqm5do24w1a",
+          "nome": "EPT9451",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 40
+        },
+        {
+          "slot": "Cartuccia Ciano",
+          "cid": "mmqm6528ne56",
+          "nome": "EPT9452",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 67
+        },
+        {
+          "slot": "Cartuccia Magenta",
+          "cid": "mmqm6x2kxnjz",
+          "nome": "EPT9453",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 91
+        },
+        {
+          "slot": "Cartuccia Giallo",
+          "cid": "mmqm7oj2qwhl",
+          "nome": "EPT9454",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 93
+        },
+        {
+          "slot": "Vaschetta recupero",
+          "cid": "mmqmedh0whfs",
+          "nome": "EPT6715C",
+          "tech": "Compatibile",
+          "cap": "Standard",
+          "res": 70
+        }
+      ],
+      "stato": "noleggio"
+    },
+    {
+      "id": "mms4p5z6gr8w",
+      "sn": "CNDRP3KHYP",
+      "modId": "mmp8b5kxa7au",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp89v9ftc7k",
+          "nome": "HPCF259XNS",
+          "tech": "Compatibile",
+          "cap": "Alta Capacità (XL)",
+          "res": 67
+        }
+      ],
+      "stato": "noleggio"
+    },
+    {
+      "id": "mms4zwn8ucas",
+      "sn": "D3H150734",
+      "modId": "mmqmk5ectru0",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "",
+      "cons": [
+        {
+          "slot": "Cartuccia Nero",
+          "cid": "mmqlxkons6on",
+          "nome": "BRLC426XLBK",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 100
+        },
+        {
+          "slot": "Cartuccia Ciano",
+          "cid": "mmqlyu5ph2nv",
+          "nome": "BRLC426XLC",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 100
+        },
+        {
+          "slot": "Cartuccia Magenta",
+          "cid": "mmqm29joz1xg",
+          "nome": "BRLC426XLM",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 100
+        },
+        {
+          "slot": "Cartuccia Giallo",
+          "cid": "mmqm3e485acx",
+          "nome": "BRLC426XLY",
+          "tech": "Originale",
+          "cap": "Alta Capacità (XL)",
+          "res": 100
+        }
+      ],
+      "stato": "noleggio"
+    },
+    {
+      "id": "mmszy8jlm5ob",
+      "sn": "N486370",
+      "modId": "mmqhe33tq61q",
+      "cBN": 282,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 90
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mmt00vrsz0b8",
+      "sn": "N486372",
+      "modId": "mmqhe33tq61q",
+      "cBN": 516,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 70
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mmt02p6iu36c",
+      "sn": "N486355",
+      "modId": "mmqhe33tq61q",
+      "cBN": 470,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 70
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mmt24iqw3r09",
+      "sn": "CR3PV000TB",
+      "modId": "mmt22759336b",
+      "cBN": 1345,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmt212v271my",
+          "nome": "PANTL5125",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 30
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmt12l1f1b59",
+          "nome": "PANDL5125C",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 96
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mmt2bhkds8v2",
+      "sn": "CNCVF731S7",
+      "modId": "mmt29h0pa28d",
+      "cBN": 729620,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmqi0ufbmkrk",
+          "nome": "HPUCC364X",
+          "tech": "Compatibile",
+          "cap": "Extra Alta Capacità (XXL)",
+          "res": 35
+        }
+      ],
+      "stato": "disponibile"
+    },
+    {
+      "id": "mmt41g1r2gzf",
+      "sn": "N486369",
+      "modId": "mmqhe33tq61q",
+      "cBN": 0,
+      "cCol": 0,
+      "note": "MAGAZZINO",
+      "cons": [
+        {
+          "slot": "Toner Nero",
+          "cid": "mmp8u0rhq54f",
+          "nome": "BRTN3600",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        },
+        {
+          "slot": "Tamburo",
+          "cid": "mmp900452fiw",
+          "nome": "BRDR3650",
+          "tech": "Originale",
+          "cap": "Standard",
+          "res": 100
+        }
+      ],
+      "stato": "disponibile"
+    }
+  ],
+  "ctr": [
+    {
+      "id": "mmqjohxp6bi6",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmqiggub67dt",
+      "modId": "mmqhbp0qtzf0",
+      "snSnap": "N387874",
+      "ubi": "MONICA - ACQUISTI",
+      "ini": "2025-06-03",
+      "fine": "2028-06",
+      "dur": 36,
+      "canone": 12.5,
+      "inst": 0,
+      "hwa": 340,
+      "hwm": 20,
+      "hwq": 11.333333333333334,
+      "cop": 5,
+      "rbn": 27.55102040816326,
+      "rcol": 0,
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "pBN": 0.03,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8ymulxtde",
+        "Tamburo": "mmp900452fiw"
+      },
+      "attivo": true,
+      "modSnap": "MULTIF.  BROTHER MFC-L5710DW"
+    },
+    {
+      "id": "mmqjrcl7iyui",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmqihsq63zre",
+      "modId": "mmqhbp0qtzf0",
+      "snSnap": "N270585",
+      "ubi": "DSGA",
+      "ini": "0205-06-03",
+      "fine": "0208-06",
+      "dur": 36,
+      "canone": 12.5,
+      "inst": 0,
+      "hwa": 340,
+      "hwm": 20,
+      "hwq": 11.333333333333334,
+      "cop": 5,
+      "rbn": 27.55102040816326,
+      "rcol": 0,
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "pBN": 0.03,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8u0rhq54f",
+        "Tamburo": "mmp900452fiw"
+      },
+      "attivo": true,
+      "modSnap": "MULTIF.  BROTHER MFC-L5710DW"
+    },
+    {
+      "id": "mmqjt8sny1nz",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmqiigcrv750",
+      "modId": "mmqhbp0qtzf0",
+      "snSnap": "N333607",
+      "ubi": "PRESIDE",
+      "ini": "2025-06-03",
+      "fine": "2028-06",
+      "dur": 36,
+      "canone": 12.5,
+      "inst": 0,
+      "hwa": 340,
+      "hwm": 20,
+      "hwq": 11.333333333333334,
+      "cop": 5,
+      "rbn": 27.55102040816326,
+      "rcol": 0,
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "pBN": 0.03,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8u0rhq54f",
+        "Tamburo": "mmp900452fiw"
+      },
+      "attivo": true,
+      "modSnap": "MULTIF.  BROTHER MFC-L5710DW"
+    },
+    {
+      "id": "mmqjvx1iz4mj",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmqiiytg6vnm",
+      "modId": "mmqhbp0qtzf0",
+      "snSnap": "N270601",
+      "ubi": "PROFESSORI PIANO TERRA",
+      "ini": "2025-06-03",
+      "fine": "2028-06",
+      "dur": 36,
+      "canone": 12.5,
+      "inst": 0,
+      "hwa": 340,
+      "hwm": 20,
+      "hwq": 11.333333333333334,
+      "cop": 5,
+      "rbn": 27.55102040816326,
+      "rcol": 0,
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "pBN": 0.03,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8ymulxtde",
+        "Tamburo": "mmp900452fiw"
+      },
+      "attivo": true,
+      "modSnap": "MULTIF.  BROTHER MFC-L5710DW"
+    },
+    {
+      "id": "mmqjxh2e4b74",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmqik2be65gr",
+      "modId": "mmqhbp0qtzf0",
+      "snSnap": "N270612",
+      "ubi": "SEGRETERIA",
+      "ini": "0025-06-03",
+      "fine": "0028-06",
+      "dur": 36,
+      "canone": 12.5,
+      "inst": 0,
+      "hwa": 340,
+      "hwm": 20,
+      "hwq": 11.333333333333334,
+      "cop": 5,
+      "rbn": 27.55102040816326,
+      "rcol": 0,
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "pBN": 0.03,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8u0rhq54f",
+        "Tamburo": "mmp900452fiw"
+      },
+      "attivo": true,
+      "modSnap": "MULTIF.  BROTHER MFC-L5710DW"
+    },
+    {
+      "id": "mmroq78b3yny",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmp8k3slgxuu",
+      "modId": "mmp8o1htshe7",
+      "snSnap": "PHC6D83107",
+      "ubi": "BIBLIOTECA",
+      "ini": "2025-05-28",
+      "fine": "2025-06",
+      "dur": 1,
+      "canone": 10,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 2627.2727272727275,
+      "rcol": 0,
+      "ccBN": 0.0018333333333333333,
+      "ccCol": null,
+      "pBN": 0.05,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8n5k358zw"
+      },
+      "attivo": false,
+      "modSnap": "STAMP.  HP LASERJET M402dne"
+    },
+    {
+      "id": "mmrp9e21gvrk",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmp8k3slgxuu",
+      "modId": "mmp8o1htshe7",
+      "snSnap": "PHC6D83107",
+      "ubi": "BIBLIOTECA",
+      "ini": "2025-12-19",
+      "fine": "2026-01",
+      "dur": 1,
+      "canone": 10,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 2627.2727272727275,
+      "rcol": 0,
+      "ccBN": 0.0018333333333333333,
+      "ccCol": null,
+      "pBN": 0.05,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8n5k358zw"
+      },
+      "attivo": false,
+      "modSnap": "STAMP.  HP LASERJET M402dne"
+    },
+    {
+      "id": "mmrpthldq1ao",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmqin98o9ea7",
+      "modId": "mmqhbp0qtzf0",
+      "snSnap": "N207864",
+      "ubi": "SCRUTINI",
+      "ini": "2025-06-04",
+      "fine": "2025-07",
+      "dur": 1,
+      "canone": 13.5,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 112.58503401360547,
+      "rcol": 0,
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "pBN": 0.05,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8ymulxtde",
+        "Tamburo": "mmp900452fiw"
+      },
+      "attivo": false,
+      "modSnap": "MULTIF.  BROTHER MFC-L5710DW"
+    },
+    {
+      "id": "mmrpv4bdvo2m",
+      "cliId": "mmp7slovo2k7",
+      "macId": "mmrnlzl6s8rb",
+      "modId": "mmqhbp0qtzf0",
+      "snSnap": "N335383",
+      "ubi": "SCRUTINI",
+      "ini": "2026-06-04",
+      "fine": "2026-07",
+      "dur": 1,
+      "canone": 13.5,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 112.58503401360547,
+      "rcol": 0,
+      "ccBN": 0.02352,
+      "ccCol": null,
+      "pBN": 0.05,
+      "pCol": null,
+      "minBN": 100,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp8u0rhq54f",
+        "Tamburo": "mmp900452fiw"
+      },
+      "attivo": false,
+      "modSnap": "MULTIF.  BROTHER MFC-L5710DW"
+    },
+    {
+      "id": "mms2narm6ir5",
+      "cliId": "mmqj3idq524t",
+      "macId": "mms2k0cxjt6q",
+      "modId": "mmqmxq800imj",
+      "snSnap": "TT8Y010847",
+      "ubi": "DIDATTICA",
+      "ini": "2025-09-15",
+      "fine": "2027-09",
+      "dur": 24,
+      "canone": 14.5,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 109.79020979020977,
+      "rcol": 334.7826086956522,
+      "ccBN": 0.0143,
+      "ccCol": 0.0161,
+      "pBN": 0.03,
+      "pCol": 0.07,
+      "minBN": 150,
+      "minCol": 50,
+      "rc": {
+        "Cartuccia Nero": "mmqmnpdddmz1",
+        "Cartuccia Ciano": "mmqmqs8o2pqb",
+        "Cartuccia Magenta": "mmqmrd4cpmsm",
+        "Cartuccia Giallo": "mmqmsu625tdq",
+        "Vaschetta recupero": "mmqmw46swprc"
+      },
+      "attivo": true
+    },
+    {
+      "id": "mms4rhtyncb5",
+      "cliId": "mmqj3idq524t",
+      "macId": "mms4p5z6gr8w",
+      "modId": "mmp8b5kxa7au",
+      "snSnap": "CNDRP3KHYP",
+      "ubi": "SALA PROFESSORI - CENTRALE",
+      "ini": "2025-09-15",
+      "fine": "2027-09",
+      "dur": 24,
+      "canone": 12.5,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 1614.2857142857142,
+      "rcol": 0,
+      "ccBN": 0.00175,
+      "ccCol": null,
+      "pBN": 0.03,
+      "pCol": null,
+      "minBN": 200,
+      "minCol": 100,
+      "rc": {
+        "Toner Nero": "mmp89v9ftc7k"
+      },
+      "attivo": true,
+      "modSnap": "MULTIF.  HP LASERJET PRO MFP M428FDN"
+    },
+    {
+      "id": "mms4udkzazw5",
+      "cliId": "mmqj3idq524t",
+      "macId": "mms4nkfu5h3l",
+      "modId": "mmqmizj8ya86",
+      "snSnap": "X3B3002446",
+      "ubi": "PRESIDENZA",
+      "ini": "2025-09-15",
+      "fine": "2027-09",
+      "dur": 24,
+      "canone": 10,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 139.0438247011952,
+      "rcol": 17.944397641112072,
+      "ccBN": 0.01255,
+      "ccCol": 0.05934999999999999,
+      "pBN": 0.03,
+      "pCol": 0.07,
+      "minBN": 150,
+      "minCol": 50,
+      "rc": {
+        "Cartuccia Nero": "mmqm5do24w1a",
+        "Cartuccia Ciano": "mmqm6528ne56",
+        "Cartuccia Magenta": "mmqm6x2kxnjz",
+        "Cartuccia Giallo": "mmqm7oj2qwhl",
+        "Vaschetta recupero": "mmqmedh0whfs"
+      },
+      "attivo": true
+    },
+    {
+      "id": "mms52idyr3tg",
+      "cliId": "mmqj3idq524t",
+      "macId": "mms4zwn8ucas",
+      "modId": "mmqmk5ectru0",
+      "snSnap": "D3H150734",
+      "ubi": "SEGRETERIA - FUSINATO",
+      "ini": "2024-09-14",
+      "fine": "2027-09",
+      "dur": 36,
+      "canone": 10,
+      "inst": 0,
+      "hwa": 0,
+      "hwm": 20,
+      "hwq": 0,
+      "cop": 5,
+      "rbn": 386.48648648648646,
+      "rcol": 132.04419889502762,
+      "ccBN": 0.006166666666666667,
+      "ccCol": 0.030166666666666668,
+      "pBN": 0.03,
+      "pCol": 0.07,
+      "minBN": 150,
+      "minCol": 50,
+      "rc": {
+        "Cartuccia Nero": "mmqlxkons6on",
+        "Cartuccia Ciano": "mmqlyu5ph2nv",
+        "Cartuccia Magenta": "mmqm29joz1xg",
+        "Cartuccia Giallo": "mmqm3e485acx"
+      },
+      "attivo": true
+    }
+  ],
+  "let": [
+    {
+      "id": "mmrowjyuchor",
+      "ctrId": "mmroq78b3yny",
+      "ini": "2025-06",
+      "fin": "2025-06",
+      "mes": 1,
+      "dat": "2025-07-15",
+      "bni": 15111,
+      "bnf": 16275,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 1164,
+      "coE": 0,
+      "bnF": 1164,
+      "coF": 0,
+      "bnMin": 100,
+      "coMin": 0,
+      "canP": 10,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 68.2,
+      "covBN": 7,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 75
+      }
+    },
+    {
+      "id": "mmrp3uxwh52n",
+      "ctrId": "mmroq78b3yny",
+      "ini": "2025-12",
+      "fin": "2025-12",
+      "mes": 1,
+      "dat": "2026-02-03",
+      "bni": 16313,
+      "bnf": 16921,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 608,
+      "coE": 0,
+      "bnF": 608,
+      "coF": 0,
+      "bnMin": 100,
+      "coMin": 0,
+      "canP": 10,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 40.400000000000006,
+      "covBN": 8,
+      "covCol": null
+    },
+    {
+      "id": "mmrpjdspyj4n",
+      "ctrId": "mmqjohxp6bi6",
+      "ini": "2025-06",
+      "fin": "2026-01",
+      "mes": 8,
+      "dat": "2026-02-02",
+      "bni": 0,
+      "bnf": 9635,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 9635,
+      "coE": 0,
+      "bnF": 9635,
+      "coF": 0,
+      "bnMin": 800,
+      "coMin": 0,
+      "canP": 100,
+      "hwCtrl": 90.66666666666667,
+      "intv": 30,
+      "note": "installazione",
+      "tot": 419.05,
+      "covBN": 5.1,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 100,
+        "Tamburo": 80
+      }
+    },
+    {
+      "id": "mmrplveffsac",
+      "ctrId": "mmqjrcl7iyui",
+      "ini": "2025-06",
+      "fin": "2026-01",
+      "mes": 8,
+      "dat": "2026-02-03",
+      "bni": 0,
+      "bnf": 961,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 961,
+      "coE": 0,
+      "bnF": 961,
+      "coF": 0,
+      "bnMin": 800,
+      "coMin": 0,
+      "canP": 100,
+      "hwCtrl": 90.66666666666667,
+      "intv": 0,
+      "note": "",
+      "tot": 128.82999999999998,
+      "covBN": 5.7,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 50,
+        "Tamburo": 100
+      }
+    },
+    {
+      "id": "mmrpn0z1d1op",
+      "ctrId": "mmqjt8sny1nz",
+      "ini": "2025-06",
+      "fin": "2026-01",
+      "mes": 8,
+      "dat": "2026-02-03",
+      "bni": 0,
+      "bnf": 1384,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 1384,
+      "coE": 0,
+      "bnF": 1384,
+      "coF": 0,
+      "bnMin": 800,
+      "coMin": 0,
+      "canP": 100,
+      "hwCtrl": 90.66666666666667,
+      "intv": 0,
+      "note": "",
+      "tot": 141.51999999999998,
+      "covBN": 5.1,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 50,
+        "Tamburo": 100
+      }
+    },
+    {
+      "id": "mmrpoqg6t1gm",
+      "ctrId": "mmqjxh2e4b74",
+      "ini": "2025-06",
+      "fin": "2026-01",
+      "mes": 8,
+      "dat": "2026-02-03",
+      "bni": 0,
+      "bnf": 2803,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 2803,
+      "coE": 0,
+      "bnF": 2803,
+      "coF": 0,
+      "bnMin": 800,
+      "coMin": 0,
+      "canP": 100,
+      "hwCtrl": 90.66666666666667,
+      "intv": 30,
+      "note": "installazione",
+      "tot": 214.09,
+      "covBN": 4.5,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 15,
+        "Tamburo": 100
+      }
+    },
+    {
+      "id": "mmrpq4pmg97l",
+      "ctrId": "mmqjvx1iz4mj",
+      "ini": "2025-06",
+      "fin": "2026-01",
+      "mes": 8,
+      "dat": "2026-02-03",
+      "bni": 0,
+      "bnf": 3452,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 3452,
+      "coE": 0,
+      "bnF": 3452,
+      "coF": 0,
+      "bnMin": 800,
+      "coMin": 0,
+      "canP": 100,
+      "hwCtrl": 90.66666666666667,
+      "intv": 30,
+      "note": "installazione",
+      "tot": 233.56,
+      "covBN": 5.5,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 85,
+        "Tamburo": 90
+      }
+    },
+    {
+      "id": "mmrpwtcsplv4",
+      "ctrId": "mmrpthldq1ao",
+      "ini": "2025-06",
+      "fin": "2025-06",
+      "mes": 1,
+      "dat": "",
+      "bni": 1706,
+      "bnf": 2160,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 454,
+      "coE": 0,
+      "bnF": 454,
+      "coF": 0,
+      "bnMin": 100,
+      "coMin": 0,
+      "canP": 13.5,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 36.2,
+      "covBN": 6.16,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 80,
+        "Tamburo": 90
+      }
+    },
+    {
+      "id": "mmrpykh4klhr",
+      "ctrId": "mmrpv4bdvo2m",
+      "ini": "2025-06",
+      "fin": "2025-06",
+      "mes": 1,
+      "dat": "",
+      "bni": 34,
+      "bnf": 1137,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 1103,
+      "coE": 0,
+      "bnF": 1103,
+      "coF": 0,
+      "bnMin": 100,
+      "coMin": 0,
+      "canP": 13.5,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 68.65,
+      "covBN": 6.81,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 50,
+        "Tamburo": 100
+      }
+    },
+    {
+      "id": "mmti4wetpuxu",
+      "ctrId": "mms52idyr3tg",
+      "ini": "2025-09",
+      "fin": "2026-02",
+      "mes": 6,
+      "dat": "",
+      "bni": 142,
+      "bnf": 0,
+      "coi": 452,
+      "cof": 0,
+      "bnE": 0,
+      "coE": 0,
+      "bnF": 900,
+      "coF": 300,
+      "bnMin": 900,
+      "coMin": 300,
+      "canP": 60,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 108,
+      "covBN": null,
+      "covCol": null,
+      "residui": {
+        "Cartuccia Nero": 100,
+        "Cartuccia Ciano": 100,
+        "Cartuccia Magenta": 100,
+        "Cartuccia Giallo": 100
+      }
+    },
+    {
+      "id": "mmticc7ecgsk",
+      "ctrId": "mms2narm6ir5",
+      "ini": "2025-09",
+      "fin": "2026-02",
+      "mes": 6,
+      "dat": "",
+      "bni": 41421,
+      "bnf": 45664,
+      "coi": 45634,
+      "cof": 46063,
+      "bnE": 4243,
+      "coE": 429,
+      "bnF": 4243,
+      "coF": 429,
+      "bnMin": 900,
+      "coMin": 300,
+      "canP": 87,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 244.32,
+      "covBN": null,
+      "covCol": null,
+      "residui": {
+        "Cartuccia Nero": 50,
+        "Cartuccia Ciano": 50,
+        "Cartuccia Magenta": 50,
+        "Cartuccia Giallo": 50,
+        "Vaschetta recupero": 50
+      }
+    },
+    {
+      "id": "mmtie5igmsnf",
+      "ctrId": "mms4udkzazw5",
+      "ini": "2025-09",
+      "fin": "2026-02",
+      "mes": 6,
+      "dat": "",
+      "bni": 9021,
+      "bnf": 9196,
+      "coi": 26373,
+      "cof": 27049,
+      "bnE": 175,
+      "coE": 676,
+      "bnF": 900,
+      "coF": 676,
+      "bnMin": 900,
+      "coMin": 300,
+      "canP": 60,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 134.32,
+      "covBN": null,
+      "covCol": null,
+      "residui": {
+        "Cartuccia Nero": 40,
+        "Cartuccia Ciano": 67,
+        "Cartuccia Magenta": 91,
+        "Cartuccia Giallo": 93,
+        "Vaschetta recupero": 70
+      }
+    },
+    {
+      "id": "mmtify0ujsq6",
+      "ctrId": "mms4rhtyncb5",
+      "ini": "2025-09",
+      "fin": "2026-02",
+      "mes": 6,
+      "dat": "2026-02-28",
+      "bni": 21230,
+      "bnf": 24845,
+      "coi": 0,
+      "cof": 0,
+      "bnE": 3615,
+      "coE": 0,
+      "bnF": 3615,
+      "coF": 0,
+      "bnMin": 1200,
+      "coMin": 0,
+      "canP": 75,
+      "hwCtrl": 0,
+      "intv": 0,
+      "note": "",
+      "tot": 183.45,
+      "covBN": null,
+      "covCol": null,
+      "residui": {
+        "Toner Nero": 67
+      }
+    }
+  ],
+  "sos": [
+    {
+      "id": "mmtcqmsegv7d",
+      "ctrId": "mmqjohxp6bi6",
+      "slot": "Toner Nero",
+      "preId": "mmp8ymulxtde",
+      "preN": "BRTN3650XXL",
+      "preTech": "Originale",
+      "newId": "mmp8ymulxtde",
+      "newN": "BRTN3650XXL",
+      "newTech": "Originale",
+      "newCap": "Extra Alta Capacità (XXL)",
+      "res": 0,
+      "dat": "2025-11-21",
+      "note": "esaurito"
+    },
+    {
+      "id": "mmtdctkb7z1j",
+      "ctrId": "mmrpthldq1ao",
+      "slot": "Toner Nero",
+      "preId": "mmp8ymulxtde",
+      "preN": "BRTN3650XXL",
+      "preTech": "Originale",
+      "newId": "mmp8ymulxtde",
+      "newN": "BRTN3650XXL",
+      "newTech": "Originale",
+      "newCap": "Extra Alta Capacità (XXL)",
+      "res": 0,
+      "dat": "2025-09-20",
+      "note": "esaurito"
+    },
+    {
+      "id": "mmte6javkxau",
+      "ctrId": "mmqjvx1iz4mj",
+      "slot": "Toner Nero",
+      "preId": "mmp8u0rhq54f",
+      "preN": "BRTN3600",
+      "preTech": "Originale",
+      "newId": "mmp8ymulxtde",
+      "newN": "BRTN3650XXL",
+      "newTech": "Originale",
+      "newCap": "Extra Alta Capacità (XXL)",
+      "res": 0,
+      "dat": "2025-11-20",
+      "note": "esaurito"
+    }
+  ],
+  "letA": [],
+  "consegne": [
+    {
+      "id": "mmtgqieka3ty",
+      "ctrId": "mmqjxh2e4b74",
+      "compId": "mmp8ymulxtde",
+      "compNome": "BRTN3650XXL",
+      "slot": "Toner Nero",
+      "dat": "2025-11-02",
+      "qty": 2,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk1yrr94w1",
+      "ctrId": "mms4udkzazw5",
+      "compId": "mmqm5do24w1a",
+      "compNome": "EPT9451",
+      "slot": "Cartuccia Nero",
+      "dat": "2026-03-16",
+      "qty": 2,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk2hswtpnl",
+      "ctrId": "mms4udkzazw5",
+      "compId": "mmqm6528ne56",
+      "compNome": "EPT9452",
+      "slot": "Cartuccia Ciano",
+      "dat": "2026-03-16",
+      "qty": 2,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk300qogic",
+      "ctrId": "mms4udkzazw5",
+      "compId": "mmqm6x2kxnjz",
+      "compNome": "EPT9453",
+      "slot": "Cartuccia Magenta",
+      "dat": "2026-03-16",
+      "qty": 1,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk39g8qw5v",
+      "ctrId": "mms4udkzazw5",
+      "compId": "mmqm7oj2qwhl",
+      "compNome": "EPT9454",
+      "slot": "Cartuccia Giallo",
+      "dat": "2026-03-16",
+      "qty": 1,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk4mgc80jk",
+      "ctrId": "mms2narm6ir5",
+      "compId": "mmqmnpdddmz1",
+      "compNome": "EPT7551",
+      "slot": "Cartuccia Nero",
+      "dat": "2026-03-16",
+      "qty": 1,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk51xq1bqg",
+      "ctrId": "mms2narm6ir5",
+      "compId": "mmqmqs8o2pqb",
+      "compNome": "EPT7552C",
+      "slot": "Cartuccia Ciano",
+      "dat": "2026-03-16",
+      "qty": 2,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk5fhqa15c",
+      "ctrId": "mms2narm6ir5",
+      "compId": "mmqmsu625tdq",
+      "compNome": "EPT7554C",
+      "slot": "Cartuccia Giallo",
+      "dat": "2026-03-16",
+      "qty": 1,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk5w6cn47c",
+      "ctrId": "mms2narm6ir5",
+      "compId": "mmqmrd4cpmsm",
+      "compNome": "EPT7553C",
+      "slot": "Cartuccia Magenta",
+      "dat": "2026-03-16",
+      "qty": 2,
+      "scorta": "ok",
+      "note": ""
+    },
+    {
+      "id": "mmtk7zuymm3v",
+      "ctrId": "mms2narm6ir5",
+      "compId": "mmtk7fci1iek",
+      "compNome": "EPT7551C",
+      "slot": "Cartuccia Nero",
+      "dat": "2026-03-16",
+      "qty": 1,
+      "scorta": "ok",
+      "note": ""
+    }
+  ]
+}
